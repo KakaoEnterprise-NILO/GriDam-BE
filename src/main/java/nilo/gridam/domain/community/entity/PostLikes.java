@@ -1,4 +1,4 @@
-package nilo.gridam.domain.Community.Entity;
+package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

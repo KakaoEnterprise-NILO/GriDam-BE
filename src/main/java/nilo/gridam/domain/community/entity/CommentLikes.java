@@ -1,22 +1,24 @@
-package nilo.gridam.domain.Community.Entity;
+package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.ENUM.ReportCode;
-import nilo.gridam.ENUM.ReportStatus;
 import nilo.gridam.domain.User.Entity.User;
 
 import java.sql.Timestamp;
-import java.util.UUID;
 
 @Entity
-@Table(name = "comment-report")
+@Table(
+        name = "comment_likes",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = {"user_id", "comment_id"})
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CommentReport {
+public class CommentLikes {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,23 +26,12 @@ public class CommentReport {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reporter_id", nullable = false, columnDefinition = "BINARY(16)")
-    private User reporter;
+    @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
+    private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "comment_id", nullable = false)
     private Comment comment;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "reason_code", nullable = false)
-    private ReportCode reasonCode;  // 사유 코드 (SPAM, ABUSE 등)
-
-    @Column(name = "description", columnDefinition = "TEXT")
-    private String description;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
-    private ReportStatus status;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Timestamp createdAt;
@@ -48,14 +39,10 @@ public class CommentReport {
     @Column(name = "updated_at", nullable = false)
     private Timestamp updatedAt;
 
-    @Column(name = "reviewed_at")
-    private Timestamp reviewedAt;  // 처리 완료 일시
-
     @PrePersist
     protected void onCreate() {
         this.createdAt = new Timestamp(System.currentTimeMillis());
         this.updatedAt = this.createdAt;
-        this.status = ReportStatus.PENDING;
     }
 
     @PreUpdate

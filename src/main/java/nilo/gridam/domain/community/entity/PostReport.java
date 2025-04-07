@@ -1,4 +1,4 @@
-package nilo.gridam.domain.Community.Entity;
+package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -7,7 +7,6 @@ import nilo.gridam.ENUM.ReportStatus;
 import nilo.gridam.domain.User.Entity.User;
 
 import java.sql.Timestamp;
-import java.util.UUID;
 
 @Entity
 @Table(name = "post-report")
