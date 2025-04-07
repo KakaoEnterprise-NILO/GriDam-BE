@@ -1,10 +1,9 @@
-package nilo.gridam.domain.Community.Entity;
+package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.domain.User.Entity.User;
-
-import java.sql.Timestamp;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.common.BaseEntity;
 
 @Entity
 @Table(
@@ -18,7 +17,7 @@ import java.sql.Timestamp;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CommentLikes {
+public class CommentLikes extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,21 +31,4 @@ public class CommentLikes {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "comment_id", nullable = false)
     private Comment comment;
-
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Timestamp createdAt;
-
-    @Column(name = "updated_at", nullable = false)
-    private Timestamp updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = new Timestamp(System.currentTimeMillis());
-        this.updatedAt = this.createdAt;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = new Timestamp(System.currentTimeMillis());
-    }
 }

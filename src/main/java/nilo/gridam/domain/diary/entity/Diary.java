@@ -1,10 +1,10 @@
-package nilo.gridam.domain.Diary.Entity;
+package nilo.gridam.domain.diary.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.domain.User.Entity.Child;
+import nilo.gridam.domain.user.entity.Child;
+import nilo.gridam.domain.common.BaseEntity;
 
-import java.sql.Timestamp;
 import java.util.UUID;
 
 @Entity
@@ -14,7 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Diary {
+public class Diary extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -31,21 +31,4 @@ public class Diary {
 
     @Column(name = "content", columnDefinition = "TEXT")
     private String content;
-
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Timestamp createdAt;
-
-    @Column(name = "updated_at", nullable = false)
-    private Timestamp updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = new Timestamp(System.currentTimeMillis());
-        this.updatedAt = this.createdAt;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = new Timestamp(System.currentTimeMillis());
-    }
 }

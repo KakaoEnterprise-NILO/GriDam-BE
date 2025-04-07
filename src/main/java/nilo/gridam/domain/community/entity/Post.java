@@ -1,11 +1,11 @@
-package nilo.gridam.domain.Community.Entity;
+package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.ENUM.BoardType;
-import nilo.gridam.domain.User.Entity.User;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.common.BaseEntity;
 
-import java.sql.Timestamp;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +15,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Post {
+public class Post extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -41,21 +41,4 @@ public class Post {
 
     @Column(name = "view", nullable = false)
     private Long view = 0L;
-
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Timestamp createdAt;
-
-    @Column(name = "updated_at", nullable = false)
-    private Timestamp updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = new Timestamp(System.currentTimeMillis());
-        this.updatedAt = this.createdAt;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = new Timestamp(System.currentTimeMillis());
-    }
 }

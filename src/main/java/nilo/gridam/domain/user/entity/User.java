@@ -1,12 +1,12 @@
-package nilo.gridam.domain.User.Entity;
+package nilo.gridam.domain.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.ENUM.BanDuration;
 import nilo.gridam.ENUM.Role;
+import nilo.gridam.domain.common.BaseEntity;
 import org.hibernate.annotations.GenericGenerator;
 
-import java.sql.Timestamp;
 import java.util.UUID;
 
 @Entity
@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class User {
+public class User extends BaseEntity {
 
     @Id
     @GeneratedValue(generator = "uuid2")
@@ -49,21 +49,4 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(name = "ban_duration")
     private BanDuration banDuration = BanDuration.NONE; // Enum: TEMP / PERMANENT / NONE 등, 기본값 : NONE
-
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Timestamp createdAt;
-
-    @Column(name = "updated_at", nullable = false)
-    private Timestamp updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = new Timestamp(System.currentTimeMillis());
-        this.updatedAt = this.createdAt;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = new Timestamp(System.currentTimeMillis());
-    }
 }
