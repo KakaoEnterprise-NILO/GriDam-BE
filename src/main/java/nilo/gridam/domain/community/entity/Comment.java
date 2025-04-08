@@ -28,12 +28,12 @@ public class Comment extends BaseEntity {
     private User user;
 
     @Column(name = "content", nullable = false)
-    private String context;
+    private String content;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "upper_id", columnDefinition = "Long", nullable = true)
-    private Comment upper_id;
+    private Comment upperComment;
 
     @Column(name = "is_hidden", nullable = false)
-    private boolean is_hidden;
+    private boolean isHidden = false;
 }
