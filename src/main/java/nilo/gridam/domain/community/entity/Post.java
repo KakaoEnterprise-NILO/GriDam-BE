@@ -18,9 +18,9 @@ import java.util.UUID;
 public class Post extends BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "id", columnDefinition = "BINARY(16)")
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
@@ -36,9 +36,11 @@ public class Post extends BaseEntity {
     @Column(name = "board_type", nullable = false)
     private BoardType boardType;
 
+    @Builder.Default
     @Column(name = "is_hidden", nullable = false)
     private boolean isHidden = false;
 
+    @Builder.Default
     @Column(name = "view", nullable = false)
     private Long view = 0L;
 }
