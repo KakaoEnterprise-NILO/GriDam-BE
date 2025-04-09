@@ -10,7 +10,7 @@ import nilo.gridam.domain.common.BaseEntity;
 import java.sql.Timestamp;
 
 @Entity
-@Table(name = "comment-report")
+@Table(name = "comment_report")
 @Getter
 @Setter
 @NoArgsConstructor

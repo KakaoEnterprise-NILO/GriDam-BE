@@ -10,7 +10,7 @@ import org.hibernate.annotations.GenericGenerator;
 import java.util.UUID;
 
 @Entity
-@Table(name = "users")
+@Table(name = "user")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,8 +19,7 @@ import java.util.UUID;
 public class User extends BaseEntity {
 
     @Id
-    @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", columnDefinition = "BINARY(16)")
     private UUID id;
 
@@ -43,10 +42,12 @@ public class User extends BaseEntity {
     @Column(name = "image_id")
     private Long imageId;
 
+    @Builder.Default
     @Column(name = "is_premium", nullable = false)
     private boolean isPremium = false;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "ban_duration")
+    @Builder.Default
     private BanDuration banDuration = BanDuration.NONE; // Enum: TEMP / PERMANENT / NONE 등, 기본값 : NONE
 }

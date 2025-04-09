@@ -36,9 +36,11 @@ public class Post extends BaseEntity {
     @Column(name = "board_type", nullable = false)
     private BoardType boardType;
 
+    @Builder.Default
     @Column(name = "is_hidden", nullable = false)
     private boolean isHidden = false;
 
+    @Builder.Default
     @Column(name = "view", nullable = false)
     private Long view = 0L;
 }
