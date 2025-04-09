@@ -23,8 +23,8 @@ public class Mission extends BaseEntity {
     @Column(name = "title", nullable = false, length=55)
     private String title;
 
-    @Column(name = "require", nullable = false, length=255)
-    private String require;
+    @Column(name = "description", nullable = false, length=255)
+    private String description;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "event_type", nullable = false)

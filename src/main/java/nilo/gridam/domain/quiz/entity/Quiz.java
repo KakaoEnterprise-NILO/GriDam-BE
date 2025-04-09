@@ -19,7 +19,7 @@ public class Quiz extends BaseEntity {
     @Column(name = "id")
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
@@ -27,7 +27,7 @@ public class Quiz extends BaseEntity {
     @JoinColumn(name = "image_id")
     private Image image;
 
-    //@ManyToOne
-    //@JoinColumn(name = "word_id")
-    //private Word word;
+    @ManyToOne
+    @JoinColumn(name = "word_id")
+    private Word word;
 }

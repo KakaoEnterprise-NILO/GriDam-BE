@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.user.entity.Child;
-import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.common.Image;
 
 import java.awt.dnd.DragGestureEvent;
 
@@ -25,7 +25,7 @@ public class UserQuiz extends BaseEntity {
     @JoinColumn(name = "child_id", nullable = false)
     private Child child;
 
-    //@ManyToOne
-    //@JoinColumn(name = "drawing_id", nullable = false)
-    //private Drawing drawing;
+    @ManyToOne
+    @JoinColumn(name = "image_id", nullable = false)
+    private Image image;
 }
