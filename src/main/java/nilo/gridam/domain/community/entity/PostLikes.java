@@ -24,6 +24,6 @@ public class PostLikes extends BaseEntity {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "post_id", columnDefinition = "BINARY(16)", nullable = false)
+    @JoinColumn(name = "post_id", nullable = false)
     private Post post;
 }

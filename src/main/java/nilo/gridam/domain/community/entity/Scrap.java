@@ -7,7 +7,7 @@ import nilo.gridam.domain.enums.EntityType;
 import nilo.gridam.domain.user.entity.User;
 
 @Entity
-@Table(name = "image")
+@Table(name = "scrap")
 @Getter
 @Setter
 @NoArgsConstructor
