@@ -22,9 +22,6 @@ spring:
 
   jwt:
     secret: ${jwt.secret}
-    token:
-      access_expiration:
-      refresh_expiration:
 
 --- #local 환경설정
 
@@ -36,7 +33,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    database-platform: org.hibernate.dialect.MySQL57Dialect
+    database-platform: org.hibernate.dialect.MySQLDialect
     open-in-view: false
     show-sql: true
 
