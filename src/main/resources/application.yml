@@ -1,0 +1,60 @@
+#default 공통 설정
+spring:
+  config:
+    import: optional:application-secret.yml
+
+  profiles:
+    active: local
+
+  datasource:
+    url: ${mysql.url}
+    username: ${mysql.username}
+    password: ${mysql.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data:
+    redis:
+      host: ${redis.host}
+      port: 6379
+
+  cache:
+    type: redis
+
+  jwt:
+    secret: ${jwt.secret}
+    token:
+      access_expiration:
+      refresh_expiration:
+
+--- #local 환경설정
+
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQL57Dialect
+    open-in-view: false
+    show-sql: true
+
+--- #dev 환경설정
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: ${mysql.url}
+    username: ${mysql.username}
+    password: ${mysql.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false

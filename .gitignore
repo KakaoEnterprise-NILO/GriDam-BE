@@ -37,10 +37,9 @@ out/
 .vscode/
 
 ### application files ###
-application.yml
-src/main/resources/application.yml
+application-secret.yml
+src/main/resources/application-secret.yml
 
 src/test/resources/application.properties
 
 src/test/resources/schema.sql
-/src/main/resources/application.yml
