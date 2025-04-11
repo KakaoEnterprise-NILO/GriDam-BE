@@ -1,0 +1,35 @@
+package nilo.gridam.domain.user.converter;
+
+import nilo.gridam.domain.enums.Role;
+import nilo.gridam.domain.user.dto.UserRequestDto;
+import nilo.gridam.domain.user.dto.UserResponseDto;
+import nilo.gridam.domain.user.entity.User;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+public class UserConverter {
+
+    public static UserResponseDto.SignUp toSignUpDto(User user) {
+        return UserResponseDto.SignUp.builder()
+                .id(user.getId())
+                .userID(user.getUserID())
+                .password(user.getPassword())
+                .build();
+    }
+
+    public static User toUser(UserRequestDto.ParentSignUp request, PasswordEncoder passwordEncoder) {
+        return User.builder()
+                .userID(request.getUserID())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .name(request.getName())
+                .phoneNum(request.getPhoneNum())
+                .role(Role.PARENT)
+                .build();
+    }
+
+    public static UsernamePasswordAuthenticationToken toAuthentication(UserRequestDto.Login request) {
+        return new UsernamePasswordAuthenticationToken(request.getUserID(), request.getPassword());
+    }
+
+
+}
