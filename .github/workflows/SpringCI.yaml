@@ -54,3 +54,10 @@ jobs:
         run: |
           docker build -f Dockerfile -t ${{ secrets.DOCKER_USERNAME }}/gridam-spring .
           docker push ${{ secrets.DOCKER_USERNAME }}/gridam-spring
+
+
+      - name: Trigger CD workflow
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}  # repo 권한이 있는 PAT 필요
+          event-type: trigger-cd

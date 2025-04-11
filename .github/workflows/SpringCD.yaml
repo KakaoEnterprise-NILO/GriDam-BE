@@ -1,14 +1,12 @@
 name: CD - Deploy using DockerHub on Self-hosted Runner
 
 on:
-  push:
-    branches:
-      - feature/#18-feature-ci-yaml/CCS-81
+  repository_dispatch:
+    types: [trigger-cd]
 
 jobs:
   deploy:
-    runs-on: self-hosted  # 자체 호스팅된 러너에서 실행
-
+    runs-on: self-hosted
     steps:
       - name: Pull Docker image from DockerHub
         run: |
@@ -26,4 +24,8 @@ jobs:
           docker pull $IMAGE_NAME
 
           echo "컨테이너 실행 중..."
-          docker run -d -p 8080:8080 --name gridam-spring gridam-spring java -jar app.jar --spring.profiles.active=dev
+          docker run -d \
+          -p 8080:8080 \
+          --name $CONTAINER_NAME \
+          $IMAGE_NAME \
+          java -jar app.jar --spring.profiles.active=dev
