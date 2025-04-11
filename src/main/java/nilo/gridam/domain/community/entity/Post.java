@@ -2,7 +2,7 @@ package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.ENUM.BoardType;
+import nilo.gridam.domain.enums.BoardType;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.common.BaseEntity;
 

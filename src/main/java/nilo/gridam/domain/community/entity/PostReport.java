@@ -2,9 +2,9 @@ package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.ENUM.ReportCode;
-import nilo.gridam.ENUM.ReportStatus;
 import nilo.gridam.domain.common.BaseEntity;
+import nilo.gridam.domain.enums.ReportCode;
+import nilo.gridam.domain.enums.ReportStatus;
 import nilo.gridam.domain.user.entity.User;
 
 import java.sql.Timestamp;

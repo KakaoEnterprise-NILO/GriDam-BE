@@ -2,10 +2,9 @@ package nilo.gridam.domain.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.ENUM.BanDuration;
-import nilo.gridam.ENUM.Role;
 import nilo.gridam.domain.common.BaseEntity;
-import org.hibernate.annotations.GenericGenerator;
+import nilo.gridam.domain.enums.BanDuration;
+import nilo.gridam.domain.enums.Role;
 
 import java.util.UUID;
 
