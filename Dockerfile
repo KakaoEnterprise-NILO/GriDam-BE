@@ -5,7 +5,7 @@ FROM openjdk:17-jdk-slim
 WORKDIR /app
 
 # Copy the application JAR file to the container
-COPY ./build/libs/GriDam-0.0.1-SNAPSHOT.jar app.jar
+COPY ./build/libs/*.jar app.jar
 
 # Expose the application port
 EXPOSE 8080
