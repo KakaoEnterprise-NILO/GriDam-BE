@@ -1,8 +1,9 @@
 name: CD - Deploy using DockerHub on Self-hosted Runner
 
 on:
-  repository_dispatch:
-    types: [trigger-cd]
+  push:
+    branches:
+      - feature/#18-feature-ci-yaml/CCS-81
 
 jobs:
   deploy:
