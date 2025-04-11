@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Pull Docker image from DockerHub
         run: |
-          IMAGE_NAME=your-dockerhub-username/gridam-spring
+          IMAGE_NAME=sharon0320/gridam-spring
           CONTAINER_NAME=gridam-spring
 
           echo "DockerHub 로그인 중..."
