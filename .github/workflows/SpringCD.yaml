@@ -26,4 +26,8 @@ jobs:
           docker pull $IMAGE_NAME
 
           echo "컨테이너 실행 중..."
-          docker run -d --name $CONTAINER_NAME -p 8080:8080 $IMAGE_NAME --spring.profiles.active=dev
+          docker run -d \
+          -p 8080:8080 \
+          --name $CONTAINER_NAME \
+          $IMAGE_NAME \
+          java -jar app.jar --spring.profiles.active=dev
