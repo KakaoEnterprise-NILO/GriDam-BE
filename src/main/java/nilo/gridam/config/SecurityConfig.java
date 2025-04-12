@@ -2,6 +2,7 @@ package nilo.gridam.config;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.global.auth.config.JwtAccessDeniedHandler;
+import nilo.gridam.global.auth.config.JwtAuthenticationEntryPoint;
 import nilo.gridam.global.auth.config.JwtAuthenticationFilter;
 import nilo.gridam.global.auth.config.JwtSecurityConfig;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
@@ -22,6 +23,7 @@ public class SecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
     private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
+    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
 
     public static final String[] ALLOWED_URLS = {
@@ -41,6 +43,7 @@ public class SecurityConfig {
                 // Exception Handling 설정
                 .exceptionHandling(exception -> exception
                         .accessDeniedHandler(jwtAccessDeniedHandler)
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
                 )
 
                 // 인증절차 설정 시작 => 특정 URL에 대한 권한 설정
