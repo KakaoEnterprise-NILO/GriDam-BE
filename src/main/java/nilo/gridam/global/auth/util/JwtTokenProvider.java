@@ -181,4 +181,12 @@ public class JwtTokenProvider {
         headers.put("typ", "JWT"); // 토큰 타입 정보 설정
         return headers; // 생성된 Header 정보 반환
     }
+
+    public Long getExpiration(String accessToken) {
+        Date expiration = Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(accessToken).getBody().getExpiration();
+
+        long now = new Date().getTime();
+
+        return (expiration.getTime() - now);
+    }
 }

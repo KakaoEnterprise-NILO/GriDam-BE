@@ -36,4 +36,10 @@ public class AuthController {
     public ApiResponse<JwtToken> reissue(@RequestBody TokenRequestDto request) {
         return ApiResponse.onSuccess(authService.reissue(request));
     }
+
+    @PostMapping("/logout")
+    @Operation(summary = "로그아웃 API", description = "jwt 로그아웃")
+    public ApiResponse<String> logout(@RequestBody @Valid UserRequestDto.Logout request) {
+        return ApiResponse.onSuccess(authService.logout(request));
+    }
 }

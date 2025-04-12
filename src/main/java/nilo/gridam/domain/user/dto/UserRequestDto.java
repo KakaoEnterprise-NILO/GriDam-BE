@@ -59,4 +59,14 @@ public class UserRequestDto {
         @Size(max = 10, message = "비밀번호는 10자 이내로 입력해주세요.")
         private String password;
     }
+
+    @Schema(description = "로그아웃 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class Logout {
+        @Schema(description = "accessToken")
+        private String accessToken;
+    }
 }

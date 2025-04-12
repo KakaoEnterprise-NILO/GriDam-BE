@@ -19,6 +19,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.concurrent.TimeUnit;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -79,5 +81,21 @@ public class AuthServiceImpl implements AuthService {
 
         // 4. 새로운 토큰 생성 (Access & Refresh)
         return jwtTokenProvider.reissueAccessToken(request.getRefreshToken());
+    }
+
+    @Override
+    public String logout(UserRequestDto.Logout request){
+        if (!jwtTokenProvider.validateToken(request.getAccessToken())){
+            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN);
+        }
+
+        Authentication authentication = jwtTokenProvider.getAuthentication(request.getAccessToken());
+
+        redisUtil.delete(authentication.getName());
+
+        Long expiration = jwtTokenProvider.getExpiration(request.getAccessToken());
+        redisUtil.logout(request.getAccessToken(), expiration);
+
+        return "성공적으로 로그아웃 되었습니다.";
     }
 }

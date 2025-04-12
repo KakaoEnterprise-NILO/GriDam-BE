@@ -8,6 +8,7 @@ import nilo.gridam.global.auth.config.JwtSecurityConfig;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -24,6 +25,7 @@ public class SecurityConfig {
     private final JwtTokenProvider jwtTokenProvider;
     private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+    private final RedisTemplate<String,String> redisTemplate;
 
 
     public static final String[] ALLOWED_URLS = {
@@ -72,10 +74,10 @@ public class SecurityConfig {
                 .logout((logout) -> logout.permitAll())
 
                 // JWT 필터 적용
-                .with(new JwtSecurityConfig(jwtTokenProvider), config -> {});;   // 로그아웃 허용
+                .with(new JwtSecurityConfig(jwtTokenProvider, redisTemplate), config -> {});;   // 로그아웃 허용
 
         // UsernamePasswordAuthenticationFilter 이전에 JwtAuthenticationFilter가 실행되도록 등록
-        http.addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider), UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, redisTemplate), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
