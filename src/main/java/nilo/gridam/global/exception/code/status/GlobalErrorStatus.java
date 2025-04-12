@@ -51,8 +51,8 @@ public enum GlobalErrorStatus implements ApiErrorCodeInterface {
     TOKEN_DOES_NOT_EXIST(HttpStatus.NOT_FOUND, "AUTH4003", "Refresh Token이 존재하지 않을 경우"),
     TOKEN_REISSUE_ERROR(HttpStatus.UNAUTHORIZED, "AUTH4004", "리프레시 토큰 만료 또는 유효하지 않음"),
     INVALID_TOKEN_INFO(HttpStatus.BAD_REQUEST, "AUTH4005", "토큰 정보가 잘못된 경우"),
-    NOT_EXIST_AUTH_INFO(HttpStatus.BAD_REQUEST, "AUTH4005", "인증 정보가 없습니다."),
-    INVALID_AUTH_TYPE(HttpStatus.BAD_REQUEST, "AUTH4005", "잘못된 인증 정보 타입입니다."),
+    NOT_EXIST_AUTH_INFO(HttpStatus.BAD_REQUEST, "AUTH4006", "인증 정보가 없습니다."),
+    INVALID_AUTH_TYPE(HttpStatus.BAD_REQUEST, "AUTH4007", "잘못된 인증 정보 타입입니다."),
 
     // Family Error Status
     INVALID_FAMILY_CODE(HttpStatus.NOT_FOUND, "FAMILY4001", "존재하지 않는 가족 식별 코드 입력 시 발생"),

@@ -23,19 +23,21 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 public class JwtTokenProvider {
-    private final Key key; // JWT 서명을 위한 Key 객체 선언
 
+    private static final String AUTHORITIES_KEY = "auth";
+    private static final String BEARER_TYPE = "Bearer";
     private static final long ACCESS_TOKEN_EXPIRE_TIME = 1000 * 60 * 30;            // 30분
     private static final long REFRESH_TOKEN_EXPIRE_TIME = 1000 * 60 * 60 * 24 * 7;  // 7일
+    private final Key key; // JWT 서명을 위한 Key 객체 선언
+    private final RedisUtil redisUtil;
 
-    // @Autowired
-    // private RefreshTokenInfoRedisRepository refreshTokenInfoRepository; // RefreshToken 정보를 저장하기 위한 Repository
 
     // 생성자를 통한 JWT 서명용 Key 초기화
     // application.property에서 secret 값 가져와서 key에 저장
-    public JwtTokenProvider(@Value("${spring.jwt.secret}") String secretKey) {
+    public JwtTokenProvider(@Value("${spring.jwt.secret}") String secretKey, RedisUtil redisUtil) {
         byte[] keyBytes = Decoders.BASE64.decode(secretKey); // Base64로 인코딩된 Secret Key 디코딩
         this.key = Keys.hmacShaKeyFor(keyBytes); // Secret Key를 이용하여 Key 객체 생성
+        this.redisUtil = redisUtil;
     }
 
     // 유저 정보를 이용하여 AccessToken과 RefreshToken을 생성하는 메서드
@@ -46,44 +48,83 @@ public class JwtTokenProvider {
                 .collect(Collectors.joining(","));
 
         long now = (new Date()).getTime(); // 현재 시각 가져오기
-        Date issuedAt = new Date(); // 토큰 발급 시각
 
         //Header 부분 설정
         Map<String, Object> headers = new HashMap<>();
         headers.put("alg", "HS256");
         headers.put("typ", "JWT");
 
-        // Access Token 생성
-        String accessToken = Jwts.builder()
-                .setHeader(createHeaders()) // Header 부분 설정
-                .setSubject("accessToken") // 토큰 주제 설정
-                .claim("iss", "off") // 토큰 발급자 설정
-                .claim("aud", authentication.getName()) // 토큰 대상자 설정
-                .claim("auth", authorities) // 사용자 권한 설정
-                .setExpiration(new Date(now + ACCESS_TOKEN_EXPIRE_TIME)) // 토큰 만료 시간 설정 (1시간)
-                .setIssuedAt(issuedAt) // 토큰 발급 시각 설정
-                .signWith(key, SignatureAlgorithm.HS256) // 서명 알고리즘 설정
-                .compact(); // 토큰 생성
-
-        // Refresh Token 생성
-        String refreshToken = Jwts.builder()
-                .setHeader(createHeaders()) // Header 부분 설정
-                .setSubject("refreshToken") // 토큰 주제 설정
-                .claim("iss", "off") // 토큰 발급자 설정
-                .claim("aud", authentication.getName()) // 토큰 대상자 설정
-                .claim("auth", authorities) // 사용자 권한 설정
-                .claim("add", "ref") // 추가 정보 설정
-                .setExpiration(new Date(now + REFRESH_TOKEN_EXPIRE_TIME)) // 토큰 만료 시간 설정 (7일)
-                .setIssuedAt(issuedAt) // 토큰 발급 시각 설정
-                .signWith(key, SignatureAlgorithm.HS256) // 서명 알고리즘 설정
-                .compact(); // 토큰 생성
+        String accessToken = generateAccessToken(authentication.getName(), authorities);
+        String refreshToken = generateRefreshToken(authentication.getName(), authorities);
 
         // TokenInfo 객체 생성 및 반환
         return JwtToken.builder()
-                .grantType("Bearer") // 토큰 타입 설정
+                .grantType(BEARER_TYPE) // 토큰 타입 설정
                 .accessToken(accessToken) // Access Token 설정
+                .accessTokenExpiresIn(new Date(now + ACCESS_TOKEN_EXPIRE_TIME).getTime())
                 .refreshToken(refreshToken) // Refresh Token 설정
                 .build(); // TokenInfo 객체 생성
+    }
+
+    private String generateAccessToken(String userID, String authorities) {
+        long now = (new Date()).getTime();
+        Date accessTokenExpiresIn = new Date(now + ACCESS_TOKEN_EXPIRE_TIME);
+
+        return Jwts.builder()
+                .setHeader(createHeaders()) // Header 부분 설정
+                .setSubject(userID) // 토큰 주제 설정
+                .claim("iss", "off") // 토큰 발급자 설정
+                .claim("aud", userID) // 토큰 대상자 설정
+                .claim(AUTHORITIES_KEY, authorities) // 사용자 권한 설정
+                .setExpiration(accessTokenExpiresIn) // 토큰 만료 시간 설정 (1시간)
+                .setIssuedAt(new Date()) // 토큰 발급 시각 설정
+                .signWith(key, SignatureAlgorithm.HS512)
+                .compact();
+    }
+
+    private String generateRefreshToken(String userID, String authorities) {
+        long now = (new Date()).getTime();
+        Date refreshTokenExpiresIn = new Date(now + REFRESH_TOKEN_EXPIRE_TIME);
+
+        return Jwts.builder()
+                .setHeader(createHeaders()) // Header 부분 설정
+                .setSubject(userID) // 토큰 주제 설정
+                .claim("iss", "off") // 토큰 발급자 설정
+                .claim("aud", userID) // 토큰 대상자 설정
+                .claim("auth", authorities) // 사용자 권한 설정
+                .claim("add", "ref") // 추가 정보 설정
+                .claim("isRefreshToken", true) // refreshToken 임을 나타내는 클레임 추가
+                .claim(AUTHORITIES_KEY, authorities)
+                .setExpiration(refreshTokenExpiresIn)
+                .setIssuedAt(new Date()) // 토큰 발급 시각 설정
+                .signWith(key, SignatureAlgorithm.HS512) // 서명 알고리즘 설정
+                .compact();
+    }
+
+    public JwtToken reissueAccessToken(String refreshToken) {
+
+        // 리프레시 토큰에서 사용자 정보 추출 -> 클레임 확인
+        Claims claims = parseClaims(refreshToken);
+
+        // Refresh Token 검증 및 클레임에서 Refresh Token 여부 확인
+        if (!validateToken(refreshToken) || claims.get("isRefreshToken") == null || !Boolean.TRUE.equals(claims.get("isRefreshToken"))) {
+            throw new RestApiException(GlobalErrorStatus.TOKEN_REISSUE_ERROR);
+        }
+
+        String userID = claims.getSubject();
+        String authorities = claims.get(AUTHORITIES_KEY).toString();
+
+        String newAccessToken = generateAccessToken(userID, authorities);
+        String newRefreshToken = generateRefreshToken(userID, authorities);
+
+        redisUtil.save(userID, newRefreshToken);
+
+        return JwtToken.builder()
+                .grantType(BEARER_TYPE)
+                .accessToken(newAccessToken)
+                .accessTokenExpiresIn(new Date((new Date()).getTime() + ACCESS_TOKEN_EXPIRE_TIME).getTime())
+                .refreshToken(newRefreshToken)
+                .build();
     }
 
     // JWT 토큰을 복호화하여 토큰에 들어있는 정보를 꺼내 Authentication 객체를 생성하는 메서드
@@ -91,8 +132,8 @@ public class JwtTokenProvider {
         // Jwt 토큰 복호화
         Claims claims = parseClaims(token);
 
-        if (claims.get("auth") == null) {
-            throw new RuntimeException("권한 정보가 없는 토큰입니다.");
+        if (claims.get(AUTHORITIES_KEY) == null) {
+            throw new RestApiException(GlobalErrorStatus.NOT_EXIST_AUTH_INFO);
         }
 
         // 클레임에서 권한 가져오기
@@ -124,37 +165,6 @@ public class JwtTokenProvider {
         }
     }
 
-    /*// RefreshToken을 이용하여 AccessToken을 재발급하는 메서드
-    public JwtToken refreshToken(String refreshToken) {
-        try {
-            // Refresh Token 복호화
-            Authentication authentication = getAuthentication(refreshToken);
-            // Redis에 저장된 Refresh Token 정보 가져오기
-            RefreshTokenInfo redisRefreshTokenInfo = refreshTokenInfoRepository.findById(authentication.getName()).orElseThrow();
-
-            JwtToken refreshGetToken = null;
-            // Redis에 저장된 Refresh Token과 요청된 Refresh Token이 일치할 경우
-            if (refreshToken.equals(redisRefreshTokenInfo.getRefreshToken())) {
-                refreshGetToken = generateToken(authentication); // 토큰 재발급
-
-                saveToken(refreshGetToken, authentication); // Redis에 새로운 Refresh Token 정보 저장
-                return refreshGetToken; // 새로운 토큰 반환
-            } else {
-                log.warn("does not exist Token");
-                throw new RestApiException(GlobalErrorStatus.TOKEN_DOES_NOT_EXIST); // 해당 예외 처리
-            }
-        } catch (NullPointerException e) {
-            log.warn("does not exist Token");
-            throw new RestApiException(GlobalErrorStatus.TOKEN_DOES_NOT_EXIST); // 해당 예외 처리
-        } catch (SignatureException e) {
-            log.warn("Invalid Token Info"); // 토큰 정보가 잘못된 경우
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN_INFO); // 해당 예외 처리
-        } catch (NoSuchElementException e) {
-            log.warn("no such Token value");
-            throw new RestApiException(GlobalErrorStatus.TOKEN_DOES_NOT_EXIST); // 해당 예외 처리
-        }
-    }
-*/
     // JWT 토큰을 파싱하여 클레임 정보를 반환하는 메서드
     private Claims parseClaims(String accessToken) {
         try {
