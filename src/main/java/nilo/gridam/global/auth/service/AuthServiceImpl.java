@@ -9,8 +9,7 @@ import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
-import nilo.gridam.global.auth.entity.RefreshToken;
-import nilo.gridam.global.auth.repository.RefreshTokenRepository;
+import nilo.gridam.global.auth.util.RedisUtil;
 import nilo.gridam.global.exception.RestApiException;
 import nilo.gridam.global.exception.code.status.GlobalErrorStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -29,7 +28,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
-    private final RefreshTokenRepository refreshTokenRepository;
+    private final RedisUtil redisUtil;
 
     @Override
     public UserResponseDto.SignUp parentSignUp(UserRequestDto.ParentSignUp request) {
@@ -54,13 +53,8 @@ public class AuthServiceImpl implements AuthService {
         // 3. 인증 정보를 기반으로 JWT 토큰 생성
         JwtToken jwtToken = jwtTokenProvider.generateToken(authentication);
 
-        // 4. RefreshToken 저장
-        RefreshToken refreshToken = RefreshToken.builder()
-                .key(authentication.getName())
-                .value(jwtToken.getRefreshToken())
-                .build();
-
-        refreshTokenRepository.save(refreshToken);
+        // 4. RefreshToken 저장 (redis)
+        redisUtil.save(request.getUserID(), jwtToken.getRefreshToken());
 
         // 5. 토큰 발급
         return jwtToken;
@@ -68,31 +62,22 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public JwtToken reissue(TokenRequestDto request) {
-        // 1. Refresh Token 검증
-        if (!jwtTokenProvider.validateToken(request.getRefreshToken())) {
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN);
+        // 1. Access Token에서 User ID 추출
+        Authentication authentication = jwtTokenProvider.getAuthentication(request.getAccessToken());
+        String userID = authentication.getName();
+
+        // 2. Redis에서 User ID 기반으로 저장된 Refresh Token 조회
+        String storedRefreshToken = redisUtil.findByKey(userID);
+        if (storedRefreshToken == null) {
+            throw new RestApiException(GlobalErrorStatus._ALREADY_LOGOUT);
         }
 
-        // 2. Access Token 에서 User ID 가져오기
-        Authentication authentication = jwtTokenProvider.getAuthentication(request.getAccessToken());
-
-        // 3. 저장소에서 User ID 를 기반으로 Refresh Token 값 가져옴
-        RefreshToken refreshToken = refreshTokenRepository.findByKey(authentication.getName())
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus._ALREADY_LOGOUT));
-
-        // 4. Refresh Token 일치하는지 검사
-        if (!refreshToken.getValue().equals(request.getRefreshToken())) {
+        // 3. 요청된 Refresh Token과 Redis에 저장된 값 비교
+        if (!storedRefreshToken.equals(request.getRefreshToken())) {
             throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN_INFO);
         }
 
-        // 5. 새로운 토큰 생성
-        JwtToken jwtToken = jwtTokenProvider.generateToken(authentication);
-
-        // 6. 저장소 정보 업데이트
-        RefreshToken newRefreshToken = refreshToken.updateValue(jwtToken.getRefreshToken());
-        refreshTokenRepository.save(newRefreshToken);
-
-        // 토큰 발급
-        return jwtToken;
+        // 4. 새로운 토큰 생성 (Access & Refresh)
+        return jwtTokenProvider.reissueAccessToken(request.getRefreshToken());
     }
 }
