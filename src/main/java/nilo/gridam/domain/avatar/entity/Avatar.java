@@ -3,7 +3,7 @@ package nilo.gridam.domain.avatar.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
-import nilo.gridam.domain.Image.entity.Image;
+import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.user.entity.User;
 
 @Entity

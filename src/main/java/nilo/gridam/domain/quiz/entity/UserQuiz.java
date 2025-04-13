@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.user.entity.Child;
-import nilo.gridam.domain.Image.entity.Image;
+import nilo.gridam.domain.image.entity.Image;
 
 @Entity
 @Table(name = "user_quiz")
