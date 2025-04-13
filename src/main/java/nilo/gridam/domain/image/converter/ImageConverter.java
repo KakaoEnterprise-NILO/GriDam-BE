@@ -1,6 +1,6 @@
-package nilo.gridam.domain.Image.converter;
+package nilo.gridam.domain.image.converter;
 
-import nilo.gridam.domain.Image.entity.Image;
+import nilo.gridam.domain.image.entity.Image;
 import org.springframework.web.multipart.MultipartFile;
 
 public class ImageConverter {

@@ -1,10 +1,9 @@
-package nilo.gridam.domain.Image.service;
+package nilo.gridam.domain.image.service;
 
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.Image.converter.ImageConverter;
-import nilo.gridam.domain.Image.entity.Image;
-import nilo.gridam.domain.Image.repository.ImageRepository;
-import nilo.gridam.domain.enums.EntityType;
+import nilo.gridam.domain.image.converter.ImageConverter;
+import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.repository.ImageRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;

@@ -1,6 +1,6 @@
-package nilo.gridam.domain.Image.repository;
+package nilo.gridam.domain.image.repository;
 
-import nilo.gridam.domain.Image.entity.Image;
+import nilo.gridam.domain.image.entity.Image;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ImageRepository extends JpaRepository<Image, Long> {
