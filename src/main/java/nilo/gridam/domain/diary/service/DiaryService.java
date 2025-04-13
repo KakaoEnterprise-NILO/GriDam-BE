@@ -5,7 +5,9 @@ import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
+@Service
 public interface DiaryService {
 
     DiaryResponseDto.detailResponse createDiary(DiaryRequestDto.Write request);
