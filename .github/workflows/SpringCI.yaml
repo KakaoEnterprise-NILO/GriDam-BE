@@ -33,7 +33,7 @@ jobs:
       - name: Run chmod to make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Create application.yml
+      - name: Create application-secret.yml
         run: |
           mkdir -p src/main/resources
           cat <<EOF > src/main/resources/application.yml
