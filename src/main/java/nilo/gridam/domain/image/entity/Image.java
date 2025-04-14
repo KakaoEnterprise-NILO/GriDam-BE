@@ -25,9 +25,7 @@ public class Image extends BaseEntity {
     @Column(name="entity_type", nullable = true)
     private EntityType entityType;
 
-    @Column(name = "explanation", nullable = false, length = 250)
-    private String explanation;
-
+    @Setter
     @Column(name = "url", nullable = false, columnDefinition = "TEXT")
     private String url;
 
@@ -35,4 +33,5 @@ public class Image extends BaseEntity {
         this.entityId = entityId;
         this.entityType = entityType;
     }
+
 }
