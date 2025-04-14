@@ -21,12 +21,16 @@ jobs:
           docker stop $CONTAINER_NAME || true
           docker rm $CONTAINER_NAME || true
 
+          echo "application-secret.yml 생성 중..."
+          echo "${{ secrets.APPLICATION_SECRET_YML }}" > application.yml
+
           echo "최신 이미지 pull 중..."
           docker pull $IMAGE_NAME
 
           echo "컨테이너 실행 중..."
           docker run -d \
-          -p 8080:8080 \
-          --name $CONTAINER_NAME \
-          $IMAGE_NAME \
-          java -jar app.jar --spring.profiles.active=dev
+            -p 8080:8080 \
+            -v $(pwd)/application.yml:/app/src/main/resources/application.yml \
+            --name $CONTAINER_NAME \
+            $IMAGE_NAME \
+            java -jar app.jar --spring.profiles.active=dev
