@@ -6,7 +6,7 @@ import org.springframework.test.context.ActiveProfiles; // ✅ test용
 
 
 @SpringBootTest
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 class GridamApplicationTests {
 
 	@Test

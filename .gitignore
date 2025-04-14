@@ -37,7 +37,6 @@ out/
 .vscode/
 
 ### application files ###
-application-secret.yml
 src/main/resources/application-secret.yml
 
 src/test/resources/application.properties
