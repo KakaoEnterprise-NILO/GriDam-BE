@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.ENUM.Gender;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "child")
 @Getter
@@ -14,6 +16,9 @@ import nilo.gridam.ENUM.Gender;
 public class Child {
 
     @Id
+    @Column(name = "user_id", columnDefinition = "BINARY(16)")
+    private UUID id;
+
     @OneToOne
     @MapsId
     @JoinColumn(name = "user_id")
