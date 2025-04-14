@@ -16,15 +16,13 @@ spring:
     redis:
       host: ${redis.host}
       port: 6379
+      password: ${redis.pw}
 
   cache:
     type: redis
 
   jwt:
     secret: ${jwt.secret}
-    token:
-      access_expiration:
-      refresh_expiration:
 
 --- #local 환경설정
 

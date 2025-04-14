@@ -1,0 +1,45 @@
+package nilo.gridam.global.auth.util;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.stereotype.Component;
+
+import java.util.concurrent.TimeUnit;
+
+@Component
+@RequiredArgsConstructor
+public class RedisUtil {
+
+    private final RedisTemplate<String, String> redisTemplate;
+
+    // 기존 메서드는 유지
+    public void save(String key, String value) {
+        redisTemplate.opsForValue().set(key, value);
+    }
+
+    // 만료 시간이 있는 새로운 메서드 추가
+    public void save(String key, String value, Long expiration) {
+        redisTemplate.opsForValue().set(key, value, expiration, TimeUnit.MILLISECONDS);
+    }
+
+    // 선택적: 시간 단위까지 지정할 수 있는 메서드 추가
+    public void save(String key, String value, Long expiration, TimeUnit timeUnit) {
+        redisTemplate.opsForValue().set(key, value, expiration, timeUnit);
+    }
+
+    public String findByKey(String key) {
+        ValueOperations<String, String> valueOperations = redisTemplate.opsForValue();
+        return valueOperations.get(key);
+    }
+
+    public void delete(String userID) {
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(userID))) {
+            redisTemplate.delete(userID);
+        }
+    }
+
+    public void logout(String accessToken, Long expiration) {
+        redisTemplate.opsForValue().set(accessToken,"logout", expiration, TimeUnit.MILLISECONDS);
+    }
+}

@@ -39,11 +39,20 @@ public enum GlobalErrorStatus implements ApiErrorCodeInterface {
     MISSING_ADDITIONAL_INFO(HttpStatus.BAD_REQUEST, "USER4012", "추가 정보 입력하지 않음"),
     AUTH_FAILED(HttpStatus.UNAUTHORIZED, "USER4013", "아이디 및 비밀번호가 일치하지 않음"),
     FORBIDDEN_USER_ACCESS(HttpStatus.FORBIDDEN, "USER4014", "이용이 정지된 사용자가 로그인"),
-    TOKEN_EXPIRE_ERROR(HttpStatus.UNAUTHORIZED, "USER4015", "액세스 토큰 만료시 발생"),
-    TOKEN_REISSUE_ERROR(HttpStatus.UNAUTHORIZED, "USER4016", "리프레시 토큰 만료 또는 유효하지 않음"),
-    USER_NOT_LOGIN(HttpStatus.UNAUTHORIZED, "USER4017", "비로그인 상태에서 접근 시도"),
-    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "USER4018", "존재하지 않는 사용자입니다."),
-    TOKE_DELETE_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "USER5018", "토큰 삭제 오류"),
+    USER_NOT_LOGIN(HttpStatus.UNAUTHORIZED, "USER4015", "비로그인 상태에서 접근 시도"),
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "USER4016", "존재하지 않는 사용자입니다."),
+    TOKE_DELETE_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "USER5017", "토큰 삭제 오류"),
+    ALREADY_EXIST_USER(HttpStatus.BAD_REQUEST, "USER4018", "사용자가 이미 존재하는 경우"),
+    _ALREADY_LOGOUT(HttpStatus.BAD_REQUEST, "USER4019", "사용자가 이미 로그아웃 된 경우"),
+
+    // JWT Error Status
+    INVALID_TOKEN(HttpStatus.BAD_REQUEST, "AUTH4001", "토큰이 잘못된 경우 예외 처리"),
+    TOKEN_EXPIRE_ERROR(HttpStatus.UNAUTHORIZED, "AUTH4002", "액세스 토큰 만료시 발생"),
+    TOKEN_DOES_NOT_EXIST(HttpStatus.NOT_FOUND, "AUTH4003", "Refresh Token이 존재하지 않을 경우"),
+    TOKEN_REISSUE_ERROR(HttpStatus.UNAUTHORIZED, "AUTH4004", "리프레시 토큰 만료 또는 유효하지 않음"),
+    INVALID_TOKEN_INFO(HttpStatus.BAD_REQUEST, "AUTH4005", "토큰 정보가 잘못된 경우"),
+    NOT_EXIST_AUTH_INFO(HttpStatus.BAD_REQUEST, "AUTH4006", "인증 정보가 없습니다."),
+    INVALID_AUTH_TYPE(HttpStatus.BAD_REQUEST, "AUTH4007", "잘못된 인증 정보 타입입니다."),
 
     // Family Error Status
     INVALID_FAMILY_CODE(HttpStatus.NOT_FOUND, "FAMILY4001", "존재하지 않는 가족 식별 코드 입력 시 발생"),

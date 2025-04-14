@@ -2,7 +2,7 @@ package nilo.gridam.domain.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.ENUM.Gender;
+import nilo.gridam.domain.enums.Gender;
 
 import java.util.UUID;
 

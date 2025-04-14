@@ -1,4 +1,4 @@
-package nilo.gridam.ENUM;
+package nilo.gridam.domain.enums;
 
 public enum ReportStatus {
     PENDING,

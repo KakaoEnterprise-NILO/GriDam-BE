@@ -1,6 +1,4 @@
-package nilo.gridam.ENUM;
-
-import javax.print.DocFlavor;
+package nilo.gridam.domain.enums;
 
 public enum BanDuration {
     DAY,
