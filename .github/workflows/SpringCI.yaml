@@ -4,9 +4,6 @@ on:
   push:
     branches: [ "feature/#18-feature-ci-yaml/CCS-81" ]
 
-permissions:
-  contents: read
-
 jobs:
   build-and-docker:
     runs-on: ubuntu-latest
