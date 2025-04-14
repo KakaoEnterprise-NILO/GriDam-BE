@@ -1,7 +1,7 @@
 #default 공통 설정
 spring:
   config:
-    import: optional:application-secret.yml
+    import: classpath:application-secret.yml
 
   profiles:
     active: local

@@ -7,9 +7,6 @@ WORKDIR /app
 # Copy the application JAR file to the container
 COPY build/libs/app.jar app.
 
-# application-secret.yml 포함
-COPY src/main/resources/application-secret.yml src/main/resources/application-secret.yml
-
 # Expose the application port
 EXPOSE 8080
 
