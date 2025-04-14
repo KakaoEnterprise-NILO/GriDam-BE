@@ -1,17 +1,20 @@
-name: CD - Deploy using DockerHub on Self-hosted Runner
+name: CD Pipeline - Deploy with Docker Compose
 
 on:
-  push:
-    branches:
-      - feature/#18-feature-ci-yaml/CCS-81
+  repository_dispatch:
+    types: [trigger-cd] # CI에서 이 이벤트로 트리거
 
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: self-hosted # 자가 호스팅된 러너
+
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
       - name: Pull Docker image from DockerHub
         run: |
-          IMAGE_NAME=sharon0320/gridam-spring
+          IMAGE_NAME=${{ secrets.DOCKER_USERNAME }}/gridam-spring
           CONTAINER_NAME=gridam-spring
 
           echo "DockerHub 로그인 중..."
@@ -21,16 +24,17 @@ jobs:
           docker stop $CONTAINER_NAME || true
           docker rm $CONTAINER_NAME || true
 
-          echo "application-secret.yml 생성 중..."
-          echo "${{ secrets.APPLICATION_SECRET_YML }}" > application-secret.yml
-
           echo "최신 이미지 pull 중..."
           docker pull $IMAGE_NAME
 
-          echo "컨테이너 실행 중..."
-          docker run -d \
-            -p 8080:8080 \
-            -v $(pwd)/application-secret.yml:/app/src/main/resources/application-secret.yml \
-            --name $CONTAINER_NAME \
-            $IMAGE_NAME \
-            java -jar app.jar --spring.profiles.active=dev
+      - name: Create application-secret.yml
+        run: |
+          echo "${{ secrets.APPLICATION_SECRET_YML }}" > application-secret.yml
+
+      - name: Start services using Docker Compose
+        run: |
+          docker-compose -f docker-compose.yml up -d
+
+      - name: Verify application is running
+        run: |
+          docker ps # 실행 중인 컨테이너 확인
