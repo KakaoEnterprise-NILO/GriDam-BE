@@ -43,3 +43,6 @@ src/main/resources/application-secret.yml
 src/test/resources/application.properties
 
 src/test/resources/schema.sql
+
+### Mac OS ###
+.DS_Store
