@@ -24,6 +24,11 @@ spring:
   jwt:
     secret: ${jwt.secret}
 
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
 --- #local 환경설정
 
 spring:
