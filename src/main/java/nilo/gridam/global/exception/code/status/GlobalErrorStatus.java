@@ -68,6 +68,7 @@ public enum GlobalErrorStatus implements ApiErrorCodeInterface {
     // Diary Error Status
     PICTURE_NO_ATTACHED(HttpStatus.BAD_REQUEST, "DIARY4001", "그림을 첨부하지 않음"),
     TEXT_NO_ATTACHED(HttpStatus.BAD_REQUEST, "DIARY4002", "일기(텍스트)를 작성하지 않음"),
+    DIR_NOT_FOUND(HttpStatus.NOT_FOUND, "DIARY4003", "존재하지 않는 다이어리입니다."),
 
     // Post Error Status
     MISSING_POST_INPUT(HttpStatus.BAD_REQUEST, "POST4001", "필수 입력 항목 누락"),
@@ -120,9 +121,8 @@ public enum GlobalErrorStatus implements ApiErrorCodeInterface {
     SERVER_OVERLOAD(HttpStatus.SERVICE_UNAVAILABLE, "BOT5006", "서버가 과부하 상태일 시"),
 
     // Analysis Error Status
-    NO_REPORT_PICTURE(HttpStatus.NOT_FOUND, "ANALYSIS4001", "요청한 사진을 찾지 못"),
+    ANALYSIS_NOT_FOUND(HttpStatus.NOT_FOUND, "ANALYSIS4001", "요청한 분석을 찾지 못한 경우"),
     AI_ANALYSIS_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "ANALYSIS5002", "AI API 측의 오류로 분석을 실패"),
-
     // Game Error Status
     MISSING_DRAWING_DATA(HttpStatus.BAD_REQUEST, "GAME4001", "그림데이터가 누락됐을 경우"),
     DRAWING_SAVE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "GAME5001", "그림 저장에 실패했을 경우"),
@@ -148,7 +148,8 @@ public enum GlobalErrorStatus implements ApiErrorCodeInterface {
     UNSUPPORTED_FILE_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "FILE4001", "지원하지 않는 파일 형식 업로드"),
     MAX_FILE_COUNT_EXCEED(HttpStatus.BAD_REQUEST, "FILE4002", "2개 이상의 파일을 첨부하려고 시도"),
     FILE_SIZE_EXCEEDED(HttpStatus.PAYLOAD_TOO_LARGE, "FILE4003", "파일 용량 제한 초과"),
-    PICTURE_UPLOAD_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "FILE5004", "파일 업로드에 실패"),
+    FILE_UPLOAD_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "FILE5004", "파일 업로드에 실패"),
+    FILE_NOT_FOUND(HttpStatus.NOT_FOUND, "FILE5005", "존재하지 않는 파일입니다.")
     ;
 
     private final HttpStatus httpStatus;
