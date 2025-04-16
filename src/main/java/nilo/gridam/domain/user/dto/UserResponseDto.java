@@ -29,4 +29,12 @@ public class UserResponseDto {
     public static class SmsAuth {
         private String phoneNum;
     }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class SmsVerify {
+        private boolean isAuth;
+    }
 }

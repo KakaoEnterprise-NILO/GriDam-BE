@@ -8,5 +8,5 @@ import nilo.gridam.global.auth.dto.TokenRequestDto;
 public interface SmsService {
     UserResponseDto.SmsAuth sendSms(UserRequestDto.SmsAuth request);
 
-    String verifyCode(UserRequestDto.SmsVerify request);
+    UserResponseDto.SmsVerify verifyCode(UserRequestDto.SmsVerify request);
 }

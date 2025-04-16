@@ -36,4 +36,10 @@ public class UserConverter {
                 .phoneNum(request.getPhoneNum())
                 .build();
     }
+
+    public static UserResponseDto.SmsVerify toSmsVerifyDto(boolean isAuth) {
+        return UserResponseDto.SmsVerify.builder()
+                .isAuth(isAuth)
+                .build();
+    }
 }

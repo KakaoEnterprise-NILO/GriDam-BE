@@ -41,6 +41,9 @@ public class UserRequestDto {
         @NotEmpty(message = "전화번호를 입력해주세요")
         @Pattern(regexp = "^\\d{3}-\\d{3,4}-\\d{4}$", message = "전화번호 형식이 올바르지 않습니다. (예: 010-1234-5678)")
         private String phoneNum;
+
+        @Schema(description = "인증 여부")
+        private boolean isAuth;
     }
 
     @Schema(description = "SMS 인증 DTO")
@@ -82,7 +85,7 @@ public class UserRequestDto {
 
         @Schema(description = "로그인 pw")
         @NotEmpty(message = "비밀번호를 입력해주세요")
-        @Size(max = 10, message = "비밀번호는 10자 이내로 입력해주세요.")
+        @Size(min = 8, max = 20, message = "비밀번호는 10자 이내로 입력해주세요.")
         private String password;
     }
 

@@ -53,12 +53,13 @@ public class SmsServiceImpl implements SmsService {
     }
 
     @Override // SmsService 인터페이스의 메서드를 구현
-    public String verifyCode(UserRequestDto.SmsVerify request) {
+    public UserResponseDto.SmsVerify verifyCode(UserRequestDto.SmsVerify request) {
         String phoneNum = request.getPhoneNum().replaceAll("-", ""); // 전화번호에서 '-' 제거
         if (isVerify(phoneNum, request.getCertificationCode())) { // 인증 코드 검증
             smsRepository.deleteSmsCertification(phoneNum); // 검증이 성공하면 Redis에서 인증 코드 삭제
-            return "인증 성공했습니다!"; // 인증 성공 반환
+            return UserConverter.toSmsVerifyDto(true); // 인증 성공 반환
         } else {
+            smsRepository.deleteSmsCertification(phoneNum); // 인증 실패 시 Redis에서 인증 코드 삭제
             throw new RestApiException(AuthErrorStatus.SMS_AUTH_FAIL); // 인증 실패 시 예외 던짐
         }
     }

@@ -55,7 +55,7 @@ public class AuthController {
 
     @PostMapping("/sms/verify")
     @Operation(summary = "인증 문자 검증 API", description = "해당 번호로 받은 인증 문자를 검증합니다.")
-    public ApiResponse<?> verifyCode(@RequestBody @Valid UserRequestDto.SmsVerify request){
+    public ApiResponse<UserResponseDto.SmsVerify> verifyCode(@RequestBody @Valid UserRequestDto.SmsVerify request){
         return ApiResponse.onSuccess(smsService.verifyCode(request));
     }
 }
