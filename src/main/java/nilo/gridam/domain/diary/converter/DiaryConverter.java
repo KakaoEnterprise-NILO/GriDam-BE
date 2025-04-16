@@ -16,7 +16,7 @@ public class DiaryConverter {
     public static DiaryResponseDto.detailResponse toDto(Diary diary) {
         return DiaryResponseDto.detailResponse.builder()
                 .id(diary.getId())
-                .childId(diary.getChild().getUser().getId())
+                .childId(diary.getChild().getId())
                 .childName(diary.getChild().getName())
                 .imageId(diary.getImage().getId())
                 .content(diary.getContent())
