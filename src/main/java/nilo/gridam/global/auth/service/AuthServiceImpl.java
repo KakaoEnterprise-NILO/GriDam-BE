@@ -1,25 +1,24 @@
 package nilo.gridam.global.auth.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
 import nilo.gridam.global.auth.util.RedisUtil;
 import nilo.gridam.global.exception.RestApiException;
-import nilo.gridam.global.exception.code.status.GlobalErrorStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
@@ -35,7 +34,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponseDto.SignUp parentSignUp(UserRequestDto.ParentSignUp request) {
         if (userRepository.existsByUserID(request.getUserID())) {
-            throw new RestApiException(GlobalErrorStatus.ALREADY_EXIST_USER);
+            throw new RestApiException(UserErrorStatus.ALREADY_EXIST_USER);
         }
 
         User user = UserConverter.toUser(request, passwordEncoder);
@@ -71,12 +70,12 @@ public class AuthServiceImpl implements AuthService {
         // 2. Redis에서 User ID 기반으로 저장된 Refresh Token 조회
         String storedRefreshToken = redisUtil.findByKey(userID);
         if (storedRefreshToken == null) {
-            throw new RestApiException(GlobalErrorStatus._ALREADY_LOGOUT);
+            throw new RestApiException(UserErrorStatus._ALREADY_LOGOUT);
         }
 
         // 3. 요청된 Refresh Token과 Redis에 저장된 값 비교
         if (!storedRefreshToken.equals(request.getRefreshToken())) {
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN_INFO);
+            throw new RestApiException(AuthErrorStatus.INVALID_TOKEN_INFO);
         }
 
         // 4. 새로운 토큰 생성 (Access & Refresh)
@@ -86,7 +85,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public String logout(UserRequestDto.Logout request){
         if (!jwtTokenProvider.validateToken(request.getAccessToken())){
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN);
+            throw new RestApiException(AuthErrorStatus.INVALID_TOKEN);
         }
 
         Authentication authentication = jwtTokenProvider.getAuthentication(request.getAccessToken());
