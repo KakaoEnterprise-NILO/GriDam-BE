@@ -31,5 +31,9 @@ public class UserConverter {
         return new UsernamePasswordAuthenticationToken(request.getUserID(), request.getPassword());
     }
 
-
+    public static UserResponseDto.SmsAuth toSmsAuthDto(UserRequestDto.SmsAuth request) {
+        return UserResponseDto.SmsAuth.builder()
+                .phoneNum(request.getPhoneNum())
+                .build();
+    }
 }
