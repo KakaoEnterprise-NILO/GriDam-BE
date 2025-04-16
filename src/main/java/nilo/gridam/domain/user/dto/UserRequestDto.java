@@ -44,6 +44,10 @@ public class UserRequestDto {
 
         @Schema(description = "인증 여부")
         private boolean isAuth;
+
+        @Schema(description = "가족 코드")
+        @Pattern(regexp = "^$|^[A-Za-z0-9]{6}$", message = "가족 코드는 6자리 영문 대,소문자와 숫자로 이루어져야 합니다.")
+        private String familyCode;
     }
 
     @Schema(description = "SMS 인증 DTO")

@@ -2,10 +2,13 @@ package nilo.gridam.global.auth.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.converter.FamilyConverter;
 import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
+import nilo.gridam.domain.user.entity.Family;
 import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.FamilyRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
@@ -27,6 +30,7 @@ public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
     private final UserRepository userRepository;
+    private final FamilyRepository familyRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final RedisUtil redisUtil;
@@ -37,7 +41,16 @@ public class AuthServiceImpl implements AuthService {
             throw new RestApiException(UserErrorStatus.ALREADY_EXIST_USER);
         }
 
-        User user = UserConverter.toUser(request, passwordEncoder);
+        Family family;
+        if(request.getFamilyCode() == null || request.getFamilyCode().isBlank()) {
+            family = FamilyConverter.toFamily();
+            familyRepository.save(family);
+        } else {
+            family = familyRepository.findByCode(request.getFamilyCode())
+                    .orElseThrow(() -> new RestApiException(UserErrorStatus.INVALID_FAMILY_CODE));
+        }
+
+        User user = UserConverter.toUser(request, family, passwordEncoder);
         return UserConverter.toSignUpDto(userRepository.save(user));
     }
 
