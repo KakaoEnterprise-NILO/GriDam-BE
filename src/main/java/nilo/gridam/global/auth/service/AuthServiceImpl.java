@@ -2,12 +2,17 @@ package nilo.gridam.global.auth.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.converter.ChildConverter;
 import nilo.gridam.domain.user.converter.FamilyConverter;
 import nilo.gridam.domain.user.converter.UserConverter;
+import nilo.gridam.domain.user.dto.ChildRequestDto;
+import nilo.gridam.domain.user.dto.ChildResponseDto;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
+import nilo.gridam.domain.user.entity.Child;
 import nilo.gridam.domain.user.entity.Family;
 import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.ChildRepository;
 import nilo.gridam.domain.user.repository.FamilyRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
@@ -31,6 +36,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
     private final UserRepository userRepository;
     private final FamilyRepository familyRepository;
+    private final ChildRepository childRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final RedisUtil redisUtil;
@@ -52,6 +58,20 @@ public class AuthServiceImpl implements AuthService {
 
         User user = UserConverter.toUser(request, family, passwordEncoder);
         return UserConverter.toSignUpDto(userRepository.save(user));
+    }
+
+    @Override
+    public ChildResponseDto.SignUp childSignUp(ChildRequestDto.ChildSignUp request) {
+
+        Family family = familyRepository.findByCode(request.getFamilyCode())
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.INVALID_FAMILY_CODE));
+
+        // TODO :
+        //  아이의 아바타 생성
+
+        Child child = ChildConverter.toChild(request, family);
+
+        return ChildConverter.toChildSignUpDto(childRepository.save(child));
     }
 
     @Override
@@ -83,7 +103,7 @@ public class AuthServiceImpl implements AuthService {
         // 2. Redis에서 User ID 기반으로 저장된 Refresh Token 조회
         String storedRefreshToken = redisUtil.findByKey(userID);
         if (storedRefreshToken == null) {
-            throw new RestApiException(UserErrorStatus._ALREADY_LOGOUT);
+            throw new RestApiException(UserErrorStatus.ALREADY_LOGOUT);
         }
 
         // 3. 요청된 Refresh Token과 Redis에 저장된 값 비교

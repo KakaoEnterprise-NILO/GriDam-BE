@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import nilo.gridam.domain.user.dto.ChildRequestDto;
+import nilo.gridam.domain.user.dto.ChildResponseDto;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
@@ -23,10 +25,16 @@ public class AuthController {
     private final AuthService authService;
     private final SmsService smsService;
 
-    @PostMapping("/signup")
+    @PostMapping("/signup/parent")
     @Operation(summary = "부모 회원가입 API", description = "부모로 회원가입 진행")
     public ApiResponse<UserResponseDto.SignUp> signUp(@RequestBody @Valid UserRequestDto.ParentSignUp request) {
         return ApiResponse.onSuccess(authService.parentSignUp(request));
+    }
+
+    @PostMapping("/signup/child")
+    @Operation(summary = "아이 회원가입 API", description = "아이로 회원가입 진행")
+    public ApiResponse<ChildResponseDto.SignUp> verifyCode(@RequestBody @Valid ChildRequestDto.ChildSignUp request){
+        return ApiResponse.onSuccess(authService.childSignUp(request));
     }
 
     @PostMapping("/login")
