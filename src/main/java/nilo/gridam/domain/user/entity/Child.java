@@ -2,6 +2,7 @@ package nilo.gridam.domain.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.enums.Gender;
 
 import java.util.UUID;
@@ -13,16 +14,11 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Child {
+public class Child extends BaseEntity {
 
     @Id
     @Column(name = "user_id", columnDefinition = "BINARY(16)")
     private UUID id;
-
-    @OneToOne
-    @MapsId
-    @JoinColumn(name = "user_id")
-    private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "family_id", nullable = false)

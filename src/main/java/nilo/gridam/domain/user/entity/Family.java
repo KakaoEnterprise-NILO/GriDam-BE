@@ -20,12 +20,11 @@ public class Family extends BaseEntity {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @OneToOne
-    @JoinColumn(name = "parent_id", columnDefinition = "BINARY(16)", nullable = false)
-    private User parent;
-
     @Column(name = "code", nullable = false, unique = true, length = 6)
     private String code;
+
+    @OneToMany(mappedBy = "family", cascade = CascadeType.ALL)
+    private List<User> parents;
 
     @OneToMany(mappedBy = "family", cascade = CascadeType.ALL)
     private List<Child> children;
