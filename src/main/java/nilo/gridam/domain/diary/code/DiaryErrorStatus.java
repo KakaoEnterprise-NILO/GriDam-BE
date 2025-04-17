@@ -18,6 +18,7 @@ public enum DiaryErrorStatus implements ApiErrorCodeInterface {
     // Analysis Error Status
     NO_REPORT_PICTURE(HttpStatus.NOT_FOUND, "ANALYSIS4001", "요청한 사진을 찾지 못했습니다."),
     AI_ANALYSIS_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "ANALYSIS5002", "AI API 측의 오류로 분석을 실패했습니다."),
+    ANALYSIS_NOT_FOUND(HttpStatus.NOT_FOUND, "ANALYSIS5002", "분석 결과를 찾을 수 없습니다."),
     ;
 
     private final HttpStatus httpStatus;

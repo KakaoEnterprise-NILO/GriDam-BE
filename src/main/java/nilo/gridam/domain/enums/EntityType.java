@@ -12,7 +12,7 @@ import java.util.UUID;
 public enum EntityType {
 
     USER(User.class, UUID.class),
-    DIARY(Diary.class, Long.class),
+    DIARY(Diary.class, UUID.class),
     POST(Post.class, Long.class),
 
     AVATAR(Avatar.class, Long.class);
