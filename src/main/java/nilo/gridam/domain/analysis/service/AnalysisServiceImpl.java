@@ -27,7 +27,6 @@ public class AnalysisServiceImpl implements AnalysisService {
     private final DiaryRepository diaryRepository;
     private final ImageRepository imageRepository;
     private final AnalysisRepository analysisRepository;
-    private final DiarySendTemplate diarySendTemplate;
     private final FastApiConfig fastApiConfig;
 
     @Override
@@ -48,7 +47,6 @@ public class AnalysisServiceImpl implements AnalysisService {
                 .url(fullUrl)
                 .content(diary.getContent())
                 .build();
-        AnalysisResponseDto.CreateAnalysis response = diarySendTemplate.sendGenerateAnalysisRequest(analysisRequest);
         /*
         Analysis analysis = Analysis.builder()
                 .diary(diary)
