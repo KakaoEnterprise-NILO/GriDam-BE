@@ -18,6 +18,8 @@ public enum AuthErrorStatus implements ApiErrorCodeInterface {
     INVALID_TOKEN_INFO(HttpStatus.BAD_REQUEST, "AUTH4005", "토큰 정보가 잘못되었습니다."),
     NOT_EXIST_AUTH_INFO(HttpStatus.BAD_REQUEST, "AUTH4006", "인증 정보가 없습니다."),
     INVALID_AUTH_TYPE(HttpStatus.BAD_REQUEST, "AUTH4007", "잘못된 인증 정보 타입입니다."),
+    SMS_AUTH_FAIL(HttpStatus.BAD_REQUEST, "AUTH4008", "인증번호가 일치하지 않습니다."),
+    SMS_SEND_LIMIT(HttpStatus.BAD_REQUEST, "AUTH4008", "30초내로 재발송이 불가능합니다."),
     ;
 
     private final HttpStatus httpStatus;

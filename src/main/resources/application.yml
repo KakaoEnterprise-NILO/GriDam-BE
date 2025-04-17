@@ -24,6 +24,11 @@ spring:
   jwt:
     secret: ${jwt.secret}
 
+  sms:
+    SMS_API_KEY: ${sms.SMS_API_KEY}
+    SMS_API_SECRET: ${sms.SMS_API_SECRET}
+    SMS_SENDER: ${sms.SMS_SENDER}
+
   servlet:
     multipart:
       enabled: true
