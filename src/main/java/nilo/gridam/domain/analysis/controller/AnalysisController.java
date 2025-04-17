@@ -2,6 +2,7 @@ package nilo.gridam.domain.analysis.controller;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.analysis.dto.AnalysisRequestDto;
 import nilo.gridam.domain.analysis.dto.AnalysisResponseDto;
 import nilo.gridam.domain.analysis.service.AnalysisService;
@@ -12,6 +13,7 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
+@Slf4j
 @RequestMapping("/api/analysis")
 @Tag(name = "analysis", description = "심리분석 API 입니다.")
 public class AnalysisController {
@@ -25,7 +27,7 @@ public class AnalysisController {
 
     @PostMapping("/result")
     public ApiResponse<AnalysisResponseDto.CreateAnalysis> saveAnalysisResult(@RequestBody AnalysisRequestDto.CreateAnalysis request) {
-        System.out.println("[DEBUG] 분석 결과 저장 시작: " + request.getContent());
+        log.debug("분석 결과 저장 시작: {}", request.getContent());
         return ApiResponse.onSuccess(analysisService.saveAnalysisResult(request));
     }
 
