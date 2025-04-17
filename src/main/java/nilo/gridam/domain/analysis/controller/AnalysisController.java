@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/analysis")
+@RequestMapping("/api/analysis")
 @Tag(name = "analysis", description = "심리분석 API 입니다.")
 public class AnalysisController {
     private final AnalysisService analysisService;

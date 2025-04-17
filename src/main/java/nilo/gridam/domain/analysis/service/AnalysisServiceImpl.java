@@ -7,13 +7,14 @@ import nilo.gridam.domain.analysis.dto.AnalysisRequestDto;
 import nilo.gridam.domain.analysis.dto.AnalysisResponseDto;
 import nilo.gridam.domain.analysis.entity.Analysis;
 import nilo.gridam.domain.analysis.repository.AnalysisRepository;
+import nilo.gridam.domain.diary.code.DiaryErrorStatus;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.image.code.ImageErrorStatus;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.image.repository.ImageRepository;
 import nilo.gridam.global.auth.config.FastApiConfig;
 import nilo.gridam.global.exception.RestApiException;
-import nilo.gridam.global.exception.code.status.GlobalErrorStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,10 +34,10 @@ public class AnalysisServiceImpl implements AnalysisService {
     public void createAnalysis(UUID diaryId) {
         //Diary 조회
         Diary diary = diaryRepository.findById(diaryId)
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus.DIR_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
         //Image 조회
         Image image = imageRepository.findById(diary.getImage().getId())
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus.FILE_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(ImageErrorStatus.FILE_NOT_FOUND));
 
         String fullUrl = fastApiConfig.getBaseUrl() + image.getUrl();
 
@@ -63,7 +64,7 @@ public class AnalysisServiceImpl implements AnalysisService {
     @Override
     public AnalysisResponseDto.CreateAnalysis saveAnalysisResult(AnalysisRequestDto.CreateAnalysis request) {
         Diary diary = diaryRepository.findById(request.getDiaryId())
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus.DIR_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
 
         Analysis analysis = AnalysisConverter.toEntity(request);
         analysis.setDiary(diary);
@@ -78,10 +79,10 @@ public class AnalysisServiceImpl implements AnalysisService {
     @Override
     public AnalysisResponseDto.GetAnalysis getAnalysis(UUID diaryId) {
         Diary diary = diaryRepository.findById(diaryId)
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus.DIR_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
 
         Analysis analysis = analysisRepository.findByDiary(diary)
-                .orElseThrow(() -> new RestApiException(GlobalErrorStatus.ANALYSIS_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.ANALYSIS_NOT_FOUND));
 
         return AnalysisConverter.toGetDto(analysis);
     }

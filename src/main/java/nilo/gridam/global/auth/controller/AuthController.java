@@ -6,13 +6,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
-import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
 import nilo.gridam.global.auth.service.AuthService;
 import nilo.gridam.global.auth.service.SmsService;
 import nilo.gridam.global.base.ApiResponse;
-import nilo.gridam.global.exception.code.status.GlobalErrorStatus;
 import org.springframework.web.bind.annotation.*;
 
 @Slf4j
