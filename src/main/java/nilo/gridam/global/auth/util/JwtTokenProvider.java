@@ -4,9 +4,9 @@ import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import lombok.extern.slf4j.Slf4j;
+import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.exception.RestApiException;
-import nilo.gridam.global.exception.code.status.GlobalErrorStatus;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -108,7 +108,7 @@ public class JwtTokenProvider {
 
         // Refresh Token 검증 및 클레임에서 Refresh Token 여부 확인
         if (!validateToken(refreshToken) || claims.get("isRefreshToken") == null || !Boolean.TRUE.equals(claims.get("isRefreshToken"))) {
-            throw new RestApiException(GlobalErrorStatus.TOKEN_REISSUE_ERROR);
+            throw new RestApiException(AuthErrorStatus.TOKEN_REISSUE_ERROR);
         }
 
         String userID = claims.getSubject();
@@ -133,7 +133,7 @@ public class JwtTokenProvider {
         Claims claims = parseClaims(token);
 
         if (claims.get(AUTHORITIES_KEY) == null) {
-            throw new RestApiException(GlobalErrorStatus.NOT_EXIST_AUTH_INFO);
+            throw new RestApiException(AuthErrorStatus.NOT_EXIST_AUTH_INFO);
         }
 
         // 클레임에서 권한 가져오기
@@ -155,13 +155,13 @@ public class JwtTokenProvider {
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token); // 토큰 파싱하여 유효성 검증
             return true; // 유효한 토큰일 경우 true 반환
         } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN); // 토큰이 잘못된 경우 예외 처리
+            throw new RestApiException(AuthErrorStatus.INVALID_TOKEN); // 토큰이 잘못된 경우 예외 처리
         } catch (ExpiredJwtException e) {
-            throw new RestApiException(GlobalErrorStatus.TOKEN_EXPIRE_ERROR); // 토큰이 만료된 경우 예외 처리
+            throw new RestApiException(AuthErrorStatus.TOKEN_EXPIRE_ERROR); // 토큰이 만료된 경우 예외 처리
         } catch (UnsupportedJwtException | IllegalArgumentException e) {
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN); // 지원하지 않는 토큰이거나 잘못된 형식의 경우 예외 처리
+            throw new RestApiException(AuthErrorStatus.INVALID_TOKEN); // 지원하지 않는 토큰이거나 잘못된 형식의 경우 예외 처리
         } catch (Exception e) {
-            throw new RestApiException(GlobalErrorStatus.INVALID_TOKEN); // 그 외 예외 처리
+            throw new RestApiException(AuthErrorStatus.INVALID_TOKEN); // 그 외 예외 처리
         }
     }
 

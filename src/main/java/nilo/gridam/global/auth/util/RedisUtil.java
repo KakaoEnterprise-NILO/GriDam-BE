@@ -20,7 +20,7 @@ public class RedisUtil {
 
     // 만료 시간이 있는 새로운 메서드 추가
     public void save(String key, String value, Long expiration) {
-        redisTemplate.opsForValue().set(key, value, expiration, TimeUnit.MILLISECONDS);
+        redisTemplate.opsForValue().set(key, value, expiration, TimeUnit.SECONDS);
     }
 
     // 선택적: 시간 단위까지 지정할 수 있는 메서드 추가
@@ -41,5 +41,9 @@ public class RedisUtil {
 
     public void logout(String accessToken, Long expiration) {
         redisTemplate.opsForValue().set(accessToken,"logout", expiration, TimeUnit.MILLISECONDS);
+    }
+
+    public boolean hasKey(String key) {
+        return Boolean.TRUE.equals(redisTemplate.hasKey(key));
     }
 }

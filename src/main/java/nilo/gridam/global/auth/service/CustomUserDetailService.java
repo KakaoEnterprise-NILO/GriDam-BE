@@ -1,9 +1,11 @@
 package nilo.gridam.global.auth.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.auth.entity.CustomUserDetails;
+import nilo.gridam.global.exception.RestApiException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -22,7 +24,7 @@ public class CustomUserDetailService implements UserDetailsService {
     public UserDetails loadUserByUsername(String userID) throws UsernameNotFoundException {
         return userRepository.findByUserID(userID)
                 .map(this::createUserDetails)
-                .orElseThrow(() -> new UsernameNotFoundException(userID + " -> 데이터베이스에서 찾을 수 없습니다."));
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
     }
 
     // DB 에 User 값이 존재한다면 UserDetails 객체로 만들어서 리턴
