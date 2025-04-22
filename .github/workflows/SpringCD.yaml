@@ -1,4 +1,4 @@
-name: CD Pipeline - Deploy with Docker Compose
+name: CD Pipeline - Deploy with Docker Compose # CD 작동 테스트 명령문
 
 on:
   repository_dispatch:
