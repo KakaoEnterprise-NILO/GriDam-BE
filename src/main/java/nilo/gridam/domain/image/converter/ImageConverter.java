@@ -23,6 +23,14 @@ public class ImageConverter {
                 .build();
     }
 
+    public static Image toImage(String imageUrl, EntityType entityType, String entityId) {
+        return Image.builder()
+                .url(imageUrl)
+                .entityType(entityType)
+                .entityId(entityId)
+                .build();
+    }
+
     public static ImageResponseDto.ImageUpload toUploadDto(Image image) {
         return ImageResponseDto.ImageUpload.builder()
                 .id(image.getId())

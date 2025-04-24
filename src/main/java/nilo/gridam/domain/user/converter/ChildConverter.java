@@ -1,5 +1,6 @@
 package nilo.gridam.domain.user.converter;
 
+import nilo.gridam.domain.avatar.entity.Avatar;
 import nilo.gridam.domain.user.dto.ChildRequestDto;
 import nilo.gridam.domain.user.dto.ChildResponseDto;
 import nilo.gridam.domain.user.entity.Child;
@@ -19,10 +20,11 @@ public class ChildConverter {
                 .build();
     }
 
-    public static ChildResponseDto.SignUp toChildSignUpDto(Child child) {
+    public static ChildResponseDto.SignUp toChildSignUpDto(Child child, Avatar avatar) {
         return ChildResponseDto.SignUp.builder()
                 .id(child.getId())
                 .familyCode(child.getFamily().getCode())
+                .avatarUrl(avatar.getImage().getUrl())
                 .build();
     }
 }
