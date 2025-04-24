@@ -16,5 +16,6 @@ public class ChildResponseDto {
     public static class SignUp {
         private UUID id;
         private String familyCode;
+        private String avatarUrl;
     }
 }
