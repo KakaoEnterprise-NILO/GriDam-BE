@@ -3,8 +3,8 @@ package nilo.gridam.domain.diary.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.image.entity.Image;
-import nilo.gridam.domain.user.entity.Child;
 import nilo.gridam.domain.common.BaseEntity;
+import nilo.gridam.domain.user.entity.User;
 
 import java.util.UUID;
 
@@ -23,19 +23,9 @@ public class Diary extends BaseEntity {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "child_id", columnDefinition = "BINARY(16)", nullable = false)
-    private Child child;
-
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "image_id", nullable = false)
-    private Image image;
+    @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
+    private User user;
 
     @Column(name = "content", columnDefinition = "TEXT")
     private String content;
-
-    // 일기 수정 함수
-    public void updateDiary(String content, Image image) {
-        this.content = content;
-        this.image = image;
-    }
 }

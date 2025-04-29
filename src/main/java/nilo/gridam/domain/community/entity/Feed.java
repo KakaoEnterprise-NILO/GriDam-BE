@@ -2,20 +2,17 @@ package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import nilo.gridam.domain.enums.BoardType;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.common.BaseEntity;
 
-import java.util.UUID;
-
 @Entity
-@Table(name = "post")
+@Table(name = "feed")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Post extends BaseEntity {
+public class Feed extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,10 +23,10 @@ public class Post extends BaseEntity {
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
     private User user;
 
-    @Column(name = "title", length = 255, nullable = false)
+    @Column(name = "title", length = 30, nullable = false)
     private String title;
 
-    @Column(name = "content", length = 255, nullable = false)
+    @Column(name = "content", length = 300, nullable = false)
     private String content;
 
     @Enumerated(EnumType.STRING)
@@ -39,8 +36,4 @@ public class Post extends BaseEntity {
     @Builder.Default
     @Column(name = "is_hidden", nullable = false)
     private boolean isHidden = false;
-
-    @Builder.Default
-    @Column(name = "view", nullable = false)
-    private Long view = 0L;
 }

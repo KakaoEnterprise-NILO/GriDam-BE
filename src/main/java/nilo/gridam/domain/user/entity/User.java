@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.enums.BanDuration;
+import nilo.gridam.domain.enums.SocialType;
 
 import java.util.UUID;
 
@@ -21,24 +22,24 @@ public class User extends BaseEntity {
     @Column(name = "id", columnDefinition = "BINARY(16)")
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "family_id", nullable = false)
-    private Family family;
-
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "userID", nullable = false, unique = true, length = 100)
-    private String userID;
+    @Column(name = "login_id", nullable = false, unique = true, length = 100)
+    private String loginId;
 
     @Column(name = "password", nullable = false, length = 200)
     private String password;
 
-    @Column(name = "phone_num", nullable = false, length = 50)
-    private String phoneNum;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "social_type", nullable = false)
+    private SocialType socialType;
 
-    @Column(name = "image_id")
-    private Long imageId;
+    @Column(name = "social_key", nullable = false, length = 100)
+    private String socialKey;
+
+    @Column(name = "phone_num", nullable = false, length = 20)
+    private String phoneNum;
 
     @Builder.Default
     @Column(name = "is_premium", nullable = false)

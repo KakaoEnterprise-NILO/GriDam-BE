@@ -30,6 +30,7 @@ public enum UserErrorStatus implements ApiErrorCodeInterface {
     ALREADY_EXIST_USER(HttpStatus.BAD_REQUEST, "USER4018", "이미 존재하는 사용자입니다."),
     ALREADY_LOGOUT(HttpStatus.BAD_REQUEST, "USER4019", "이미 로그아웃 된 사용자입니다."),
     INVALID_GENDER(HttpStatus.BAD_REQUEST, "USER4020", "잘못된 성별입니다."),
+    INVALID_SOCIAL_TYPE(HttpStatus.BAD_REQUEST, "USER4021", "잘못된 소셜 타입입니다."),
 
     // Family Error Status
     INVALID_FAMILY_CODE(HttpStatus.NOT_FOUND, "FAMILY4001", "존재하지 않는 가족 식별 코드입니다."),

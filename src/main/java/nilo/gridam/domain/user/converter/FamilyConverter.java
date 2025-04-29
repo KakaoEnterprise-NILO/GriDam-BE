@@ -1,7 +1,5 @@
 package nilo.gridam.domain.user.converter;
 
-import nilo.gridam.domain.user.entity.Family;
-
 import java.util.UUID;
 
 public class FamilyConverter {

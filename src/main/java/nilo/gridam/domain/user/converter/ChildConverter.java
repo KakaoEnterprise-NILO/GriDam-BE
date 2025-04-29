@@ -3,8 +3,6 @@ package nilo.gridam.domain.user.converter;
 import nilo.gridam.domain.avatar.entity.Avatar;
 import nilo.gridam.domain.user.dto.ChildRequestDto;
 import nilo.gridam.domain.user.dto.ChildResponseDto;
-import nilo.gridam.domain.user.entity.Child;
-import nilo.gridam.domain.user.entity.Family;
 
 import java.util.UUID;
 

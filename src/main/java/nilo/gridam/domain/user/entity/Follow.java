@@ -5,22 +5,23 @@ import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 
 @Entity
-@Table(name = "user_log")
+@Table(name = "follow")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserLog extends BaseEntity {
+public class Follow extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "following_id", nullable = false)
+    private User following;
 
-    @Column(name = "explanation", nullable = false, columnDefinition = "TEXT")
-    private String explanation;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "follower_id", nullable = false)
+    private User follower;
 }

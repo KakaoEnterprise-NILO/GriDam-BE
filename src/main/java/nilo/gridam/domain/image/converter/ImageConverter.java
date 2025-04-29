@@ -1,6 +1,5 @@
 package nilo.gridam.domain.image.converter;
 
-import nilo.gridam.domain.enums.EntityType;
 import nilo.gridam.domain.image.dto.ImageRequestDto;
 import nilo.gridam.domain.image.dto.ImageResponseDto;
 import nilo.gridam.domain.image.entity.Image;

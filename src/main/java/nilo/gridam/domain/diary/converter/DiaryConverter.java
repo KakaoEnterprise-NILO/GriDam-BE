@@ -3,7 +3,6 @@ package nilo.gridam.domain.diary.converter;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.entity.Diary;
-import nilo.gridam.domain.user.entity.Child;
 import nilo.gridam.domain.image.entity.Image;
 import org.springframework.data.domain.Page;
 

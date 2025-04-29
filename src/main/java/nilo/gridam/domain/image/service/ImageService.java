@@ -2,10 +2,8 @@ package nilo.gridam.domain.image.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.config.AmazonConfig;
-import nilo.gridam.domain.enums.EntityType;
 import nilo.gridam.domain.image.converter.ImageConverter;
 import nilo.gridam.domain.image.dto.ImageRequestDto;
-import nilo.gridam.domain.image.dto.ImageResponseDto;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.image.entity.Uuid;
 import nilo.gridam.domain.image.repository.ImageRepository;

@@ -2,7 +2,6 @@ package nilo.gridam.domain.user.converter;
 
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
-import nilo.gridam.domain.user.entity.Family;
 import nilo.gridam.domain.user.entity.User;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
