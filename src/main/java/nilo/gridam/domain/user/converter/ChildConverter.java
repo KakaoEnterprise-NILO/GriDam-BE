@@ -1,8 +1,6 @@
 package nilo.gridam.domain.user.converter;
 
 import nilo.gridam.domain.avatar.entity.Avatar;
-import nilo.gridam.domain.user.dto.ChildRequestDto;
-import nilo.gridam.domain.user.dto.ChildResponseDto;
 
 import java.util.UUID;
 
