@@ -1,15 +1,7 @@
 package nilo.gridam.domain.image.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Size;
 import lombok.*;
-import nilo.gridam.domain.enums.EntityType;
 import org.springframework.web.multipart.MultipartFile;
 
 @Builder

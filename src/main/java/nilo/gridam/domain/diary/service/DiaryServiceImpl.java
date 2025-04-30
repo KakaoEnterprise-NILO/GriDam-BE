@@ -10,10 +10,7 @@ import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
-import nilo.gridam.domain.user.entity.Child;
-import nilo.gridam.domain.user.repository.ChildRepository;
 import nilo.gridam.global.exception.RestApiException;
-import nilo.gridam.domain.enums.EntityType;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -3,7 +3,6 @@ package nilo.gridam.domain.image.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
-import nilo.gridam.domain.enums.EntityType;
 
 @Entity
 @Table(name = "image")
@@ -18,20 +17,7 @@ public class Image extends BaseEntity {
     @Column(name = "id")
     private Long id;
 
-    @Column(name="entity_id", nullable = true)
-    private String entityId;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name="entity_type", nullable = true)
-    private EntityType entityType;
-
     @Setter
     @Column(name = "url", nullable = false, columnDefinition = "TEXT")
     private String url;
-
-    public void assignToEntity(String entityId, EntityType entityType) {
-        this.entityId = entityId;
-        this.entityType = entityType;
-    }
-
 }

@@ -5,8 +5,6 @@ import lombok.*;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.common.BaseEntity;
 
-import java.util.UUID;
-
 @Entity
 @Table(name = "comment")
 @Getter
@@ -22,21 +20,17 @@ public class Comment extends BaseEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "post_id", nullable = false)
-    private Post post;
+    @JoinColumn(name = "feed_id", nullable = false)
+    private Feed feed;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
     private User user;
 
-    @Column(name = "content", nullable = false)
+    @Column(name = "content", length = 50, nullable = false)
     private String content;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "upper_id", nullable = true)
-    private Comment upperComment;
-
-    @Builder.Default
-    @Column(name = "is_hidden", nullable = false)
-    private boolean isHidden = false;
+    @JoinColumn(name = "parent_id")
+    private Comment parentComment;
 }

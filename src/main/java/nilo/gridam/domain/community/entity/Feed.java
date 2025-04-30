@@ -6,13 +6,13 @@ import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.common.BaseEntity;
 
 @Entity
-@Table(name = "post_likes")
+@Table(name = "feed")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class PostLikes extends BaseEntity {
+public class Feed extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,7 +23,9 @@ public class PostLikes extends BaseEntity {
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "post_id", nullable = false)
-    private Post post;
+    @Column(name = "title", length = 30, nullable = false)
+    private String title;
+
+    @Column(name = "content", length = 300, nullable = false)
+    private String content;
 }
