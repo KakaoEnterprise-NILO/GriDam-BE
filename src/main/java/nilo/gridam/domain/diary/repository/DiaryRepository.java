@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface DiaryRepository extends JpaRepository<Diary, UUID> {
 
     // 페이징 적용된 아이의 일기 목록 조회
-    @Query("SELECT d FROM Diary d WHERE d.child.user.id = :childId")
+    @Query("SELECT d FROM Diary d WHERE d.child.id = :childId")
     Page<Diary> findByChildUserId(@Param("childId") UUID childId, Pageable pageable);
 
 

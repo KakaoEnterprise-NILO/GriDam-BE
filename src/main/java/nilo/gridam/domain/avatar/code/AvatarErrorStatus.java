@@ -20,6 +20,8 @@ public enum AvatarErrorStatus implements ApiErrorCodeInterface {
     USER_SESSION_MANAGEMENT(HttpStatus.INTERNAL_SERVER_ERROR, "BOT5007", "사용자의 세션을 관리하는 과정에서 오류가 발생했습니다."),
     FUNCTION_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "BOT4008", "사용 제한을 초과했습니다."),
     SERVER_OVERLOAD(HttpStatus.SERVICE_UNAVAILABLE, "BOT5009", "서버가 과부하 상태입니다."),
+    AVATAR_GENERATE_FAIL(HttpStatus.INTERNAL_SERVER_ERROR, "BOT5010", "아바타 생성에 실패해습니다."),
+    AVATAR_NOT_FOUND(HttpStatus.NOT_FOUND, "BOT5011", "아바타가 존재하지 않습니다.."),
     ;
 
     private final HttpStatus httpStatus;

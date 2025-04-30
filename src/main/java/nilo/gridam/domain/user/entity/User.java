@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.enums.BanDuration;
-import nilo.gridam.domain.enums.Role;
 
 import java.util.UUID;
 
@@ -22,6 +21,10 @@ public class User extends BaseEntity {
     @Column(name = "id", columnDefinition = "BINARY(16)")
     private UUID id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "family_id", nullable = false)
+    private Family family;
+
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
@@ -33,10 +36,6 @@ public class User extends BaseEntity {
 
     @Column(name = "phone_num", nullable = false, length = 50)
     private String phoneNum;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "ROLE", nullable = false)
-    private Role role; // Enum: PARENT / CHILD
 
     @Column(name = "image_id")
     private Long imageId;

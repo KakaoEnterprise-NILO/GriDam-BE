@@ -1,16 +1,34 @@
 package nilo.gridam.global.auth.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.avatar.converter.AvatarConverter;
+import nilo.gridam.domain.avatar.dto.AvatarRequestDto;
+import nilo.gridam.domain.avatar.dto.AvatarResponseDto;
+import nilo.gridam.domain.avatar.entity.Avatar;
+import nilo.gridam.domain.avatar.repository.AvatarRepository;
+import nilo.gridam.domain.avatar.service.AvatarService;
+import nilo.gridam.domain.enums.EntityType;
+import nilo.gridam.domain.image.converter.ImageConverter;
+import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.repository.ImageRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.converter.ChildConverter;
+import nilo.gridam.domain.user.converter.FamilyConverter;
 import nilo.gridam.domain.user.converter.UserConverter;
+import nilo.gridam.domain.user.dto.ChildRequestDto;
+import nilo.gridam.domain.user.dto.ChildResponseDto;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
+import nilo.gridam.domain.user.entity.Child;
+import nilo.gridam.domain.user.entity.Family;
 import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.ChildRepository;
+import nilo.gridam.domain.user.repository.FamilyRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
-import nilo.gridam.global.auth.util.JwtTokenProvider;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
+import nilo.gridam.global.auth.util.JwtTokenProvider;
 import nilo.gridam.global.auth.util.RedisUtil;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -27,9 +45,14 @@ public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
     private final UserRepository userRepository;
+    private final FamilyRepository familyRepository;
+    private final ChildRepository childRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final RedisUtil redisUtil;
+    private final AvatarService avatarService;
+    private final AvatarRepository avatarRepository;
+    private final ImageRepository imageRepository;
 
     @Override
     public UserResponseDto.SignUp parentSignUp(UserRequestDto.ParentSignUp request) {
@@ -37,8 +60,43 @@ public class AuthServiceImpl implements AuthService {
             throw new RestApiException(UserErrorStatus.ALREADY_EXIST_USER);
         }
 
-        User user = UserConverter.toUser(request, passwordEncoder);
+        Family family;
+        if(request.getFamilyCode() == null || request.getFamilyCode().isBlank()) {
+            family = FamilyConverter.toFamily();
+            familyRepository.save(family);
+        } else {
+            family = familyRepository.findByCode(request.getFamilyCode())
+                    .orElseThrow(() -> new RestApiException(UserErrorStatus.INVALID_FAMILY_CODE));
+        }
+
+        User user = UserConverter.toUser(request, family, passwordEncoder);
         return UserConverter.toSignUpDto(userRepository.save(user));
+    }
+
+    @Override
+    public ChildResponseDto.SignUp childSignUp(ChildRequestDto.ChildSignUp request) {
+
+        Family family = familyRepository.findByCode(request.getFamilyCode())
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.INVALID_FAMILY_CODE));
+
+        Child child = ChildConverter.toChild(request, family);
+        childRepository.save(child);
+
+        AvatarRequestDto.GenerateAvatar avatarRequest = AvatarConverter.toAvatarRequest(request);
+        AvatarResponseDto.GenerateAvatar avatarResponse = avatarService.generateAvatar(avatarRequest);
+
+        Avatar avatar = AvatarConverter.toAvatar(child, avatarResponse.getAvatarName());
+
+        Image image = ImageConverter.toImage(avatarResponse.getImageUrl(), EntityType.AVATAR, null);
+        imageRepository.save(image);
+
+        avatar.setImage(image);
+        avatarRepository.save(avatar);
+
+        image.setEntityId(avatar.getId().toString());
+        imageRepository.save(image);
+
+        return ChildConverter.toChildSignUpDto(child, avatar);
     }
 
     @Override
@@ -70,7 +128,7 @@ public class AuthServiceImpl implements AuthService {
         // 2. Redis에서 User ID 기반으로 저장된 Refresh Token 조회
         String storedRefreshToken = redisUtil.findByKey(userID);
         if (storedRefreshToken == null) {
-            throw new RestApiException(UserErrorStatus._ALREADY_LOGOUT);
+            throw new RestApiException(UserErrorStatus.ALREADY_LOGOUT);
         }
 
         // 3. 요청된 Refresh Token과 Redis에 저장된 값 비교

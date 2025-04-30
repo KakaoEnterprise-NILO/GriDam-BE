@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.image.entity.Image;
-import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.entity.Child;
 
 @Entity
 @Table(name = "avatar")
@@ -20,8 +20,8 @@ public class Avatar extends BaseEntity {
     private Long id;
 
     @OneToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "child_id", nullable = false)
+    private Child child;
 
     @OneToOne
     @JoinColumn(name = "image_id", nullable = false)
