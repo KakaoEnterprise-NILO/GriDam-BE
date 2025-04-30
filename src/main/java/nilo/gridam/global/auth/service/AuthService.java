@@ -6,9 +6,7 @@ import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
 
 public interface AuthService {
-    UserResponseDto.SignUp parentSignUp(UserRequestDto.ParentSignUp request);
-
-    ChildResponseDto.SignUp childSignUp(ChildRequestDto.ChildSignUp request);
+    UserResponseDto.SignUp signUp(UserRequestDto.SignUp request);
 
     JwtToken login(UserRequestDto.Login request);
 

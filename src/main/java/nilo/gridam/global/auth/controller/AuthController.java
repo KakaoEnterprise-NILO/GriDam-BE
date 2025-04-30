@@ -22,15 +22,9 @@ public class AuthController {
     private final SmsService smsService;
 
     @PostMapping("/signup/parent")
-    @Operation(summary = "부모 회원가입 API", description = "부모로 회원가입 진행")
-    public ApiResponse<UserResponseDto.SignUp> signUp(@RequestBody @Valid UserRequestDto.ParentSignUp request) {
+    @Operation(summary = "부모 회원가입 API", description = "jwt 기본 회원가입")
+    public ApiResponse<UserResponseDto.SignUp> signUp(@RequestBody @Valid UserRequestDto.SignUp request) {
         return ApiResponse.onSuccess(authService.parentSignUp(request));
-    }
-
-    @PostMapping("/signup/child")
-    @Operation(summary = "아이 회원가입 API", description = "아이로 회원가입 진행")
-    public ApiResponse<ChildResponseDto.SignUp> verifyCode(@RequestBody @Valid ChildRequestDto.ChildSignUp request){
-        return ApiResponse.onSuccess(authService.childSignUp(request));
     }
 
     @PostMapping("/login")
