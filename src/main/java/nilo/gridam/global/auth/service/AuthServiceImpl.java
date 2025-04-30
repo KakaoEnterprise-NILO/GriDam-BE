@@ -11,8 +11,6 @@ import nilo.gridam.domain.image.converter.ImageConverter;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.image.repository.ImageRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
-import nilo.gridam.domain.user.converter.ChildConverter;
-import nilo.gridam.domain.user.converter.FamilyConverter;
 import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;

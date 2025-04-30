@@ -16,11 +16,11 @@ public class UserRequestDto {
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    public static class ParentSignUp {
+    public static class SignUp {
         @Schema(description = "로그인 id")
         @NotEmpty(message = "로그인 아이디를 입력해주세요")
         @Size(max = 20, message = "아이디는 20자 이내로 입력해주세요.")
-        private String userID;
+        private String loginId;
 
         @Schema(description = "로그인 pw")
         @NotEmpty(message = "비밀번호를 입력해주세요")

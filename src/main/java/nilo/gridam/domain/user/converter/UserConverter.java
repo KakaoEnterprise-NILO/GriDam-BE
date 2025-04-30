@@ -11,16 +11,14 @@ public class UserConverter {
     public static UserResponseDto.SignUp toSignUpDto(User user) {
         return UserResponseDto.SignUp.builder()
                 .id(user.getId())
-                .userID(user.getUserID())
+                .loginId(user.getLoginId())
                 .password(user.getPassword())
-                .familyCode(user.getFamily().getCode())
                 .build();
     }
 
-    public static User toUser(UserRequestDto.ParentSignUp request, Family family, PasswordEncoder passwordEncoder) {
+    public static User toUser(UserRequestDto.SignUp request, PasswordEncoder passwordEncoder) {
         return User.builder()
-                .userID(request.getUserID())
-                .family(family)
+                .loginId(request.getLoginId())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .name(request.getName())
                 .phoneNum(request.getPhoneNum())

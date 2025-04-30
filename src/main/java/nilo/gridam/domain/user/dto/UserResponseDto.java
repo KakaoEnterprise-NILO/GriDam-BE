@@ -15,9 +15,8 @@ public class UserResponseDto {
     @Builder
     public static class SignUp {
         private UUID id;
-        private String userID;
+        private String loginId;
         private String password;
-        private String familyCode;
     }
 
     @Getter
