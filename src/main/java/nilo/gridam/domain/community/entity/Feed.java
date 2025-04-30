@@ -28,12 +28,4 @@ public class Feed extends BaseEntity {
 
     @Column(name = "content", length = 300, nullable = false)
     private String content;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "board_type", nullable = false)
-    private BoardType boardType;
-
-    @Builder.Default
-    @Column(name = "is_hidden", nullable = false)
-    private boolean isHidden = false;
 }

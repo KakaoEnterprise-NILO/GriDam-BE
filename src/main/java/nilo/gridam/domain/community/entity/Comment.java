@@ -33,8 +33,4 @@ public class Comment extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id")
     private Comment parentComment;
-
-    @Builder.Default
-    @Column(name = "is_hidden", nullable = false)
-    private boolean isHidden = false;
 }

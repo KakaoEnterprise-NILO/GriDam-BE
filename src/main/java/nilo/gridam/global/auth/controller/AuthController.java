@@ -24,7 +24,7 @@ public class AuthController {
     @PostMapping("/signup/parent")
     @Operation(summary = "부모 회원가입 API", description = "jwt 기본 회원가입")
     public ApiResponse<UserResponseDto.SignUp> signUp(@RequestBody @Valid UserRequestDto.SignUp request) {
-        return ApiResponse.onSuccess(authService.parentSignUp(request));
+        return ApiResponse.onSuccess(authService.signUp(request));
     }
 
     @PostMapping("/login")
