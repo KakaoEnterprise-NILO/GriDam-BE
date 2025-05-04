@@ -2,9 +2,8 @@ package nilo.gridam.domain.diary.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.*;
-
-import java.util.UUID;
 
 @NoArgsConstructor
 @Data
@@ -15,16 +14,16 @@ public class DiaryRequestDto {
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    public static class Write {
-        @Schema(example = "일기 작성자")
-        @NotEmpty
-        private UUID childId;
+    public static class CreateDiary {
 
-        @Schema(example = "이미지의 ID")
+        @Schema(example = "일기 제목")
         @NotEmpty
-        private Long imageId;
+        @Size(max = 50)
+        private String title;
 
         @Schema(example = "일기 내용")
+        @NotEmpty
+        @Size(max = 1000)
         private String content;
     }
 } 
