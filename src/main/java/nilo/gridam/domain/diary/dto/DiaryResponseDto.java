@@ -20,7 +20,12 @@ public class DiaryResponseDto {
     public static class CreateDiary {
         private UUID id;
         private Long imageId;
+        private String title;
         private String content;
+        private String summary;
+        private Emotion emotion;
+        private String keyword;
+        private String phrase;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
     }

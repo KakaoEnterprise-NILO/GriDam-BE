@@ -3,17 +3,23 @@ package nilo.gridam.domain.diary.converter;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.user.entity.User;
 
 public class DiaryConverter {
 
     // Entity → DTO 변환
-    public static DiaryResponseDto.CreateDiary toCreateDiaryDto(Diary diary) {
+    public static DiaryResponseDto.CreateDiary toCreateDiaryDto(Diary diary, DiaryResponseDto.EmotionAnalysis response) {
         return DiaryResponseDto.CreateDiary.builder()
                 .id(diary.getId())
                 .imageId(diary.getImage().getId())
+                .title(diary.getTitle())
                 .content(diary.getContent())
+                .summary(response.getSummary())
+                .emotion(response.getEmotion())
+                .keyword(response.getKeyword())
+                .phrase(response.getPhrase())
                 .createdAt(diary.getCreatedAt())
                 .updatedAt(diary.getUpdatedAt())
                 .build();
