@@ -22,7 +22,7 @@ public class CustomUserDetailService implements UserDetailsService {
     @Override
     @Transactional
     public UserDetails loadUserByUsername(String userID) throws UsernameNotFoundException {
-        return userRepository.findByUserID(userID)
+        return userRepository.findByLoginId(userID)
                 .map(this::createUserDetails)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
     }

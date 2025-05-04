@@ -33,7 +33,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UserResponseDto.SignUp signUp(UserRequestDto.SignUp request) {
-        if (userRepository.existsByUserID(request.getLoginId())) {
+        if (userRepository.existsByLoginId(request.getLoginId())) {
             throw new RestApiException(UserErrorStatus.ALREADY_EXIST_USER);
         }
 

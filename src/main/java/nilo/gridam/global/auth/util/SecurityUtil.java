@@ -27,11 +27,11 @@ public class SecurityUtil {
             throw new RestApiException(AuthErrorStatus.NOT_EXIST_AUTH_INFO);
         }
 
-        String userID = authentication.getName(); // userID 반환
-        log.debug("인증된 사용자명: {}", userID);
+        String loginId = authentication.getName(); // userID 반환
+        log.debug("인증된 사용자명: {}", loginId);
 
         try {
-            User user = userRepository.findByUserID(userID)
+            User user = userRepository.findByLoginId(loginId)
                     .orElseThrow(() -> new RestApiException(AuthErrorStatus.NOT_EXIST_AUTH_INFO));
             UUID userId = user.getId();
             log.debug("현재 인증된 사용자 ID: {}", userId);
