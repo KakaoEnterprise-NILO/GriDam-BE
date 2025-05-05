@@ -42,14 +42,21 @@ public class DiaryServiceImpl implements DiaryService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        Image uploadImage = imageService.saveImage(image);
+        Diary diary = DiaryConverter.toDiary(request, user);
 
-        Diary diary = DiaryConverter.toDiary(request, user, uploadImage);
+        if (image != null) {
+            Image uploadImage = imageService.saveImage(image);
+            diary.setImage(uploadImage);
+        }
+
         diaryRepository.save(diary);
 
         DiaryResponseDto.EmotionAnalysis emotionAnalysis = emotionAnalysis(request);
 
         EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
+
+        // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
+        emotionCard.setImage(diary.getImage()); // 임시로 일기 이미지 저장
 
         emotionCardRepository.save(emotionCard);
 

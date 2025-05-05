@@ -2,6 +2,7 @@ package nilo.gridam.domain.diary.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
@@ -31,7 +32,7 @@ public class DiaryController {
     @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
     public ApiResponse<DiaryResponseDto.CreateDiary> createDiary(
             @RequestPart(value = "image", required = false) MultipartFile image,
-            @RequestBody DiaryRequestDto.CreateDiary request) throws IOException {
+            @RequestPart @Valid DiaryRequestDto.CreateDiary request) throws IOException {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(diaryService.createDiary(request, userId, image));
     }

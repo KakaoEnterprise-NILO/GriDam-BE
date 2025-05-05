@@ -26,10 +26,9 @@ public class DiaryConverter {
     }
 
     // DTO (CreateDiary) → Entity 변환
-    public static Diary toDiary(DiaryRequestDto.CreateDiary request, User user, Image image) {
+    public static Diary toDiary(DiaryRequestDto.CreateDiary request, User user) {
         return Diary.builder()
                 .user(user)
-                .image(image)
                 .title(request.getTitle())
                 .content(request.getContent())
                 .build();
