@@ -25,17 +25,17 @@ public class User extends BaseEntity {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "login_id", nullable = false, unique = true, length = 100)
+    @Column(name = "login_id", unique = true, length = 100)
     private String loginId;
 
-    @Column(name = "password", nullable = false, length = 200)
+    @Column(name = "password", length = 200)
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "social_type", nullable = false)
+    @Column(name = "social_type")
     private SocialType socialType;
 
-    @Column(name = "social_key", nullable = false, length = 100)
+    @Column(name = "social_key", length = 100)
     private String socialKey;
 
     @Column(name = "phone_num", nullable = false, length = 20)
