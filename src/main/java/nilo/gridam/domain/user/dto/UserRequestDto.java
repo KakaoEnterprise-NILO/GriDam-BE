@@ -11,7 +11,7 @@ import lombok.*;
 @NoArgsConstructor
 public class UserRequestDto {
 
-    @Schema(description = "부모 회원가입 DTO")
+    @Schema(description = "회원가입 DTO")
     @Getter
     @NoArgsConstructor
     @AllArgsConstructor
@@ -44,10 +44,6 @@ public class UserRequestDto {
 
         @Schema(description = "인증 여부")
         private boolean isAuth;
-
-        @Schema(description = "가족 코드")
-        @Pattern(regexp = "^$|^[A-Za-z0-9]{6}$", message = "가족 코드는 6자리 영문 대,소문자와 숫자로 이루어져야 합니다.")
-        private String familyCode;
     }
 
     @Schema(description = "SMS 인증 DTO")
@@ -85,7 +81,7 @@ public class UserRequestDto {
         @Schema(description = "로그인 id")
         @NotEmpty(message = "로그인 아이디를 입력해주세요")
         @Size(max = 20, message = "아이디는 20자 이내로 입력해주세요.")
-        private String userID;
+        private String loginId;
 
         @Schema(description = "로그인 pw")
         @NotEmpty(message = "비밀번호를 입력해주세요")

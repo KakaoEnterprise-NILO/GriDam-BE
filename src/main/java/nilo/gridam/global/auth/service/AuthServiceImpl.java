@@ -55,7 +55,7 @@ public class AuthServiceImpl implements AuthService {
         JwtToken jwtToken = jwtTokenProvider.generateToken(authentication);
 
         // 4. RefreshToken 저장 (redis)
-        redisUtil.save(request.getUserID(), jwtToken.getRefreshToken());
+        redisUtil.save(request.getLoginId(), jwtToken.getRefreshToken());
 
         // 5. 토큰 발급
         return jwtToken;
@@ -65,10 +65,10 @@ public class AuthServiceImpl implements AuthService {
     public JwtToken reissue(TokenRequestDto request) {
         // 1. Access Token에서 User ID 추출
         Authentication authentication = jwtTokenProvider.getAuthentication(request.getAccessToken());
-        String userID = authentication.getName();
+        String loginId = authentication.getName();
 
         // 2. Redis에서 User ID 기반으로 저장된 Refresh Token 조회
-        String storedRefreshToken = redisUtil.findByKey(userID);
+        String storedRefreshToken = redisUtil.findByKey(loginId);
         if (storedRefreshToken == null) {
             throw new RestApiException(UserErrorStatus.ALREADY_LOGOUT);
         }

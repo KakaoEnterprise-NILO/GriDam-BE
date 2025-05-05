@@ -27,7 +27,7 @@ public class SecurityUtil {
             throw new RestApiException(AuthErrorStatus.NOT_EXIST_AUTH_INFO);
         }
 
-        String loginId = authentication.getName(); // userID 반환
+        String loginId = authentication.getName(); // loginId 반환
         log.debug("인증된 사용자명: {}", loginId);
 
         try {
