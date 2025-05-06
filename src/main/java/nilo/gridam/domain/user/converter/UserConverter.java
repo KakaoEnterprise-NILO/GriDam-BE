@@ -26,7 +26,7 @@ public class UserConverter {
     }
 
     public static UsernamePasswordAuthenticationToken toAuthentication(UserRequestDto.Login request) {
-        return new UsernamePasswordAuthenticationToken(request.getUserID(), request.getPassword());
+        return new UsernamePasswordAuthenticationToken(request.getLoginId(), request.getPassword());
     }
 
     public static UserResponseDto.SmsAuth toSmsAuthDto(UserRequestDto.SmsAuth request) {

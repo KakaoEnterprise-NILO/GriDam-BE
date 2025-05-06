@@ -2,51 +2,95 @@ package nilo.gridam.domain.diary.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.code.DiaryErrorStatus;
-import nilo.gridam.domain.image.entity.Image;
-import nilo.gridam.domain.image.repository.ImageRepository;
 import nilo.gridam.domain.diary.converter.DiaryConverter;
+import nilo.gridam.domain.diary.converter.EmotionCardConverter;
+import nilo.gridam.domain.diary.converter.HashtagConverter;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.diary.repository.HashtagRepository;
+import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.global.auth.config.FastApiConfig;
 import nilo.gridam.global.exception.RestApiException;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
+import java.io.IOException;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class DiaryServiceImpl implements DiaryService {
 
     private final DiaryRepository diaryRepository;
-    private final ChildRepository childRepository;
-    private final ImageRepository imageRepository;
+    private final UserRepository userRepository;
+    private final EmotionCardRepository emotionCardRepository;
+    private final HashtagRepository hashtagRepository;
+    private final ImageService imageService;
+    private final FastApiConfig fastApiConfig;
 
     @Override
     @Transactional
-    public DiaryResponseDto.detailResponse createDiary(DiaryRequestDto.Write request) {
-        Child child = childRepository.findById(request.getChildId())
+    public DiaryResponseDto.CreateDiary createDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException {
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        Image image = imageRepository.findById(request.getImageId())
-                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.PICTURE_NO_ATTACHED));
+        Diary diary = DiaryConverter.toDiary(request, user);
 
-        Diary diary = DiaryConverter.toEntity(request, child, image);
-        Diary savedDiary = diaryRepository.save(diary);
+        if (image != null) {
+            Image uploadImage = imageService.saveImage(image);
+            diary.setImage(uploadImage);
+        }
 
-        image.assignToEntity(savedDiary.getId().toString(), EntityType.DIARY);
-        imageRepository.save(image);
+        diaryRepository.save(diary);
 
-        return DiaryConverter.toDto(savedDiary);
+        DiaryResponseDto.EmotionAnalysis emotionAnalysis = emotionAnalysis(request);
+
+        EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
+
+        // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
+        emotionCard.setImage(diary.getImage()); // 임시로 일기 이미지 저장
+
+        emotionCardRepository.save(emotionCard);
+
+        for (String hashtag : emotionAnalysis.getHashtags()) {
+            Hashtag newHashtag = HashtagConverter.toHashtag(emotionCard, hashtag);
+            hashtagRepository.save(newHashtag);
+        }
+
+        return DiaryConverter.toCreateDiaryDto(diary, emotionAnalysis);
     }
 
+    private DiaryResponseDto.EmotionAnalysis emotionAnalysis(DiaryRequestDto.CreateDiary request) {
+        String fastApiEndpoint = fastApiConfig.getEndpoint()+"/emotion_analysis";
+
+        RestTemplate restTemplate = new RestTemplate();
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<DiaryRequestDto.CreateDiary> requestEntity = new HttpEntity<>(request, headers);
+
+        ResponseEntity<DiaryResponseDto.EmotionAnalysis> exchange = restTemplate.exchange(fastApiEndpoint, HttpMethod.POST, requestEntity, DiaryResponseDto.EmotionAnalysis.class);
+
+        if (exchange.getStatusCode() == HttpStatus.OK) {
+            return exchange.getBody();
+        } else {
+            throw new RestApiException(DiaryErrorStatus.AI_ANALYSIS_FAILED);
+        }
+    }
+/*
     @Override
     @Transactional
     public void deleteDiary(UUID diaryId) {
@@ -93,5 +137,5 @@ public class DiaryServiceImpl implements DiaryService {
     public List<DiaryResponseDto.detailResponse> getRecentDiaries() {
         List<Diary> diaries = diaryRepository.findTop10OrderByCreatedAtDesc();
         return DiaryConverter.toDtoList(diaries);
-    }
+    }*/
 }

@@ -66,15 +66,15 @@ public class JwtTokenProvider {
                 .build(); // TokenInfo 객체 생성
     }
 
-    private String generateAccessToken(String userID, String authorities) {
+    private String generateAccessToken(String loginId, String authorities) {
         long now = (new Date()).getTime();
         Date accessTokenExpiresIn = new Date(now + ACCESS_TOKEN_EXPIRE_TIME);
 
         return Jwts.builder()
                 .setHeader(createHeaders()) // Header 부분 설정
-                .setSubject(userID) // 토큰 주제 설정
+                .setSubject(loginId) // 토큰 주제 설정
                 .claim("iss", "off") // 토큰 발급자 설정
-                .claim("aud", userID) // 토큰 대상자 설정
+                .claim("aud", loginId) // 토큰 대상자 설정
                 .claim(AUTHORITIES_KEY, authorities) // 사용자 권한 설정
                 .setExpiration(accessTokenExpiresIn) // 토큰 만료 시간 설정 (1시간)
                 .setIssuedAt(new Date()) // 토큰 발급 시각 설정
@@ -82,15 +82,15 @@ public class JwtTokenProvider {
                 .compact();
     }
 
-    private String generateRefreshToken(String userID, String authorities) {
+    private String generateRefreshToken(String loginId, String authorities) {
         long now = (new Date()).getTime();
         Date refreshTokenExpiresIn = new Date(now + REFRESH_TOKEN_EXPIRE_TIME);
 
         return Jwts.builder()
                 .setHeader(createHeaders()) // Header 부분 설정
-                .setSubject(userID) // 토큰 주제 설정
+                .setSubject(loginId) // 토큰 주제 설정
                 .claim("iss", "off") // 토큰 발급자 설정
-                .claim("aud", userID) // 토큰 대상자 설정
+                .claim("aud", loginId) // 토큰 대상자 설정
                 .claim("auth", authorities) // 사용자 권한 설정
                 .claim("add", "ref") // 추가 정보 설정
                 .claim("isRefreshToken", true) // refreshToken 임을 나타내는 클레임 추가
@@ -111,13 +111,13 @@ public class JwtTokenProvider {
             throw new RestApiException(AuthErrorStatus.TOKEN_REISSUE_ERROR);
         }
 
-        String userID = claims.getSubject();
+        String loginId = claims.getSubject();
         String authorities = claims.get(AUTHORITIES_KEY).toString();
 
-        String newAccessToken = generateAccessToken(userID, authorities);
-        String newRefreshToken = generateRefreshToken(userID, authorities);
+        String newAccessToken = generateAccessToken(loginId, authorities);
+        String newRefreshToken = generateRefreshToken(loginId, authorities);
 
-        redisUtil.save(userID, newRefreshToken);
+        redisUtil.save(loginId, newRefreshToken);
 
         return JwtToken.builder()
                 .grantType(BEARER_TYPE)

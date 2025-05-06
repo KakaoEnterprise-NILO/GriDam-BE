@@ -1,38 +1,39 @@
 package nilo.gridam.domain.diary.converter;
 
-import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
+import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.image.entity.Image;
-import org.springframework.data.domain.Page;
-
-import java.util.List;
-import java.util.stream.Collectors;
+import nilo.gridam.domain.user.entity.User;
 
 public class DiaryConverter {
 
-    // Entity → DTO (상세 조회용)
-    public static DiaryResponseDto.detailResponse toDto(Diary diary) {
-        return DiaryResponseDto.detailResponse.builder()
+    // Entity → DTO 변환
+    public static DiaryResponseDto.CreateDiary toCreateDiaryDto(Diary diary, DiaryResponseDto.EmotionAnalysis response) {
+        return DiaryResponseDto.CreateDiary.builder()
                 .id(diary.getId())
-                .childId(diary.getChild().getId())
-                .childName(diary.getChild().getName())
                 .imageId(diary.getImage().getId())
+                .title(diary.getTitle())
                 .content(diary.getContent())
+                .summary(response.getSummary())
+                .emotion(response.getEmotion())
+                .phrase(response.getPhrase())
+                .hashtags(response.getHashtags())
                 .createdAt(diary.getCreatedAt())
                 .updatedAt(diary.getUpdatedAt())
                 .build();
     }
 
-    // DTO (DiaryRequest) → Entity 변환
-    public static Diary toEntity(DiaryRequestDto.Write request, Child child, Image image) {
+    // DTO (CreateDiary) → Entity 변환
+    public static Diary toDiary(DiaryRequestDto.CreateDiary request, User user) {
         return Diary.builder()
-                .child(child)
-                .image(image)
+                .user(user)
+                .title(request.getTitle())
                 .content(request.getContent())
                 .build();
     }
-
+/*
     // List<Entity> → List<detailResponse> 변환
     public static List<DiaryResponseDto.detailResponse> toDtoList(List<Diary> diaries) {
         return diaries.stream()
@@ -53,6 +54,6 @@ public class DiaryConverter {
                 .currentPage(diaryPage.getNumber())
                 .size(diaryPage.getSize())
                 .build();
-    }
+    }*/
 }
 

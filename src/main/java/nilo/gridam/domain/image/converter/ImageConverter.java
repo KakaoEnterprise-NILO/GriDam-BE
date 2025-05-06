@@ -1,32 +1,13 @@
 package nilo.gridam.domain.image.converter;
 
-import nilo.gridam.domain.image.dto.ImageRequestDto;
 import nilo.gridam.domain.image.dto.ImageResponseDto;
 import nilo.gridam.domain.image.entity.Image;
 
 public class ImageConverter {
-    public static Image toEntity(ImageRequestDto.ImageUpload request) {
-        String entityId;
-        EntityType entityType;
 
-        if(request == null) {
-            entityId = null;
-            entityType = null;
-        } else {
-            entityId = request.getEntityId().toString();
-            entityType = request.getEntityType();
-        }
-        return Image.builder()
-                .entityId(entityId)
-                .entityType(entityType)
-                .build();
-    }
-
-    public static Image toImage(String imageUrl, EntityType entityType, String entityId) {
+    public static Image toImage(String imageUrl) {
         return Image.builder()
                 .url(imageUrl)
-                .entityType(entityType)
-                .entityId(entityId)
                 .build();
     }
 

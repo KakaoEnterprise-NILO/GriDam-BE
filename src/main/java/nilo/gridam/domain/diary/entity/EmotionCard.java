@@ -7,6 +7,8 @@ import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.user.entity.User;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -35,9 +37,9 @@ public class EmotionCard extends BaseEntity {
     @Column(name = "emotion", nullable = false)
     private Emotion emotion;
 
-    @Column(name = "keyword", length = 10, nullable = false)
-    private String keyword;
-
     @Column(name = "phrase", length = 100, nullable = false)
     private String phrase;
+
+    @OneToMany(mappedBy = "emotionCard", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Hashtag> hashtags = new ArrayList<>();
 }

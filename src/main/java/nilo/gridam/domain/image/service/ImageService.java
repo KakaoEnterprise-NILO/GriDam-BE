@@ -3,7 +3,6 @@ package nilo.gridam.domain.image.service;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.config.AmazonConfig;
 import nilo.gridam.domain.image.converter.ImageConverter;
-import nilo.gridam.domain.image.dto.ImageRequestDto;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.image.entity.Uuid;
 import nilo.gridam.domain.image.repository.ImageRepository;
@@ -28,7 +27,7 @@ public class ImageService {
     // entityType과 entityId를 통해 어떤 엔티티에 속하는지 구분
     // entityType과 entityId는 해당 이미지를 사용하는 엔티티를 생성한 뒤에 설정
     @Transactional
-    public Image saveImage(ImageRequestDto.ImageUpload request, MultipartFile file) throws IOException {
+    public Image saveImage(MultipartFile file) throws IOException {
 
         // 원본 확장자 추출
         String originalFilename = file.getOriginalFilename();
@@ -42,7 +41,7 @@ public class ImageService {
         String imageUrl = s3Manager.upload(file, amazonConfig.getImagePath(), savedUuid);
 
         // Image 엔티티 생성 및 저장
-        Image image = ImageConverter.toEntity(request);
+        Image image = ImageConverter.toImage(imageUrl);
         image.setUrl(imageUrl);
 
         return imageRepository.save(image);

@@ -33,9 +33,9 @@ public class RedisUtil {
         return valueOperations.get(key);
     }
 
-    public void delete(String userID) {
-        if (Boolean.TRUE.equals(redisTemplate.hasKey(userID))) {
-            redisTemplate.delete(userID);
+    public void delete(String loginId) {
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(loginId))) {
+            redisTemplate.delete(loginId);
         }
     }
 

@@ -2,7 +2,10 @@ package nilo.gridam.domain.diary.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
+import nilo.gridam.domain.enums.Emotion;
+
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -10,33 +13,35 @@ import java.util.UUID;
 @Data
 @Builder
 public class DiaryResponseDto {
-    @Schema(description = "일기 상세 조회 DTO")
+    @Schema(description = "일기 작성 DTO")
     @Getter
     @Setter
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    public static class detailResponse {
+    public static class CreateDiary {
         private UUID id;
-        private UUID childId;
-        private String childName;
         private Long imageId;
+        private String title;
         private String content;
+        private String summary;
+        private Emotion emotion;
+        private String phrase;
+        private List<String> hashtags = new ArrayList<>();
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
     }
 
-    @Schema(description = "일기 리스트 반환 DTO")
+    @Schema(description = "일기 감정 분석 DTO")
     @Getter
     @Setter
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    public static class ListResponse {
-        private List<DiaryResponseDto.detailResponse> diaries;
-        private int totalPages;
-        private long totalElements;
-        private int currentPage;
-        private int size;
+    public static class EmotionAnalysis {
+        private String summary;
+        private Emotion emotion;
+        private List<String> hashtags = new ArrayList<>();
+        private String phrase;
     }
 }
