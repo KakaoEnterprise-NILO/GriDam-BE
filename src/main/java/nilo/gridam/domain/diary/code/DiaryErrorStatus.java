@@ -12,8 +12,9 @@ public enum DiaryErrorStatus implements ApiErrorCodeInterface {
 
     // Diary Error Status
     TEXT_NO_ATTACHED(HttpStatus.BAD_REQUEST, "DIARY4001", "일기(텍스트)를 작성하지 않았습니다."),
-    DIARY_NOT_FOUND(HttpStatus.BAD_REQUEST, "DIARY4002", "존재하지 않는 일기입니다."),
+    DIARY_NOT_FOUND(HttpStatus.NOT_FOUND, "DIARY4002", "존재하지 않는 일기입니다."),
     INVALID_EMOTION(HttpStatus.BAD_REQUEST, "DIARY4003", "잘못된 감정입니다."),
+    HASHTAG_NOT_FOUNT(HttpStatus.NOT_FOUND, "DIARY4004", "존재하지 않는 해시태그입니다."),
 
     // Analysis Error Status
     NO_REPORT_PICTURE(HttpStatus.NOT_FOUND, "ANALYSIS4001", "요청한 사진을 찾지 못했습니다."),

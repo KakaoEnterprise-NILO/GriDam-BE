@@ -4,12 +4,15 @@ import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.code.DiaryErrorStatus;
 import nilo.gridam.domain.diary.converter.DiaryConverter;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
+import nilo.gridam.domain.diary.converter.HashtagConverter;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.diary.repository.HashtagRepository;
 import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
@@ -33,6 +36,7 @@ public class DiaryServiceImpl implements DiaryService {
     private final DiaryRepository diaryRepository;
     private final UserRepository userRepository;
     private final EmotionCardRepository emotionCardRepository;
+    private final HashtagRepository hashtagRepository;
     private final ImageService imageService;
     private final FastApiConfig fastApiConfig;
 
@@ -59,6 +63,11 @@ public class DiaryServiceImpl implements DiaryService {
         emotionCard.setImage(diary.getImage()); // 임시로 일기 이미지 저장
 
         emotionCardRepository.save(emotionCard);
+
+        for (String hashtag : emotionAnalysis.getHashtags()) {
+            Hashtag newHashtag = HashtagConverter.toHashtag(emotionCard, hashtag);
+            hashtagRepository.save(newHashtag);
+        }
 
         return DiaryConverter.toCreateDiaryDto(diary, emotionAnalysis);
     }

@@ -10,7 +10,6 @@ public class EmotionCardConverter {
         return EmotionCard.builder()
                 .diary(diary)
                 .emotion(emotionAnalysis.getEmotion())
-                .keyword(emotionAnalysis.getKeyword())
                 .phrase(emotionAnalysis.getPhrase())
                 .build();
     }

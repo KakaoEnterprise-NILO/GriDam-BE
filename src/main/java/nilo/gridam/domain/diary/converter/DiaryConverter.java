@@ -18,8 +18,8 @@ public class DiaryConverter {
                 .content(diary.getContent())
                 .summary(response.getSummary())
                 .emotion(response.getEmotion())
-                .keyword(response.getKeyword())
                 .phrase(response.getPhrase())
+                .hashtags(response.getHashtags())
                 .createdAt(diary.getCreatedAt())
                 .updatedAt(diary.getUpdatedAt())
                 .build();
