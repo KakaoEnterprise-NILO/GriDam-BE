@@ -2,6 +2,8 @@ package nilo.gridam.domain.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import nilo.gridam.domain.image.code.ImageErrorStatus;
+import nilo.gridam.global.exception.RestApiException;
 
 @Getter
 @AllArgsConstructor
@@ -102,7 +104,7 @@ public enum Keyword {
         try {
             return Keyword.valueOf(value.toUpperCase().replace(" ", "_"));
         } catch (Exception e) {
-            throw new IllegalArgumentException("유효하지 않은 키워드입니다: " + value);
+            throw new RestApiException(ImageErrorStatus.INVALID_KEYWORD);
         }
     }
 }

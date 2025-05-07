@@ -2,6 +2,8 @@ package nilo.gridam.domain.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import nilo.gridam.domain.image.code.ImageErrorStatus;
+import nilo.gridam.global.exception.RestApiException;
 
 @Getter
 @AllArgsConstructor
@@ -13,7 +15,7 @@ public enum ImageType {
         try {
             return ImageType.valueOf(value.toUpperCase());
         } catch (Exception e) {
-            throw new IllegalArgumentException("유효하지 않은 이미지 타입입니다: " + value);
+            throw new RestApiException(ImageErrorStatus.INVALID_IMAGE_TYPE);
         }
     }
 }

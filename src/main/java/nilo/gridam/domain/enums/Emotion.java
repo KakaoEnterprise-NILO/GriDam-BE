@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.community.code.CommunityErrorStatus;
 import nilo.gridam.domain.diary.code.DiaryErrorStatus;
+import nilo.gridam.domain.image.code.ImageErrorStatus;
 import nilo.gridam.global.exception.RestApiException;
 
 @Getter
@@ -41,7 +42,7 @@ public enum Emotion {
         try {
             return Emotion.valueOf(value.toUpperCase());
         } catch (Exception e) {
-            throw new IllegalArgumentException("유효하지 않은 감정입니다: " + value);
+            throw new RestApiException(ImageErrorStatus.INVALID_EMOTION);
         }
     }
 }
