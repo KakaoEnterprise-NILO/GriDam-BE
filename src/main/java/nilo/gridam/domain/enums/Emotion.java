@@ -36,4 +36,12 @@ public enum Emotion {
         log.error("Emotion.from() exception occur param: {}", param);
         throw new RestApiException(DiaryErrorStatus.INVALID_EMOTION);
     }
+
+    public static Emotion of(String value) {
+        try {
+            return Emotion.valueOf(value.toUpperCase());
+        } catch (Exception e) {
+            throw new IllegalArgumentException("유효하지 않은 감정입니다: " + value);
+        }
+    }
 }

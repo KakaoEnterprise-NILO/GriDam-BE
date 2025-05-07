@@ -3,8 +3,6 @@ package nilo.gridam.domain.diary.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
-import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.image.entity.Image;
 
 @Entity
 @Table(name = "hashtag")

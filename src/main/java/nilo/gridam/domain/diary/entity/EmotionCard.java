@@ -4,12 +4,10 @@ import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.image.entity.Image;
-import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.image.entity.ImageFile;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Entity
 @Table(name = "emotion_card")
@@ -25,13 +23,17 @@ public class EmotionCard extends BaseEntity {
     @Column(name = "id")
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "diary_id", columnDefinition = "BINARY(16)", nullable = false)
     private Diary diary;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "image_id", nullable = false)
-    private Image image;
+    @JoinColumn(name = "original_image_id", nullable = false)
+    private ImageFile originalImage;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "card_image_id", nullable = false)
+    private ImageFile cardImage;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "emotion", nullable = false)
