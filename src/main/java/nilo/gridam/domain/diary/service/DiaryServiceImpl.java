@@ -50,7 +50,7 @@ public class DiaryServiceImpl implements DiaryService {
 
         if (image != null) {
             ImageFile uploadImage = imageService.uploadImage(image);
-            diary.setImage(uploadImage);
+            diary.setImageFile(uploadImage);
         }
 
         diaryRepository.save(diary);
@@ -60,7 +60,7 @@ public class DiaryServiceImpl implements DiaryService {
         EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
 
         // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
-        emotionCard.setCardImage(diary.getImage()); // 임시로 일기 이미지 저장
+        emotionCard.setCardImage(diary.getImageFile()); // 임시로 일기 이미지 저장
 
         emotionCardRepository.save(emotionCard);
 
