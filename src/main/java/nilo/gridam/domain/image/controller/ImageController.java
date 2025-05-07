@@ -3,8 +3,9 @@ package nilo.gridam.domain.image.controller;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.image.converter.ImageConverter;
+import nilo.gridam.domain.image.dto.ImageRequestDto;
 import nilo.gridam.domain.image.dto.ImageResponseDto;
-import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.global.base.ApiResponse;
 import org.springframework.http.MediaType;
@@ -24,7 +25,14 @@ public class ImageController {
     public ApiResponse<ImageResponseDto.ImageUpload> uploadImage(
             @RequestPart(value = "file", required = false) MultipartFile file
     ) throws IOException {
-        Image image = imageService.saveImage(file);
+        ImageFile image = imageService.uploadImage(file);
         return ApiResponse.onSuccess(ImageConverter.toUploadDto(image));
+    }
+
+    //크롤링한 이미지 (경로) 저장
+    @PostMapping(value = "/save")
+    public ApiResponse<ImageResponseDto.ImageSave> SaveCrawlingImage(@RequestBody ImageRequestDto.SaveImage request) {
+        ImageFile imageFile = imageService.saveCrawlingImage(request);
+        return ApiResponse.onSuccess(ImageConverter.toSaveDto(imageFile));
     }
 }
