@@ -57,6 +57,8 @@ public class SecurityConfig {
                         .requestMatchers("api/admin/**").hasAnyAuthority("ROLE_ADMIN")
                         // 로그인한 사용자(ROLE_USER)만 접근 허용
                         .requestMatchers("/api/user/**").hasAnyAuthority("ROLE_USER")
+                        //크롤링 접근 허용
+                        .requestMatchers("/image/save").permitAll()
                         // 나머지 요청은 인증된 사용자에게만 접근 허용
                         .anyRequest().authenticated())
                 // 세션 관리 설정 (Stateless)
