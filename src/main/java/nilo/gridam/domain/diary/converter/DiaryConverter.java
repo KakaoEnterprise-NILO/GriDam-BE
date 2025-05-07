@@ -3,8 +3,6 @@ package nilo.gridam.domain.diary.converter;
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
-import nilo.gridam.domain.diary.entity.EmotionCard;
-import nilo.gridam.domain.image.entity.Image;
 import nilo.gridam.domain.user.entity.User;
 
 public class DiaryConverter {

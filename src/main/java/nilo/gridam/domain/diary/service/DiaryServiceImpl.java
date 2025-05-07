@@ -13,7 +13,7 @@ import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.diary.repository.HashtagRepository;
-import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
@@ -49,7 +49,7 @@ public class DiaryServiceImpl implements DiaryService {
         Diary diary = DiaryConverter.toDiary(request, user);
 
         if (image != null) {
-            Image uploadImage = imageService.saveImage(image);
+            ImageFile uploadImage = imageService.uploadImage(image);
             diary.setImage(uploadImage);
         }
 
@@ -60,7 +60,7 @@ public class DiaryServiceImpl implements DiaryService {
         EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
 
         // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
-        emotionCard.setImage(diary.getImage()); // 임시로 일기 이미지 저장
+        emotionCard.setCardImage(diary.getImage()); // 임시로 일기 이미지 저장
 
         emotionCardRepository.save(emotionCard);
 
