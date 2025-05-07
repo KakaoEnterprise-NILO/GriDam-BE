@@ -16,7 +16,7 @@ import java.io.IOException;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/image")
+@RequestMapping("/api/image")
 @Tag(name = "image", description = "이미지 API 입니다.")
 public class ImageController {
     private final ImageService imageService;
