@@ -3,7 +3,7 @@ package nilo.gridam.domain.diary.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
-import nilo.gridam.domain.image.entity.Image;
+import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.user.entity.User;
 
 import java.util.UUID;
@@ -28,7 +28,7 @@ public class Diary extends BaseEntity {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "image_id")
-    private Image image;
+    private ImageFile imageFile;
 
     @Column(name = "title", length = 50, nullable = false)
     private String title;

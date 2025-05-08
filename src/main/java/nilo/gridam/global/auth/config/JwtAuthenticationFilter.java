@@ -32,6 +32,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // Request Header에서 JWT 토큰 추출
         String token = resolveToken(request);
 
+        String uri = request.getRequestURI();
+
+        // 💡 예외 처리: /images/save 경로는 토큰 검증 생략
+        if (uri.startsWith("/images/save")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         if(StringUtils.hasText(token) && jwtTokenProvider.validateToken(token)) {
             String logOut=(String) redisTemplate.opsForValue().get(token);
             if(ObjectUtils.isEmpty(logOut)){

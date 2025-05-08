@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.community.code.CommunityErrorStatus;
 import nilo.gridam.domain.diary.code.DiaryErrorStatus;
+import nilo.gridam.domain.image.code.ImageErrorStatus;
 import nilo.gridam.global.exception.RestApiException;
 
 @Getter
@@ -35,5 +36,13 @@ public enum Emotion {
         }
         log.error("Emotion.from() exception occur param: {}", param);
         throw new RestApiException(DiaryErrorStatus.INVALID_EMOTION);
+    }
+
+    public static Emotion of(String value) {
+        try {
+            return Emotion.valueOf(value.toUpperCase());
+        } catch (Exception e) {
+            throw new RestApiException(ImageErrorStatus.INVALID_EMOTION);
+        }
     }
 }

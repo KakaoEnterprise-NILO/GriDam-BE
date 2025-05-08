@@ -15,4 +15,13 @@ public class ImageResponseDto {
     public static class ImageUpload {
         private Long id;
     }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class ImageSave {
+        private Long id;
+        private String url;
+    }
 }

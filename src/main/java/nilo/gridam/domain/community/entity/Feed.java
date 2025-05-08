@@ -2,6 +2,7 @@ package nilo.gridam.domain.community.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.common.BaseEntity;
 
@@ -23,9 +24,10 @@ public class Feed extends BaseEntity {
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
     private User user;
 
-    @Column(name = "title", length = 30, nullable = false)
-    private String title;
-
     @Column(name = "content", length = 300, nullable = false)
     private String content;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "emotion_card_id", nullable = false)
+    private EmotionCard emotionCard;
 }
