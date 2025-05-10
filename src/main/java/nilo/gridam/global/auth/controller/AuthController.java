@@ -46,6 +46,19 @@ public class AuthController {
         return ApiResponse.onSuccess(authService.loginByNaver(code, state));
     }
 
+    @GetMapping("login/uri/kakao")
+    @Operation(summary = "카카오 로그인 Uri 조회 API", description = "카카오 소셜 로그인에 필요한 주소 및 state를 불러옵니다")
+    public String getKakaoLoginUri() {
+        return (authService.getKakaoLoginUri());
+    }
+
+    @GetMapping("/login/kakao")
+    @Operation(summary = "카카오 로그인 API", description = "카카오 소셜 로그인 API 입니다")
+    public ApiResponse<JwtToken> loginByKakao(@RequestParam(name = "code") String code,
+                                              @RequestParam(name = "state") String state) {
+        return ApiResponse.onSuccess(authService.loginByKakao(code, state));
+    }
+
     @PostMapping("/reissue")
     @Operation(summary = "토큰 재생성 API", description = "jwt 토큰 재생성")
     public ApiResponse<JwtToken> reissue(@RequestBody TokenRequestDto request) {

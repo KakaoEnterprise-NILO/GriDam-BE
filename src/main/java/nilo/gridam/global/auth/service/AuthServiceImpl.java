@@ -13,6 +13,7 @@ import nilo.gridam.global.auth.entity.CustomUserDetails;
 import nilo.gridam.global.auth.util.JwtTokenProvider;
 import nilo.gridam.global.auth.dto.JwtToken;
 import nilo.gridam.global.auth.dto.TokenRequestDto;
+import nilo.gridam.global.auth.util.KakaoUtil;
 import nilo.gridam.global.auth.util.NaverUtil;
 import nilo.gridam.global.auth.util.RedisUtil;
 import nilo.gridam.global.exception.RestApiException;
@@ -37,6 +38,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtTokenProvider jwtTokenProvider;
     private final RedisUtil redisUtil;
     private final NaverUtil naverUtil;
+    private final KakaoUtil kakaoUtil;
 
     @Override
     public UserResponseDto.SignUp signUp(UserRequestDto.SignUp request) {
@@ -88,6 +90,42 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findBySocialTypeAndSocialKey(SocialType.NAVER, profile.getId())
                 .orElseGet(() -> userRepository.save(
                         UserConverter.toUserByNaver(profile)
+                ));
+
+        // 5. JWT 발급
+        Authentication auth = new UsernamePasswordAuthenticationToken(
+                new CustomUserDetails(user),
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+        );
+        JwtToken jwtToken = jwtTokenProvider.generateToken(auth);
+
+        // 6. RefreshToken 저장
+        redisUtil.save(user.getLoginId(), jwtToken.getRefreshToken());
+
+        return jwtToken;
+    }
+
+    @Override
+    public String getKakaoLoginUri() {
+        return kakaoUtil.getKakaoLoginUri();
+    }
+
+    @Override
+    public JwtToken loginByKakao(String code, String state) {
+        // 1. state 검증 및 삭제
+        kakaoUtil.validateAndDeleteState(state);
+
+        // 2. access_token 발급
+        String accessToken = kakaoUtil.getAccessToken(code, state);
+
+        // 3. 카카오 프로필 조회
+        KakaoUtil.KakaoProfile profile = kakaoUtil.getProfile(accessToken);
+
+        // 4. 회원 등록/조회
+        User user = userRepository.findBySocialTypeAndSocialKey(SocialType.KAKAO, profile.getId())
+                .orElseGet(() -> userRepository.save(
+                        UserConverter.toUserByKakao(profile)
                 ));
 
         // 5. JWT 발급

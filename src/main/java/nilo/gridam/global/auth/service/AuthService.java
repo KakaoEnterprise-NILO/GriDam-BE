@@ -14,6 +14,10 @@ public interface AuthService {
 
     JwtToken loginByNaver(String code, String state);
 
+    String getKakaoLoginUri();
+
+    JwtToken loginByKakao(String code, String state);
+
     JwtToken reissue(TokenRequestDto request);
 
     String logout(UserRequestDto.Logout request);
