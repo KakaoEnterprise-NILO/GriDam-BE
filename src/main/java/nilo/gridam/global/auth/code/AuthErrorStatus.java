@@ -20,6 +20,14 @@ public enum AuthErrorStatus implements ApiErrorCodeInterface {
     INVALID_AUTH_TYPE(HttpStatus.BAD_REQUEST, "AUTH4007", "잘못된 인증 정보 타입입니다."),
     SMS_AUTH_FAIL(HttpStatus.BAD_REQUEST, "AUTH4008", "인증번호가 일치하지 않습니다."),
     SMS_SEND_LIMIT(HttpStatus.BAD_REQUEST, "AUTH4008", "30초내로 재발송이 불가능합니다."),
+
+    // Naver Error Status
+    NAVER_TOKEN_REQUEST_FAIL(HttpStatus.BAD_REQUEST, "AUTH5001", "네이버 토큰 요청에 실패했습니다."),
+    NAVER_TOKEN_PARSING_FAIL(HttpStatus.BAD_REQUEST, "AUTH5002", "네이버 토큰 파싱에 실패했습니다."),
+    NAVER_PROFILE_REQUEST_FAIL(HttpStatus.BAD_REQUEST, "AUTH5003", "네이버 프로필 요청에 실패했습니다."),
+    NAVER_PROFILE_PARSING_FAIL(HttpStatus.BAD_REQUEST, "AUTH5004", "네이버 프로필 파싱에 실패했습니다."),
+    NAVER_STATE_MISMATCH(HttpStatus.BAD_REQUEST, "AUTH5005", "네이버 인증 상태값이 일치하지 않습니다."),
+
     ;
 
     private final HttpStatus httpStatus;

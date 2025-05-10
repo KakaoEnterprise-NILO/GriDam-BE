@@ -1,8 +1,10 @@
 package nilo.gridam.domain.user.converter;
 
+import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.global.auth.util.NaverUtil;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -22,6 +24,17 @@ public class UserConverter {
                 .password(passwordEncoder.encode(request.getPassword()))
                 .name(request.getName())
                 .phoneNum(request.getPhoneNum())
+                .build();
+    }
+
+    public static User toUserByNaver(NaverUtil.NaverProfile profile){
+        return User.builder()
+                .socialType(SocialType.NAVER)
+                .socialKey(profile.getId())
+                .loginId("naver_" + profile.getId())
+                .name(profile.getName())
+                .password("") // 소셜 로그인은 비밀번호 불필요
+                .phoneNum(profile.getPhoneNum())
                 .build();
     }
 
