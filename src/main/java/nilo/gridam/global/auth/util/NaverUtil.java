@@ -51,7 +51,7 @@ public class NaverUtil {
     // 2. state 검증 및 삭제
     public void validateAndDeleteState(String state) {
         if (!redisUtil.existsState(state)) {
-            throw new RestApiException(AuthErrorStatus.NAVER_STATE_MISMATCH);
+            throw new RestApiException(AuthErrorStatus.STATE_MISMATCH);
         }
         redisUtil.deleteState(state);
     }
@@ -79,7 +79,7 @@ public class NaverUtil {
         );
 
         if (!response.getStatusCode().is2xxSuccessful()) {
-            throw new RestApiException(AuthErrorStatus.NAVER_TOKEN_REQUEST_FAIL);
+            throw new RestApiException(AuthErrorStatus.TOKEN_REQUEST_FAIL);
         }
 
         try {
@@ -87,7 +87,7 @@ public class NaverUtil {
             JsonNode jsonNode = objectMapper.readTree(response.getBody());
             return jsonNode.get("access_token").asText();
         } catch (Exception e) {
-            throw new RestApiException(AuthErrorStatus.NAVER_TOKEN_PARSING_FAIL);
+            throw new RestApiException(AuthErrorStatus.TOKEN_PARSING_FAIL);
         }
     }
 
@@ -105,7 +105,7 @@ public class NaverUtil {
         );
 
         if (!response.getStatusCode().is2xxSuccessful()) {
-            throw new RestApiException(AuthErrorStatus.NAVER_PROFILE_REQUEST_FAIL);
+            throw new RestApiException(AuthErrorStatus.PROFILE_REQUEST_FAIL);
         }
 
         try {
@@ -117,7 +117,7 @@ public class NaverUtil {
                     .phoneNum(profileNode.path("mobile").asText("전화번호 미등록"))
                     .build();
         } catch (Exception e) {
-            throw new RestApiException(AuthErrorStatus.NAVER_PROFILE_PARSING_FAIL);
+            throw new RestApiException(AuthErrorStatus.PROFILE_PARSING_FAIL);
         }
     }
 
