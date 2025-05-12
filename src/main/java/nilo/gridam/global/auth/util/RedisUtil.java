@@ -46,4 +46,19 @@ public class RedisUtil {
     public boolean hasKey(String key) {
         return Boolean.TRUE.equals(redisTemplate.hasKey(key));
     }
+
+    // state 저장 (예: 5분 TTL)
+    public void saveState(String state) {
+        redisTemplate.opsForValue().set("naver:oauth:state:" + state, "Y", 5, TimeUnit.MINUTES);
+    }
+
+    // state 유효성 검증
+    public boolean existsState(String state) {
+        return redisTemplate.hasKey("naver:oauth:state:" + state);
+    }
+
+    // state 삭제
+    public void deleteState(String state) {
+        redisTemplate.delete("naver:oauth:state:" + state);
+    }
 }

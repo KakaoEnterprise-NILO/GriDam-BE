@@ -33,6 +33,19 @@ public class AuthController {
         return ApiResponse.onSuccess(authService.login(request));
     }
 
+    @GetMapping("login/uri/naver")
+    @Operation(summary = "네이버 로그인 Uri 조회 API", description = "네이버 소셜 로그인에 필요한 주소 및 state를 불러옵니다")
+    public String getNaverLoginUri() {
+        return (authService.getNaverLoginUri());
+    }
+
+    @GetMapping("/login/naver")
+    @Operation(summary = "네이버 로그인 API", description = "네이버 소셜 로그인 API 입니다")
+    public ApiResponse<JwtToken> loginByNaver(@RequestParam(name = "code") String code,
+                                              @RequestParam(name = "state") String state) {
+        return ApiResponse.onSuccess(authService.loginByNaver(code, state));
+    }
+
     @PostMapping("/reissue")
     @Operation(summary = "토큰 재생성 API", description = "jwt 토큰 재생성")
     public ApiResponse<JwtToken> reissue(@RequestBody TokenRequestDto request) {

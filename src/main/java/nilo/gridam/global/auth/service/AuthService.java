@@ -10,6 +10,10 @@ public interface AuthService {
 
     JwtToken login(UserRequestDto.Login request);
 
+    String getNaverLoginUri();
+
+    JwtToken loginByNaver(String code, String state);
+
     JwtToken reissue(TokenRequestDto request);
 
     String logout(UserRequestDto.Logout request);
