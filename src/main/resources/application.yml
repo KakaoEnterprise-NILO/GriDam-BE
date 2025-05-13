@@ -17,6 +17,8 @@ spring:
       host: ${redis.host}
       port: 6379
       password: ${redis.pw}
+    mongodb:
+      uri: ${mongodb.uri}
 
   cache:
     type: redis
