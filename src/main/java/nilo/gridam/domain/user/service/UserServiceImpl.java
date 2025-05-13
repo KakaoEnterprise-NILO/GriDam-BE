@@ -9,8 +9,10 @@ import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.FollowRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.ls.LSInput;
 
 import java.util.List;
 import java.util.UUID;
@@ -71,9 +73,15 @@ public class UserServiceImpl implements UserService {
         // 3. 프로필 정보 DTO 생성
         UserResponseDto.FollowList.Profile profile = UserConverter.toProfileDto(user, followerCount, followingCount);
 
-        List<UserResponseDto.FollowList.FollowInfo> followInfoList = null;
-        // TODO : 팔로잉 목록 조회 로직 구현
+        // 4. 무한 스크롤 기반 팔로잉 목록 조회
+        Slice<Follow> follows = followRepository.findFollowsByUserId(userId, cursor, size);
 
-        return UserConverter.toFollowListDto(profile, followInfoList, null, false);
+        // 5. DTO 변환
+        List<UserResponseDto.FollowList.FollowInfo> followInfoList = UserConverter.toFollowInfoListDto(follows);
+
+        // 6. 다음 커서 계산
+        Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;
+
+        return UserConverter.toFollowListDto(profile, followInfoList, nextCursor, follows.hasNext());
     }
 }

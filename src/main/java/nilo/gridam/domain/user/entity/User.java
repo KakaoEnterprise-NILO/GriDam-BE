@@ -46,7 +46,7 @@ public class User extends BaseEntity {
     private String introduction;
 
     @Column(name = "profile_image_url", length = 512)
-    private String profile_image_url;
+    private String profileImageUrl;
 
     @Builder.Default
     @Column(name = "is_premium", nullable = false)
