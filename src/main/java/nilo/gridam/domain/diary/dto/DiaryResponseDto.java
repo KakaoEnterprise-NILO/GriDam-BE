@@ -15,7 +15,6 @@ import java.util.UUID;
 public class DiaryResponseDto {
     @Schema(description = "일기 작성 DTO")
     @Getter
-    @Setter
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
@@ -27,6 +26,7 @@ public class DiaryResponseDto {
         private String summary;
         private Emotion emotion;
         private String phrase;
+        @Builder.Default
         private List<String> hashtags = new ArrayList<>();
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
@@ -34,13 +34,13 @@ public class DiaryResponseDto {
 
     @Schema(description = "일기 감정 분석 DTO")
     @Getter
-    @Setter
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
     public static class EmotionAnalysis {
         private String summary;
         private Emotion emotion;
+        @Builder.Default
         private List<String> hashtags = new ArrayList<>();
         private String phrase;
     }
