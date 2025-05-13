@@ -11,4 +11,8 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
     boolean existsByUserIdAndTargetId(UUID userId, UUID targetId);
 
     Optional<Follow> findByUserIdAndTargetId(UUID userId, UUID targetId);
+
+    int countByTargetId(UUID userId); // 팔로워 수
+
+    int countByUserId(UUID userId); // 팔로잉 수
 }

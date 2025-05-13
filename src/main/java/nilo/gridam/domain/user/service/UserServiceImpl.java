@@ -1,6 +1,5 @@
 package nilo.gridam.domain.user.service;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
@@ -13,7 +12,7 @@ import nilo.gridam.global.exception.RestApiException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -57,5 +56,24 @@ public class UserServiceImpl implements UserService {
         followRepository.delete(follow);
 
         return "팔로우가 해제되었습니다.";
+    }
+
+    @Override
+    public UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size) {
+        // 1. 사용자 프로필 정보 조회
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 2. 팔로워/팔로잉 수 조회
+        int followerCount = followRepository.countByTargetId(userId);
+        int followingCount = followRepository.countByUserId(userId);
+
+        // 3. 프로필 정보 DTO 생성
+        UserResponseDto.FollowList.Profile profile = UserConverter.toProfileDto(user, followerCount, followingCount);
+
+        List<UserResponseDto.FollowList.FollowInfo> followInfoList = null;
+        // TODO : 팔로잉 목록 조회 로직 구현
+
+        return UserConverter.toFollowListDto(profile, followInfoList, null, false);
     }
 }

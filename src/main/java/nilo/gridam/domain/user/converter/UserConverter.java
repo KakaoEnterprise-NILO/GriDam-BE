@@ -9,6 +9,8 @@ import nilo.gridam.global.auth.util.SocialUtil;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.List;
+
 public class UserConverter {
 
     public static UserResponseDto.SignUp toSignUpDto(User user) {
@@ -66,6 +68,28 @@ public class UserConverter {
         return UserResponseDto.Follow.builder()
                 .followId(followId)
                 .targetName(target.getName())
+                .build();
+    }
+
+    public static UserResponseDto.FollowList.Profile toProfileDto(User user, int followerCount, int followingCount) {
+        return UserResponseDto.FollowList.Profile.builder()
+                .profileImgUrl(user.getProfile_image_url())
+                .userName(user.getName())
+                .followerCount(followerCount)
+                .followingCount(followingCount)
+                .build();
+    }
+
+    public static UserResponseDto.FollowList toFollowListDto(
+            UserResponseDto.FollowList.Profile profile,
+            List<UserResponseDto.FollowList.FollowInfo> followList,
+            Long nextCursor,
+            boolean hasNext) {
+        return UserResponseDto.FollowList.builder()
+                .profile(profile)
+                .followList(followList)
+                .nextCursor(nextCursor)
+                .hasNext(hasNext)
                 .build();
     }
 }

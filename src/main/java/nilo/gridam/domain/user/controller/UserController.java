@@ -2,6 +2,7 @@ package nilo.gridam.domain.user.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.user.dto.UserRequestDto;
@@ -15,7 +16,7 @@ import java.util.UUID;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/api/users")
 @RequiredArgsConstructor
 public class UserController {
 
@@ -34,5 +35,15 @@ public class UserController {
     public ApiResponse<String> unfollow(@RequestBody @Valid UserRequestDto.Follow request) {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.unfollow(userId, request.getTargetId()));
+    }
+
+    @GetMapping("/follows")
+    @Operation(summary = "친구 목록 조회 API", description = "팔로우 한 유저 목록 페이지를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.FollowList> getFollowList(
+            @RequestParam(required = false) @Min(value = 0, message = "lastValue는 0 이상 입니다.") Long cursor,
+            @RequestParam(defaultValue = "8") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.getFollowList(userId, cursor, size));
     }
 }
