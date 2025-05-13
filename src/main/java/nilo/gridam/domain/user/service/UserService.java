@@ -7,4 +7,6 @@ import java.util.UUID;
 public interface UserService {
 
     UserResponseDto.Follow follow(UUID userId, UUID targetId);
+
+    String unfollow(UUID userId, UUID targetId);
 }

@@ -57,8 +57,8 @@ public class UserConverter {
 
     public static Follow toFollow(User user, User target) {
         return Follow.builder()
-                .following(user)
-                .follower(target)
+                .user(user)
+                .target(target)
                 .build();
     }
 
