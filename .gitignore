@@ -46,3 +46,6 @@ src/test/resources/schema.sql
 
 ### Mac OS ###
 .DS_Store
+
+# Q클래스 생성 디렉토리
+/src/main/generated/**
