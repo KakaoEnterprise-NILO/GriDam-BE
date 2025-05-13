@@ -4,8 +4,7 @@ import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.User;
-import nilo.gridam.global.auth.util.KakaoUtil;
-import nilo.gridam.global.auth.util.NaverUtil;
+import nilo.gridam.global.auth.util.SocialUtil;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -28,24 +27,14 @@ public class UserConverter {
                 .build();
     }
 
-    public static User toUserByNaver(NaverUtil.NaverProfile profile){
+    public static User toUserBySocial(SocialType socialType, SocialUtil.SocialProfile profile){
         return User.builder()
-                .socialType(SocialType.NAVER)
+                .socialType(socialType)
                 .socialKey(profile.getId())
-                .loginId("naver_" + profile.getId())
+                .loginId(socialType + "_" + profile.getId())
                 .name(profile.getName())
                 .password("") // 소셜 로그인은 비밀번호 불필요
                 .phoneNum(profile.getPhoneNum())
-                .build();
-    }
-
-    public static User toUserByKakao(KakaoUtil.KakaoProfile profile){
-        return User.builder()
-                .socialType(SocialType.KAKAO)
-                .socialKey(profile.getId())
-                .loginId("kakao_" + profile.getId())
-                .name(profile.getNickname())
-                .password("")
                 .build();
     }
 

@@ -3,6 +3,7 @@ package nilo.gridam.global.auth.util;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,7 +17,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class NaverUtil {
+public class NaverUtil implements SocialUtil{
 
     private final RedisUtil redisUtil;
     private final RestTemplate restTemplate = new RestTemplate();
@@ -36,8 +37,14 @@ public class NaverUtil {
     @Value("${spring.security.oauth2.client.provider.naver.user-info-uri}")
     private String userInfoUri;
 
+    @Override
+    public SocialType getSocialType() {
+        return SocialType.NAVER;
+    }
+
     // 1. state 생성 및 Redis 저장, 네이버 로그인 URL 반환
-    public String getNaverLoginUri() {
+    @Override
+    public String getLoginUri() {
         String state = UUID.randomUUID().toString();
         redisUtil.saveState(state); // TTL 5분 등 내부에서 설정
 
@@ -49,6 +56,7 @@ public class NaverUtil {
     }
 
     // 2. state 검증 및 삭제
+    @Override
     public void validateAndDeleteState(String state) {
         if (!redisUtil.existsState(state)) {
             throw new RestApiException(AuthErrorStatus.STATE_MISMATCH);
@@ -57,6 +65,7 @@ public class NaverUtil {
     }
 
     // 3. 인가코드로 access_token 발급
+    @Override
     public String getAccessToken(String code, String state) {
         MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
         params.add("grant_type", authorizationGrantType);
@@ -92,7 +101,8 @@ public class NaverUtil {
     }
 
     // 4. access_token으로 네이버 사용자 정보 조회
-    public NaverProfile getProfile(String accessToken) {
+    @Override
+    public SocialProfile getProfile(String accessToken) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Authorization", "Bearer " + accessToken);
         HttpEntity<Void> request = new HttpEntity<>(headers);
@@ -111,7 +121,7 @@ public class NaverUtil {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode profileNode = objectMapper.readTree(response.getBody()).get("response");
-            return NaverProfile.builder()
+            return SocialProfile.builder()
                     .id(profileNode.get("id").asText())
                     .name(profileNode.path("name").asText("이름 미등록"))
                     .phoneNum(profileNode.path("mobile").asText("전화번호 미등록"))
@@ -119,14 +129,5 @@ public class NaverUtil {
         } catch (Exception e) {
             throw new RestApiException(AuthErrorStatus.PROFILE_PARSING_FAIL);
         }
-    }
-
-    // NaverProfile DTO
-    @lombok.Builder
-    @lombok.Getter
-    public static class NaverProfile {
-        private final String id;
-        private final String name;
-        private final String phoneNum;
     }
 }

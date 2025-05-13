@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.global.auth.dto.JwtToken;
@@ -36,27 +37,27 @@ public class AuthController {
     @GetMapping("login/uri/naver")
     @Operation(summary = "네이버 로그인 Uri 조회 API", description = "네이버 소셜 로그인에 필요한 주소 및 state를 불러옵니다")
     public String getNaverLoginUri() {
-        return (authService.getNaverLoginUri());
+        return (authService.getLoginUri(SocialType.NAVER));
     }
 
     @GetMapping("/login/naver")
     @Operation(summary = "네이버 로그인 API", description = "네이버 소셜 로그인 API 입니다")
     public ApiResponse<JwtToken> loginByNaver(@RequestParam(name = "code") String code,
                                               @RequestParam(name = "state") String state) {
-        return ApiResponse.onSuccess(authService.loginByNaver(code, state));
+        return ApiResponse.onSuccess(authService.loginBySocial(SocialType.NAVER, code, state));
     }
 
     @GetMapping("login/uri/kakao")
     @Operation(summary = "카카오 로그인 Uri 조회 API", description = "카카오 소셜 로그인에 필요한 주소 및 state를 불러옵니다")
     public String getKakaoLoginUri() {
-        return (authService.getKakaoLoginUri());
+        return (authService.getLoginUri(SocialType.KAKAO));
     }
 
     @GetMapping("/login/kakao")
     @Operation(summary = "카카오 로그인 API", description = "카카오 소셜 로그인 API 입니다")
     public ApiResponse<JwtToken> loginByKakao(@RequestParam(name = "code") String code,
                                               @RequestParam(name = "state") String state) {
-        return ApiResponse.onSuccess(authService.loginByKakao(code, state));
+        return ApiResponse.onSuccess(authService.loginBySocial(SocialType.KAKAO, code, state));
     }
 
     @PostMapping("/reissue")

@@ -1,5 +1,6 @@
 package nilo.gridam.global.auth.service;
 
+import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.global.auth.dto.JwtToken;
@@ -10,13 +11,9 @@ public interface AuthService {
 
     JwtToken login(UserRequestDto.Login request);
 
-    String getNaverLoginUri();
+    String getLoginUri(SocialType socialType);
 
-    JwtToken loginByNaver(String code, String state);
-
-    String getKakaoLoginUri();
-
-    JwtToken loginByKakao(String code, String state);
+    JwtToken loginBySocial(SocialType socialType, String code, String state);
 
     JwtToken reissue(TokenRequestDto request);
 

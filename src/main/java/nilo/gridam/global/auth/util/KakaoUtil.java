@@ -3,6 +3,7 @@ package nilo.gridam.global.auth.util;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.global.auth.code.AuthErrorStatus;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,7 +17,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class KakaoUtil {
+public class KakaoUtil implements SocialUtil {
 
     private final RedisUtil redisUtil;
     private final RestTemplate restTemplate = new RestTemplate();
@@ -34,8 +35,14 @@ public class KakaoUtil {
     @Value("${spring.security.oauth2.client.provider.kakao.user-info-uri}")
     private String userInfoUri;
 
+    @Override
+    public SocialType getSocialType() {
+        return SocialType.KAKAO;
+    }
+
     // 1. 카카오 로그인 URL 생성
-    public String getKakaoLoginUri() {
+    @Override
+    public String getLoginUri() {
         String state = UUID.randomUUID().toString();
         redisUtil.saveState(state); // TTL 5분 등 내부에서 설정
 
@@ -47,6 +54,7 @@ public class KakaoUtil {
     }
 
     // 2. state 검증 및 삭제
+    @Override
     public void validateAndDeleteState(String state) {
         if (!redisUtil.existsState(state)) {
             throw new RestApiException(AuthErrorStatus.STATE_MISMATCH);
@@ -55,6 +63,7 @@ public class KakaoUtil {
     }
 
     // 3. 인가코드로 access_token 발급
+    @Override
     public String getAccessToken(String code, String state) {
         MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
         params.add("grant_type", grantType);
@@ -89,7 +98,8 @@ public class KakaoUtil {
     }
 
     // 4. access_token으로 카카오 사용자 정보 조회
-    public KakaoProfile getProfile(String accessToken) {
+    @Override
+    public SocialProfile getProfile(String accessToken) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Authorization", "Bearer " + accessToken);
         headers.add("Content-type", "application/x-www-form-urlencoded;charset=utf-8");
@@ -111,19 +121,13 @@ public class KakaoUtil {
             JsonNode root = objectMapper.readTree(response.getBody());
             long id = root.get("id").asLong();
             String nickname = root.path("properties").path("nickname").asText("닉네임 미등록");
-            return KakaoProfile.builder()
+            return SocialProfile.builder()
                     .id(String.valueOf(id))
-                    .nickname(nickname)
+                    .name(nickname)
+                    .phoneNum("전화번호 미등록")
                     .build();
         } catch (Exception e) {
             throw new RestApiException(AuthErrorStatus.PROFILE_PARSING_FAIL);
         }
-    }
-
-    @lombok.Builder
-    @lombok.Getter
-    public static class KakaoProfile {
-        private final String id;
-        private final String nickname;
     }
 }
