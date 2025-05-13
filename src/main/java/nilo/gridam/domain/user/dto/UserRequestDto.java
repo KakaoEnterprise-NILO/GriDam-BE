@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
+import java.util.UUID;
+
 @Builder
 @Data
 @NoArgsConstructor
@@ -97,5 +99,15 @@ public class UserRequestDto {
     public static class Logout {
         @Schema(description = "accessToken")
         private String accessToken;
+    }
+
+    @Schema(description = "팔로우 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class Follow {
+        @Schema(description = "팔로우 할 유저의 id")
+        private UUID targetId;
     }
 }

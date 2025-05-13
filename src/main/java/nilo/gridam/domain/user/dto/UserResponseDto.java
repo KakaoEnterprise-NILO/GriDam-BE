@@ -34,4 +34,13 @@ public class UserResponseDto {
     public static class SmsVerify {
         private boolean isAuth;
     }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Follow {
+        private Long followId;
+        private String targetName;
+    }
 }

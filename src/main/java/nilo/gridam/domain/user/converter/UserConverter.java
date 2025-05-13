@@ -3,6 +3,7 @@ package nilo.gridam.domain.user.converter;
 import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
+import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.global.auth.util.SocialUtil;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -51,6 +52,20 @@ public class UserConverter {
     public static UserResponseDto.SmsVerify toSmsVerifyDto(boolean isAuth) {
         return UserResponseDto.SmsVerify.builder()
                 .isAuth(isAuth)
+                .build();
+    }
+
+    public static Follow toFollow(User user, User target) {
+        return Follow.builder()
+                .following(user)
+                .follower(target)
+                .build();
+    }
+
+    public static UserResponseDto.Follow toFollowDto(Long followId, User target) {
+        return UserResponseDto.Follow.builder()
+                .followId(followId)
+                .targetName(target.getName())
                 .build();
     }
 }

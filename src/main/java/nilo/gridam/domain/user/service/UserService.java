@@ -1,0 +1,10 @@
+package nilo.gridam.domain.user.service;
+
+import nilo.gridam.domain.user.dto.UserResponseDto;
+
+import java.util.UUID;
+
+public interface UserService {
+
+    UserResponseDto.Follow follow(UUID userId, UUID targetId);
+}
