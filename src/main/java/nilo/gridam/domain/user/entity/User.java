@@ -38,7 +38,7 @@ public class User extends BaseEntity {
     @Column(name = "social_key", length = 100)
     private String socialKey;
 
-    @Column(name = "phone_num", nullable = false, length = 20)
+    @Column(name = "phone_num", length = 20)
     private String phoneNum;
 
     @Builder.Default
