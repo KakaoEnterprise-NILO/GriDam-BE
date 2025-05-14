@@ -42,14 +42,6 @@ jobs:
         with:
           arguments: clean bootJar
 
-      - name: Rename JAR
-        run: |
-          # 1. 생성된 JAR 파일명 확인
-          JAR_NAME=$(ls build/libs | grep ".jar")
-          # 2. 이름 변경
-          mv build/libs/$JAR_NAME build/libs/app.jar
-
-
       - name: Log in to Docker Hub
         uses: docker/login-action@v2
         with:
