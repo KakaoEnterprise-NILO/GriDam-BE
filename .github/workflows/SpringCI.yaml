@@ -2,7 +2,7 @@ name: CI PIPELINE Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "feature/#18-feature-ci-yaml/CCS-81" ]
 
 jobs:
   build-and-docker:
