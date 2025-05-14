@@ -54,10 +54,18 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
 
-      - name: Build and Push Docker Image
-        run: |
-          docker build -f Dockerfile -t ${{ secrets.DOCKER_USERNAME }}/gridam-spring .
-          docker push ${{ secrets.DOCKER_USERNAME }}/gridam-spring
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Push Docker Image (linux/amd64)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/gridam-spring:latest
+
 
 
       - name: Trigger CD workflow
