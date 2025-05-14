@@ -123,7 +123,7 @@ public class NaverUtil implements SocialUtil{
             JsonNode profileNode = objectMapper.readTree(response.getBody()).get("response");
             return SocialProfile.builder()
                     .id(profileNode.get("id").asText())
-                    .name(profileNode.path("name").asText("이름 미등록"))
+                    .nickname(profileNode.path("nickname").asText("gridam0000"))
                     .phoneNum(profileNode.path("mobile").asText("전화번호 미등록"))
                     .build();
         } catch (Exception e) {

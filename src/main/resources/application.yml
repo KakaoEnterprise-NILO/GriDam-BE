@@ -47,7 +47,7 @@ spring:
             authorization-grant-type: authorization_code
             redirect-uri: ${naver.redirect-uri}
             scope:
-              - name
+              - nickname
               - phone_number
           kakao:
             client-id: ${kakao.client-id}

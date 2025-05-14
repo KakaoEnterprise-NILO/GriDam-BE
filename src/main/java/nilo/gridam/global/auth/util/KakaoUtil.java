@@ -123,7 +123,7 @@ public class KakaoUtil implements SocialUtil {
             String nickname = root.path("properties").path("nickname").asText("닉네임 미등록");
             return SocialProfile.builder()
                     .id(String.valueOf(id))
-                    .name(nickname)
+                    .nickname(nickname)
                     .phoneNum("전화번호 미등록")
                     .build();
         } catch (Exception e) {

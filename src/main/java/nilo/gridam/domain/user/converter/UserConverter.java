@@ -26,7 +26,7 @@ public class UserConverter {
         return User.builder()
                 .loginId(request.getLoginId())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .name(request.getName())
+                .nickname(request.getNickname())
                 .phoneNum(request.getPhoneNum())
                 .build();
     }
@@ -36,7 +36,7 @@ public class UserConverter {
                 .socialType(socialType)
                 .socialKey(profile.getId())
                 .loginId(socialType + "_" + profile.getId())
-                .name(profile.getName())
+                .nickname(profile.getNickname())
                 .password("") // 소셜 로그인은 비밀번호 불필요
                 .phoneNum(profile.getPhoneNum())
                 .build();
@@ -68,14 +68,14 @@ public class UserConverter {
     public static UserResponseDto.Follow toFollowDto(Long followId, User target) {
         return UserResponseDto.Follow.builder()
                 .followId(followId)
-                .targetName(target.getName())
+                .targetName(target.getNickname())
                 .build();
     }
 
     public static UserResponseDto.FollowList.Profile toProfileDto(User user, int followerCount, int followingCount) {
         return UserResponseDto.FollowList.Profile.builder()
                 .profileImgUrl(user.getProfileImageUrl())
-                .userName(user.getName())
+                .userName(user.getNickname())
                 .followerCount(followerCount)
                 .followingCount(followingCount)
                 .build();
@@ -91,7 +91,7 @@ public class UserConverter {
         return UserResponseDto.FollowList.FollowInfo.builder()
                 .userId(follow.getTarget().getId())
                 .profileImgUrl(follow.getTarget().getProfileImageUrl())
-                .userName(follow.getTarget().getName())
+                .userName(follow.getTarget().getNickname())
                 .build();
     }
 
