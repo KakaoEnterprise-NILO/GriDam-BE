@@ -40,13 +40,10 @@ jobs:
       - name: Build with Gradle
         uses: gradle/gradle-build-action@v2
         with:
-          arguments: build
+          arguments: clean bootJar
 
-      - name: Build with Gradle
-        uses: gradle/gradle-build-action@v2
-        with:
-          arguments: bootJar
-
+      - name: Rename JAR to app.jar
+        run: mv build/libs/*.jar build/libs/app.jar
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v2
@@ -66,10 +63,8 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/gridam-spring:latest
 
-
-
       - name: Trigger CD workflow
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}  # repo 권한이 있는 PAT 필요
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           event-type: trigger-cd
