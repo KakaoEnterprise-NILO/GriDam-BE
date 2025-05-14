@@ -37,6 +37,11 @@ public enum UserErrorStatus implements ApiErrorCodeInterface {
     RESIGN_PROCESS_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "RESIGN4003", "회원 탈퇴 처리 중 서버 오류가 발생했습니다."),
     DELETE_USER_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "RESIGN4004", "회원 정보 삭제 중 오류가 발생했습니다."),
 
+    // Follow Error Status
+    SELF_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4001", "자기 자신을 팔로우할 수 없습니다."),
+    ALREADY_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4002", "이미 팔로우한 유저입니다."),
+    FOLLOW_NOT_FOUND(HttpStatus.NOT_FOUND, "FOLLOW4003", "팔로우 관계가 존재하지 않습니다."),
+
     ;
 
     private final HttpStatus httpStatus;

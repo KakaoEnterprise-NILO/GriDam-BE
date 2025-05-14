@@ -5,7 +5,12 @@ import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 
 @Entity
-@Table(name = "follow")
+@Table(
+    name = "follow",
+    uniqueConstraints = @UniqueConstraint(
+        name = "follow_follower_unique",
+        columnNames = {"user_id", "target_id"}
+    ))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,10 +23,10 @@ public class Follow extends BaseEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "following_id", nullable = false)
-    private User following;
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user; // 사용자
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "follower_id", nullable = false)
-    private User follower;
+    @JoinColumn(name = "target_id", nullable = false)
+    private User target; // 팔로우할 유저
 }
