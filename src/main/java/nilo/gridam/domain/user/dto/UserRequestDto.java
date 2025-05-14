@@ -34,10 +34,10 @@ public class UserRequestDto {
         @NotEmpty(message = "비밀번호를 입력해주세요")
         private String checkPassword;
 
-        @Schema(description = "이름")
-        @NotEmpty(message = "이름을 입력해주세요")
-        @Size(max = 50, message = "이름은 10자 이내로 입력해주세요.")
-        private String name;
+        @Schema(description = "닉네임")
+        @NotEmpty(message = "닉네임을 입력해주세요")
+        @Size(max = 50, message = "닉네임은 10자 이내로 입력해주세요.")
+        private String nickname;
 
         @Schema(description = "전화번호")
         @NotEmpty(message = "전화번호를 입력해주세요")

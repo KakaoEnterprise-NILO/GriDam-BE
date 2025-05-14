@@ -20,7 +20,7 @@ public interface SocialUtil {
     @Builder
     class SocialProfile {
         private final String id;
-        private final String name;
+        private final String nickname;
         private final String phoneNum;
     }
 }

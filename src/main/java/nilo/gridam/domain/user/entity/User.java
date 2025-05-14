@@ -23,8 +23,8 @@ public class User extends BaseEntity {
     @Column(name = "id", columnDefinition = "BINARY(16)")
     private UUID id;
 
-    @Column(name = "name", nullable = false, length = 50)
-    private String name;
+    @Column(name = "nickname", nullable = false, length = 50)
+    private String nickname;
 
     @Column(name = "login_id", unique = true, length = 100)
     private String loginId;
