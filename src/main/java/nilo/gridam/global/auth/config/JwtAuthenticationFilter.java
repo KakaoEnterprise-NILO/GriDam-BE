@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String uri = request.getRequestURI();
 
         // 💡 예외 처리: /images/save 경로는 토큰 검증 생략
-        if (uri.startsWith("/images/save")) {
+        if (uri.startsWith("/images/save") || uri.startsWith("/api/auth")) {
             filterChain.doFilter(request, response);
             return;
         }
