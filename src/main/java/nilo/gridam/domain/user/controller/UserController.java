@@ -46,4 +46,11 @@ public class UserController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.getFollowList(userId, cursor, size));
     }
+
+    @PatchMapping("/nickname")
+    @Operation(summary = "닉네임 수정 API", description = "사용자의 닉네임을 수정하는 API 입니다.")
+    public ApiResponse<UserResponseDto.UpdateNickname> updateNickname(@RequestBody @Valid UserRequestDto.UpdateNickname request) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.updateNickname(userId, request.getNickname()));
+    }
 }

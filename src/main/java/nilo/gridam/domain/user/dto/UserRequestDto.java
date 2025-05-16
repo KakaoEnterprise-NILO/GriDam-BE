@@ -110,4 +110,15 @@ public class UserRequestDto {
         @Schema(description = "팔로우 할 유저의 id")
         private UUID targetId;
     }
+
+    @Schema(description = "닉네임 수정 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class UpdateNickname {
+        @Schema(description = "수정할 닉네임")
+        @Size(min = 2, max = 50, message = "닉네임은 2자 이상 20자 이내로 입력해주세요.")
+        private String nickname;
+    }
 }

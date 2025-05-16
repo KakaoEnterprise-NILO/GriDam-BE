@@ -84,4 +84,15 @@ public class UserServiceImpl implements UserService {
 
         return UserConverter.toFollowListDto(profile, followInfoList, nextCursor, follows.hasNext());
     }
+
+    @Override
+    public UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        user.setNickname(nickname);
+
+        return UserConverter.toUpdateNicknameDto(user);
+    }
 }

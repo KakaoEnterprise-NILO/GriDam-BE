@@ -107,4 +107,11 @@ public class UserConverter {
                 .hasNext(hasNext)
                 .build();
     }
+
+    public static UserResponseDto.UpdateNickname toUpdateNicknameDto(User user) {
+        return UserResponseDto.UpdateNickname.builder()
+                .userId(user.getId())
+                .changedNickname(user.getNickname())
+                .build();
+    }
 }

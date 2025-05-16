@@ -11,4 +11,6 @@ public interface UserService {
     String unfollow(UUID userId, UUID targetId);
 
     UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
+
+    UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
 }
