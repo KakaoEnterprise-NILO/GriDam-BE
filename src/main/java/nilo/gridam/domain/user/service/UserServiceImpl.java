@@ -10,6 +10,7 @@ import nilo.gridam.domain.user.repository.FollowRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.data.domain.Slice;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.w3c.dom.ls.LSInput;
@@ -24,6 +25,7 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -94,5 +96,22 @@ public class UserServiceImpl implements UserService {
         user.setNickname(nickname);
 
         return UserConverter.toUpdateNicknameDto(user);
+    }
+
+    @Override
+    public UserResponseDto.UpdatePassword updatePassword(UUID userId, String password) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 기존 비밀번호와 같은지 검사
+        if (passwordEncoder.matches(password, user.getPassword())) {
+            throw new RestApiException(UserErrorStatus.PASSWORD_SAME_AS_BEFORE);
+        }
+
+        String encodedPassword = passwordEncoder.encode(password);
+        user.setPassword(encodedPassword);
+
+        return UserConverter.toUpdatePasswordDto(user, password);
     }
 }

@@ -13,4 +13,6 @@ public interface UserService {
     UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
 
     UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
+
+    UserResponseDto.UpdatePassword updatePassword(UUID userId, String password);
 }

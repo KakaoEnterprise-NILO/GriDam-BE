@@ -114,4 +114,11 @@ public class UserConverter {
                 .changedNickname(user.getNickname())
                 .build();
     }
+
+    public static UserResponseDto.UpdatePassword toUpdatePasswordDto(User user, String password) {
+        return UserResponseDto.UpdatePassword.builder()
+                .userId(user.getId())
+                .changedPassword(password)
+                .build();
+    }
 }

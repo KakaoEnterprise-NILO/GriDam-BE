@@ -86,4 +86,13 @@ public class UserResponseDto {
         private UUID userId;
         private String changedNickname;
     }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class UpdatePassword {
+        private UUID userId;
+        private String changedPassword;
+    }
 }

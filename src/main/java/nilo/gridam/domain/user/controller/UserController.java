@@ -53,4 +53,11 @@ public class UserController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.updateNickname(userId, request.getNickname()));
     }
+
+    @PatchMapping("/password")
+    @Operation(summary = "비밀번호 수정 API", description = "사용자의 비밀번호를 수정하는 API 입니다.")
+    public ApiResponse<UserResponseDto.UpdatePassword> updatePassword(@RequestBody @Valid UserRequestDto.UpdatePassword request) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.updatePassword(userId, request.getPassword()));
+    }
 }
