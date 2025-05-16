@@ -10,6 +10,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class UserConverter {
@@ -119,6 +120,17 @@ public class UserConverter {
         return UserResponseDto.UpdatePassword.builder()
                 .userId(user.getId())
                 .changedPassword(password)
+                .build();
+    }
+
+    public static UserResponseDto.MyPage toMyPageDto(User user, int diaryCount, int followerCount) {
+        return UserResponseDto.MyPage.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .userName(user.getNickname())
+                .createdAt(LocalDate.from(user.getCreatedAt()))
+                .diaryCount(diaryCount)
+                .followerCount(followerCount)
                 .build();
     }
 }

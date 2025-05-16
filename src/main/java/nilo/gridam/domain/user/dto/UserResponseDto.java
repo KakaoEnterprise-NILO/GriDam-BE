@@ -2,6 +2,7 @@ package nilo.gridam.domain.user.dto;
 
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -94,5 +95,18 @@ public class UserResponseDto {
     public static class UpdatePassword {
         private UUID userId;
         private String changedPassword;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class MyPage {
+        private UUID userId;
+        private String profileImgUrl;
+        private String userName;
+        private LocalDate createdAt;
+        private int diaryCount;
+        private int followerCount;
     }
 }

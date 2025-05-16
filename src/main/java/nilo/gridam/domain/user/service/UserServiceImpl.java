@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserResponseDto;
@@ -26,6 +27,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
     private final PasswordEncoder passwordEncoder;
+    private final DiaryRepository diaryRepository;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -113,5 +115,21 @@ public class UserServiceImpl implements UserService {
         user.setPassword(encodedPassword);
 
         return UserConverter.toUpdatePasswordDto(user, password);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponseDto.MyPage getMyPage(UUID userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 1. 다이어리 수 조회
+        int diaryCount = diaryRepository.countByUserId(userId);
+
+        // 2. 팔로워 수 조회
+        int followerCount = followRepository.countByTargetId(userId);
+
+        return UserConverter.toMyPageDto(user, diaryCount, followerCount);
     }
 }

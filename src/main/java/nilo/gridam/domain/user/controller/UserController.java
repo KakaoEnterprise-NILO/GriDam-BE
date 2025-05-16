@@ -47,6 +47,13 @@ public class UserController {
         return ApiResponse.onSuccess(userService.getFollowList(userId, cursor, size));
     }
 
+    @GetMapping("info")
+    @Operation(summary = "마이페이지 API", description = "내 정보를 볼 수 있는 마이페이지를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.MyPage> getMyPage() {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.getMyPage(userId));
+    }
+
     @PatchMapping("/nickname")
     @Operation(summary = "닉네임 수정 API", description = "사용자의 닉네임을 수정하는 API 입니다.")
     public ApiResponse<UserResponseDto.UpdateNickname> updateNickname(@RequestBody @Valid UserRequestDto.UpdateNickname request) {

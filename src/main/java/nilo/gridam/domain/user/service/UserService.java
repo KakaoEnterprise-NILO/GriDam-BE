@@ -15,4 +15,6 @@ public interface UserService {
     UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
 
     UserResponseDto.UpdatePassword updatePassword(UUID userId, String password);
+
+    UserResponseDto.MyPage getMyPage(UUID userId);
 }
