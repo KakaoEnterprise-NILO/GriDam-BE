@@ -5,6 +5,7 @@ import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
+import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.User;
@@ -118,20 +119,24 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDto.UpdatePassword updatePassword(UUID userId, String password) {
+    public UserResponseDto.UpdatePassword updatePassword(UUID userId, UserRequestDto.UpdatePassword request) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new RestApiException(UserErrorStatus.PASSWORD_WRONG);
+        }
+
         // 기존 비밀번호와 같은지 검사
-        if (passwordEncoder.matches(password, user.getPassword())) {
+        if (passwordEncoder.matches(request.getChangedPassword(), user.getPassword())) {
             throw new RestApiException(UserErrorStatus.PASSWORD_SAME_AS_BEFORE);
         }
 
-        String encodedPassword = passwordEncoder.encode(password);
+        String encodedPassword = passwordEncoder.encode(request.getChangedPassword());
         user.setPassword(encodedPassword);
 
-        return UserConverter.toUpdatePasswordDto(user, password);
+        return UserConverter.toUpdatePasswordDto(user, request.getChangedPassword());
     }
 
     @Override

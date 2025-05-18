@@ -1,5 +1,6 @@
 package nilo.gridam.domain.user.service;
 
+import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,7 +19,7 @@ public interface UserService {
 
     UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
 
-    UserResponseDto.UpdatePassword updatePassword(UUID userId, String password);
+    UserResponseDto.UpdatePassword updatePassword(UUID userId, UserRequestDto.UpdatePassword request);
 
     UserResponseDto.MyPage getMyPage(UUID userId);
 }
