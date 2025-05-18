@@ -10,8 +10,11 @@ import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.service.UserService;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.UUID;
 
 @Slf4j
@@ -52,6 +55,14 @@ public class UserController {
     public ApiResponse<UserResponseDto.MyPage> getMyPage() {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.getMyPage(userId));
+    }
+
+    @PatchMapping(value = "/profile-image", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
+    @Operation(summary = "이미지 수정 API", description = "사용자의 프로필 사진을 수정하는 API 입니다.")
+    public ApiResponse<UserResponseDto.UpdateProfileImage> updateProfileImage(
+            @RequestPart(value = "image", required = false) MultipartFile image) throws IOException {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.updateProfileImage(userId, image));
     }
 
     @PatchMapping("/nickname")

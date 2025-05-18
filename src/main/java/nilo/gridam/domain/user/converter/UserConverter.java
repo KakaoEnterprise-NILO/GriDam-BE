@@ -109,6 +109,13 @@ public class UserConverter {
                 .build();
     }
 
+    public static UserResponseDto.UpdateProfileImage toUpdateProfileImageDto(User user) {
+        return UserResponseDto.UpdateProfileImage.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .build();
+    }
+
     public static UserResponseDto.UpdateNickname toUpdateNicknameDto(User user) {
         return UserResponseDto.UpdateNickname.builder()
                 .userId(user.getId())

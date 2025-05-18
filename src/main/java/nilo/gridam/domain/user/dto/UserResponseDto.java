@@ -83,6 +83,15 @@ public class UserResponseDto {
     @AllArgsConstructor
     @NoArgsConstructor
     @Builder
+    public static class UpdateProfileImage {
+        private UUID userId;
+        private String profileImgUrl;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
     public static class UpdateNickname {
         private UUID userId;
         private String changedNickname;

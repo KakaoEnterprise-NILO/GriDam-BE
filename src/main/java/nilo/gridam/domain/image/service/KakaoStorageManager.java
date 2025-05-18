@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.image.entity.Uuid;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -23,7 +24,7 @@ public class KakaoStorageManager {
     @Value("${cloud.kakao.object-storage.endpoint}")
     private String endpoint;
 
-    @Value("${cloud.kakao.object-storage.bucket-name}")
+    @Value("${cloud.kakao.object-storage.bucket}")
     private String bucketName;
 
     @Value("${cloud.kakao.object-storage.project-id}")

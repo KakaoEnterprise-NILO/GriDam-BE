@@ -2,6 +2,7 @@ package nilo.gridam.config;
 
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
@@ -26,10 +27,14 @@ public class KakaoStorageConfig {
     @Value("${cloud.kakao.object-storage.region}")
     private String region;
 
-    final S3Client client = S3Client.builder()
-            .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(accessKey, secretAccessKey)))
-            .endpointOverride(URI.create(endpoint))
-            .forcePathStyle(true)
-            .region(Region.of(region))
-            .build();
+    @Bean
+    public S3Client kakaoS3Client() {
+        return S3Client.builder()
+                .credentialsProvider(StaticCredentialsProvider.create(
+                        AwsBasicCredentials.create(accessKey, secretAccessKey)))
+                .endpointOverride(URI.create(endpoint))
+                .forcePathStyle(true)
+                .region(Region.of(region))
+                .build();
+    }
 }

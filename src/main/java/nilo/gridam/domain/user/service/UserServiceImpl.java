@@ -2,6 +2,7 @@ package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserResponseDto;
@@ -14,8 +15,10 @@ import org.springframework.data.domain.Slice;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import org.w3c.dom.ls.LSInput;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,6 +31,7 @@ public class UserServiceImpl implements UserService {
     private final FollowRepository followRepository;
     private final PasswordEncoder passwordEncoder;
     private final DiaryRepository diaryRepository;
+    private final ImageService imageService;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -87,6 +91,19 @@ public class UserServiceImpl implements UserService {
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;
 
         return UserConverter.toFollowListDto(profile, followInfoList, nextCursor, follows.hasNext());
+    }
+
+    @Override
+    public UserResponseDto.UpdateProfileImage updateProfileImage(UUID userId, MultipartFile image) throws IOException {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        String userProfileImageUrl = imageService.uploadUserProfileImage(image);
+
+        user.setProfileImageUrl(userProfileImageUrl);
+
+        return UserConverter.toUpdateProfileImageDto(user);
     }
 
     @Override

@@ -1,7 +1,9 @@
 package nilo.gridam.domain.user.service;
 
 import nilo.gridam.domain.user.dto.UserResponseDto;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.UUID;
 
 public interface UserService {
@@ -11,6 +13,8 @@ public interface UserService {
     String unfollow(UUID userId, UUID targetId);
 
     UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
+
+    UserResponseDto.UpdateProfileImage updateProfileImage(UUID userId, MultipartFile image) throws IOException;
 
     UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
 
