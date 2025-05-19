@@ -55,4 +55,11 @@ public class FeedController{
 
         return ApiResponse.onSuccess(FeedConverter.toGetFeedListDto(userId, feedList));
     }
+
+    @GetMapping("/{feedId}")
+    public ApiResponse<FeedResponseDto.GetFeed> getFeed(@PathVariable Long feedId, @RequestParam UUID userId) {
+        Feed feed = feedService.getFeed(feedId, userId);
+
+        return ApiResponse.onSuccess(FeedConverter.toGetFeedDto(feed));
+    }
 }

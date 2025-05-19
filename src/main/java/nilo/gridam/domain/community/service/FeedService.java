@@ -15,4 +15,6 @@ public interface FeedService {
     public void deleteFeed(Long feedId, UUID userId);
 
     public List<Feed> getFeedList(UUID userId);
+
+    public Feed getFeed(Long feedId, UUID userId);
 }

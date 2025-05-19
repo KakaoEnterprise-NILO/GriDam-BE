@@ -93,6 +93,22 @@ public class FeedServiceImpl implements FeedService {
 
         return feedRepository.findAllByUser(user);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Feed getFeed(Long feedId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+
+        if(!feed.getUser().getId().equals(userId)) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        return feed;
+    }
 }
 
 
