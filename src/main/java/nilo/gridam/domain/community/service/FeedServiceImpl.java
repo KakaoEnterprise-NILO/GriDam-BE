@@ -20,6 +20,7 @@ import nilo.gridam.global.exception.RestApiException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -83,5 +84,16 @@ public class FeedServiceImpl implements FeedService {
 
         feedRepository.delete(feed);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Feed> getFeedList(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        return feedRepository.findAllByUser(user);
+    }
 }
+
+
 

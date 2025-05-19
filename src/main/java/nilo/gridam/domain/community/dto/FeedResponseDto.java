@@ -27,4 +27,29 @@ public class FeedResponseDto {
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
     }
+
+    @Schema(description = "피드 리스트 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GetFeedList {
+        List<GetFeed> feedList;
+        private UUID userId;
+    }
+
+    @Schema(description = "피드 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GetFeed {
+        private Long id;
+        private Long emotionCardId;
+        private String content;
+        private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
+    }
 }

@@ -11,6 +11,7 @@ import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -46,5 +47,12 @@ public class FeedController{
         UUID userId = securityUtil.getCurrentUserId();
         feedService.deleteFeed(feedId, userId);
         return ApiResponse.onSuccess(null);
+    }
+
+    @GetMapping
+    public ApiResponse<FeedResponseDto.GetFeedList> getFeedList(@RequestParam UUID userId) {
+        List<Feed> feedList = feedService.getFeedList(userId);
+
+        return ApiResponse.onSuccess(FeedConverter.toGetFeedListDto(userId, feedList));
     }
 }

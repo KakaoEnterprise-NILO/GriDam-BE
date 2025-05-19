@@ -1,8 +1,12 @@
 package nilo.gridam.domain.community.repository;
 
 import nilo.gridam.domain.community.entity.Feed;
+import nilo.gridam.domain.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface FeedRepository extends JpaRepository<Feed, Long> {
+import java.util.List;
+import java.util.UUID;
 
+public interface FeedRepository extends JpaRepository<Feed, Long> {
+    List<Feed> findAllByUser(User user);
 }
