@@ -1,8 +1,11 @@
 package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.UserConverter;
+import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.User;
@@ -10,10 +13,13 @@ import nilo.gridam.domain.user.repository.FollowRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.data.domain.Slice;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import org.w3c.dom.ls.LSInput;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,6 +30,9 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final DiaryRepository diaryRepository;
+    private final ImageService imageService;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -83,5 +92,66 @@ public class UserServiceImpl implements UserService {
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;
 
         return UserConverter.toFollowListDto(profile, followInfoList, nextCursor, follows.hasNext());
+    }
+
+    @Override
+    public UserResponseDto.UpdateProfileImage updateProfileImage(UUID userId, MultipartFile image) throws IOException {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        String userProfileImageUrl = imageService.uploadUserProfileImage(image);
+
+        user.setProfileImageUrl(userProfileImageUrl);
+
+        return UserConverter.toUpdateProfileImageDto(user);
+    }
+
+    @Override
+    public UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        user.setNickname(nickname);
+
+        return UserConverter.toUpdateNicknameDto(user);
+    }
+
+    @Override
+    public UserResponseDto.UpdatePassword updatePassword(UUID userId, UserRequestDto.UpdatePassword request) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new RestApiException(UserErrorStatus.PASSWORD_WRONG);
+        }
+
+        // 기존 비밀번호와 같은지 검사
+        if (passwordEncoder.matches(request.getChangedPassword(), user.getPassword())) {
+            throw new RestApiException(UserErrorStatus.PASSWORD_SAME_AS_BEFORE);
+        }
+
+        String encodedPassword = passwordEncoder.encode(request.getChangedPassword());
+        user.setPassword(encodedPassword);
+
+        return UserConverter.toUpdatePasswordDto(user, request.getChangedPassword());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponseDto.MyPage getMyPage(UUID userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 1. 다이어리 수 조회
+        int diaryCount = diaryRepository.countByUserId(userId);
+
+        // 2. 팔로워 수 조회
+        int followerCount = followRepository.countByTargetId(userId);
+
+        return UserConverter.toMyPageDto(user, diaryCount, followerCount);
     }
 }

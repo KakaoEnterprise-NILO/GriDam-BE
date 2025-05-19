@@ -10,6 +10,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class UserConverter {
@@ -105,6 +106,38 @@ public class UserConverter {
                 .followList(followList)
                 .nextCursor(nextCursor)
                 .hasNext(hasNext)
+                .build();
+    }
+
+    public static UserResponseDto.UpdateProfileImage toUpdateProfileImageDto(User user) {
+        return UserResponseDto.UpdateProfileImage.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .build();
+    }
+
+    public static UserResponseDto.UpdateNickname toUpdateNicknameDto(User user) {
+        return UserResponseDto.UpdateNickname.builder()
+                .userId(user.getId())
+                .changedNickname(user.getNickname())
+                .build();
+    }
+
+    public static UserResponseDto.UpdatePassword toUpdatePasswordDto(User user, String password) {
+        return UserResponseDto.UpdatePassword.builder()
+                .userId(user.getId())
+                .changedPassword(password)
+                .build();
+    }
+
+    public static UserResponseDto.MyPage toMyPageDto(User user, int diaryCount, int followerCount) {
+        return UserResponseDto.MyPage.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .userName(user.getNickname())
+                .createdAt(LocalDate.from(user.getCreatedAt()))
+                .diaryCount(diaryCount)
+                .followerCount(followerCount)
                 .build();
     }
 }

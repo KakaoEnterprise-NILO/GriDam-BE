@@ -29,7 +29,9 @@ public enum UserErrorStatus implements ApiErrorCodeInterface {
     TOKE_DELETE_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "USER5017", "토큰 삭제 오류입니다."),
     ALREADY_EXIST_USER(HttpStatus.BAD_REQUEST, "USER4018", "이미 존재하는 사용자입니다."),
     ALREADY_LOGOUT(HttpStatus.BAD_REQUEST, "USER4019", "이미 로그아웃 된 사용자입니다."),
-    INVALID_SOCIAL_TYPE(HttpStatus.BAD_REQUEST, "USER4021", "잘못된 소셜 타입입니다."),
+    INVALID_SOCIAL_TYPE(HttpStatus.BAD_REQUEST, "USER4020", "잘못된 소셜 타입입니다."),
+    PASSWORD_WRONG(HttpStatus.BAD_REQUEST, "USER4021", "비밀번호가 틀렸습니다."),
+    PASSWORD_SAME_AS_BEFORE(HttpStatus.BAD_REQUEST, "USER4022", "이전 비밀번호와 동일합니다."),
 
     // Resign Error Status
     UNAUTHORIZED_ACCESS(HttpStatus.UNAUTHORIZED, "RESIGN4001", "비로그인 상태에서 탈퇴할 수 없습니다."),
