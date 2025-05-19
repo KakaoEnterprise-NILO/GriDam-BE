@@ -31,4 +31,13 @@ public class FeedController{
         return ApiResponse.onSuccess(FeedConverter.toUploadFeedDto(feed));
     }
 
+    @PatchMapping("/{feedId}")
+    public ApiResponse<FeedResponseDto.UploadFeed> updateFeed(
+            @PathVariable Long feedId,
+            @RequestBody FeedRequestDto.UploadFeed request) {
+        UUID userId = securityUtil.getCurrentUserId();
+
+        Feed updatedFeed = feedService.updateFeed(request, feedId, userId);
+        return ApiResponse.onSuccess(FeedConverter.toUploadFeedDto(updatedFeed));
+    }
 }

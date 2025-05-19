@@ -8,4 +8,6 @@ import java.util.UUID;
 public interface FeedService {
 
     public Feed uploadFeed(FeedRequestDto.UploadFeed request, UUID userId, Long emotionCardId);
+
+    public Feed updateFeed(FeedRequestDto.UploadFeed request, Long feedId, UUID userId);
 }

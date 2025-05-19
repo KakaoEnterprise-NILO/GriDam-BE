@@ -47,4 +47,23 @@ public class FeedServiceImpl implements FeedService {
         return feedRepository.save(feed);
     }
 
+    @Override
+    @Transactional
+    public Feed updateFeed(FeedRequestDto.UploadFeed request, Long feedId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+
+        // 작성자 본인인지 확인
+        if (!feed.getUser().getId().equals(user.getId())) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        // 수정 적용
+        feed.setContent(request.getContent());
+
+        return feedRepository.save(feed);
+    }
 }
