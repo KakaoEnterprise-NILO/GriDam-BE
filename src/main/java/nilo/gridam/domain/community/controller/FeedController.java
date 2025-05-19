@@ -40,4 +40,11 @@ public class FeedController{
         Feed updatedFeed = feedService.updateFeed(request, feedId, userId);
         return ApiResponse.onSuccess(FeedConverter.toUploadFeedDto(updatedFeed));
     }
+
+    @DeleteMapping("/{feedId}")
+    public ApiResponse<String> deleteFeed(@PathVariable Long feedId) {
+        UUID userId = securityUtil.getCurrentUserId();
+        feedService.deleteFeed(feedId, userId);
+        return ApiResponse.onSuccess(null);
+    }
 }
