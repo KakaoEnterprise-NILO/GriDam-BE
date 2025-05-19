@@ -1,5 +1,6 @@
 package nilo.gridam.domain.community.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.community.converter.FeedConverter;
@@ -23,6 +24,7 @@ public class FeedController{
     private final SecurityUtil securityUtil;
 
     @PostMapping(value = "/upload")
+    @Operation(summary = "피드 업로드 API", description = "피드를 업로드하는 API 입니다.")
     public ApiResponse<FeedResponseDto.UploadFeed> uploadFeed(
             @RequestBody FeedRequestDto.UploadFeed request,
             @RequestParam Long emotionCardId) {
@@ -33,6 +35,7 @@ public class FeedController{
     }
 
     @PatchMapping("/{feedId}")
+    @Operation(summary = "피드 수정 API", description = "피드 내용을 수정하는 API 입니다.")
     public ApiResponse<FeedResponseDto.UploadFeed> updateFeed(
             @PathVariable Long feedId,
             @RequestBody FeedRequestDto.UploadFeed request) {
@@ -43,6 +46,7 @@ public class FeedController{
     }
 
     @DeleteMapping("/{feedId}")
+    @Operation(summary = "피드 삭제 API", description = "특정 피드를 삭제하는 API 입니다.")
     public ApiResponse<String> deleteFeed(@PathVariable Long feedId) {
         UUID userId = securityUtil.getCurrentUserId();
         feedService.deleteFeed(feedId, userId);
@@ -50,6 +54,7 @@ public class FeedController{
     }
 
     @GetMapping
+    @Operation(summary = "피드 리스트 조회 API", description = "특정 유저의 피드 리스트를 조회하는 API 입니다.")
     public ApiResponse<FeedResponseDto.GetFeedList> getFeedList(@RequestParam UUID userId) {
         List<Feed> feedList = feedService.getFeedList(userId);
 
@@ -57,6 +62,7 @@ public class FeedController{
     }
 
     @GetMapping("/{feedId}")
+    @Operation(summary = "피드 상세 조회 API", description = "특정 유저의 특정 피드를 조회하는 API 입니다.")
     public ApiResponse<FeedResponseDto.GetFeed> getFeed(@PathVariable Long feedId, @RequestParam UUID userId) {
         Feed feed = feedService.getFeed(feedId, userId);
 
