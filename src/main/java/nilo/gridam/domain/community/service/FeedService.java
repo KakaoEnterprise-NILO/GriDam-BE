@@ -1,0 +1,11 @@
+package nilo.gridam.domain.community.service;
+
+import nilo.gridam.domain.community.dto.FeedRequestDto;
+import nilo.gridam.domain.community.entity.Feed;
+
+import java.util.UUID;
+
+public interface FeedService {
+
+    public Feed uploadFeed(FeedRequestDto.UploadFeed request, UUID userId, Long emotionCardId);
+}

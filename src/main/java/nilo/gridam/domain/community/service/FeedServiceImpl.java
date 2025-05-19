@@ -1,0 +1,50 @@
+package nilo.gridam.domain.community.service;
+
+import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.community.code.FeedErrorStatus;
+import nilo.gridam.domain.community.converter.FeedConverter;
+import nilo.gridam.domain.community.dto.FeedRequestDto;
+import nilo.gridam.domain.community.entity.Feed;
+import nilo.gridam.domain.community.repository.FeedRepository;
+import nilo.gridam.domain.diary.code.DiaryErrorStatus;
+import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
+import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.global.auth.util.SecurityUtil;
+import nilo.gridam.global.exception.RestApiException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class FeedServiceImpl implements FeedService {
+
+    private final UserRepository userRepository;
+    private final FeedRepository feedRepository;
+    private final EmotionCardRepository emotionCardRepository;
+
+    @Override
+    @Transactional
+    public Feed uploadFeed(FeedRequestDto.UploadFeed request, UUID userId, Long emotionCardId) {
+        //user와 emotionCard 찾기
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        EmotionCard emotionCard = emotionCardRepository.findById(emotionCardId)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+
+        //feed 엔티티 생성
+        Feed feed = FeedConverter.toFeed(request, user, emotionCard);
+
+        //레포지토리 저장 후 반환
+        return feedRepository.save(feed);
+    }
+
+}

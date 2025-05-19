@@ -1,0 +1,34 @@
+package nilo.gridam.domain.community.converter;
+
+import nilo.gridam.domain.community.dto.FeedRequestDto;
+import nilo.gridam.domain.community.dto.FeedResponseDto;
+import nilo.gridam.domain.community.entity.Feed;
+import nilo.gridam.domain.diary.dto.DiaryRequestDto;
+import nilo.gridam.domain.diary.dto.DiaryResponseDto;
+import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.user.entity.User;
+
+public class FeedConverter {
+
+    //DTO -> Entity
+    public static Feed toFeed(FeedRequestDto.UploadFeed request, User user, EmotionCard emotionCard) {
+        return Feed.builder()
+                .user(user)
+                .emotionCard(emotionCard)
+                .content(request.getContent())
+                .build();
+    }
+
+    //Entity -> DTO
+    public static FeedResponseDto.UploadFeed toUploadFeedDto(Feed feed) {
+        return FeedResponseDto.UploadFeed.builder()
+                .id(feed.getId())
+                .content(feed.getContent())
+                .userId(feed.getUser().getId())
+                .emotionCardId(feed.getEmotionCard().getId())
+                .createdAt(feed.getCreatedAt())
+                .updatedAt(feed.getUpdatedAt())
+                .build();
+    }
+}
