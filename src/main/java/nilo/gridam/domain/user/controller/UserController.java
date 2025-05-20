@@ -43,7 +43,7 @@ public class UserController {
     @GetMapping("/follows")
     @Operation(summary = "친구 목록 조회 API", description = "팔로우 한 유저 목록 페이지를 조회하는 API 입니다.")
     public ApiResponse<UserResponseDto.FollowList> getFollowList(
-            @RequestParam(required = false) @Min(value = 0, message = "lastValue는 0 이상 입니다.") Long cursor,
+            @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
             @RequestParam(defaultValue = "8") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
     ) {
         UUID userId = securityUtil.getCurrentUserId();
@@ -77,5 +77,15 @@ public class UserController {
     public ApiResponse<UserResponseDto.UpdatePassword> updatePassword(@RequestBody @Valid UserRequestDto.UpdatePassword request) {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.updatePassword(userId, request));
+    }
+
+    @GetMapping("/notifications/recent")
+    @Operation(summary = "최근 알림 조회 API", description = "사용자의 최근 알림을 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.NotiList> getRecentNotifications(
+            @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
+            @RequestParam(defaultValue = "3") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.getRecentNotifications(userId, cursor, size));
     }
 }

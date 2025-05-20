@@ -118,4 +118,25 @@ public class UserResponseDto {
         private int diaryCount;
         private int followerCount;
     }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class NotiList {
+        private List<Noti> notiList;
+        private Long nextCursor;
+        private boolean hasNext;
+
+        @Getter
+        @AllArgsConstructor
+        @NoArgsConstructor
+        @Builder
+        public static class Noti {
+            private Long id;
+            private String title;
+            private String message;
+            private boolean checked;
+        }
+    }
 }
