@@ -14,7 +14,6 @@ import nilo.gridam.domain.common.BaseEntity;
 @AllArgsConstructor
 @Builder
 public class Feed extends BaseEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -26,7 +25,7 @@ public class Feed extends BaseEntity {
 
     @Column(name = "content", length = 300, nullable = false)
     private String content;
-
+    
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "emotion_card_id", nullable = false)
     private EmotionCard emotionCard;

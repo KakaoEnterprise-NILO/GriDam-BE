@@ -1,0 +1,115 @@
+package nilo.gridam.domain.community.service;
+
+import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.community.code.FeedErrorStatus;
+import nilo.gridam.domain.community.converter.FeedConverter;
+import nilo.gridam.domain.community.dto.FeedRequestDto;
+import nilo.gridam.domain.community.entity.Feed;
+import nilo.gridam.domain.community.repository.FeedRepository;
+import nilo.gridam.domain.diary.code.DiaryErrorStatus;
+import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
+import nilo.gridam.domain.diary.entity.Diary;
+import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.global.auth.util.SecurityUtil;
+import nilo.gridam.global.exception.RestApiException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class FeedServiceImpl implements FeedService {
+
+    private final UserRepository userRepository;
+    private final FeedRepository feedRepository;
+    private final EmotionCardRepository emotionCardRepository;
+
+    @Override
+    @Transactional
+    public Feed uploadFeed(FeedRequestDto.UploadFeed request, UUID userId, Long emotionCardId) {
+        //user와 emotionCard 찾기
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        EmotionCard emotionCard = emotionCardRepository.findById(emotionCardId)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+
+        //feed 엔티티 생성
+        Feed feed = FeedConverter.toFeed(request, user, emotionCard);
+
+        //레포지토리 저장 후 반환
+        return feedRepository.save(feed);
+    }
+
+    @Override
+    @Transactional
+    public Feed updateFeed(FeedRequestDto.UploadFeed request, Long feedId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+
+        // 작성자 본인인지 확인
+        if (!feed.getUser().getId().equals(user.getId())) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        // 수정 적용
+        feed.setContent(request.getContent());
+
+        return feedRepository.save(feed);
+    }
+
+    @Override
+    @Transactional
+    public void deleteFeed(Long feedId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+
+        // 작성자 본인인지 확인
+        if (!feed.getUser().getId().equals(user.getId())) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        feedRepository.delete(feed);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Feed> getFeedList(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        return feedRepository.findAllByUser(user);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Feed getFeed(Long feedId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+
+        if(!feed.getUser().getId().equals(userId)) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        return feed;
+    }
+}
+
+
+
