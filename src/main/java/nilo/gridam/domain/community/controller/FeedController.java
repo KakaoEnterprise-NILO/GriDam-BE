@@ -23,7 +23,7 @@ public class FeedController{
     private final FeedService feedService;
     private final SecurityUtil securityUtil;
 
-    @PostMapping(value = "/upload")
+    @PostMapping(value = "/upload/{emotionCardId}")
     @Operation(summary = "피드 업로드 API", description = "피드를 업로드하는 API 입니다.")
     public ApiResponse<FeedResponseDto.UploadFeed> uploadFeed(
             @RequestBody FeedRequestDto.UploadFeed request,
@@ -53,7 +53,7 @@ public class FeedController{
         return ApiResponse.onSuccess(null);
     }
 
-    @GetMapping
+    @GetMapping("/user/{userId}")
     @Operation(summary = "피드 리스트 조회 API", description = "특정 유저의 피드 리스트를 조회하는 API 입니다.")
     public ApiResponse<FeedResponseDto.GetFeedList> getFeedList(@PathVariable UUID userId) {
         List<Feed> feedList = feedService.getFeedList(userId);
@@ -63,7 +63,7 @@ public class FeedController{
 
     @GetMapping("/{feedId}")
     @Operation(summary = "피드 상세 조회 API", description = "특정 유저의 특정 피드를 조회하는 API 입니다.")
-    public ApiResponse<FeedResponseDto.GetFeed> getFeed(@PathVariable Long feedId, @PathVariable UUID userId) {
+    public ApiResponse<FeedResponseDto.GetFeed> getFeed(@PathVariable Long feedId, @RequestParam UUID userId) {
         Feed feed = feedService.getFeed(feedId, userId);
 
         return ApiResponse.onSuccess(FeedConverter.toGetFeedDto(feed));
