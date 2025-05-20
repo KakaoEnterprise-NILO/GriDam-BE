@@ -159,6 +159,8 @@ public class UserConverter {
     private static UserResponseDto.NotiList.Noti toNotiDto(Notification notification) {
         return UserResponseDto.NotiList.Noti.builder()
                 .id(notification.getId())
+                .noticeType(notification.getNoticeType())
+                .entityId(notification.getEntityId())
                 .message(notification.getMessage())
                 .checked(notification.isChecked())
                 .build();
