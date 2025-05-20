@@ -30,6 +30,7 @@ public class NotificationResponseDto {
             private String title;
             private String message;
             private boolean checked;
+            private String createdAt;
         }
     }
 }

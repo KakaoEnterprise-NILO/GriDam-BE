@@ -29,6 +29,7 @@ public class NotificationConverter {
                 .entityId(notification.getEntityId())
                 .message(notification.getMessage())
                 .checked(notification.isChecked())
+                .createdAt(notification.getCreatedAt().toString())
                 .build();
     }
 }
