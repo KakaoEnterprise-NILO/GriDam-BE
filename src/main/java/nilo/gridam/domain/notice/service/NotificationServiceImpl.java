@@ -30,4 +30,17 @@ public class NotificationServiceImpl implements NotificationService {
         // 최근 알림 DTO 변환
         return NotificationConverter.toNotiListDto(notifications, nextCursor, notifications.hasNext());
     }
+
+    @Override
+    public NotificationResponseDto.NotiList getUncheckedNotifications(UUID userId, Long cursor, int size) {
+
+        // 안 읽은 알림 조회
+        Slice<Notification> notifications = notificationRepository.findUncheckNotificationsByUserId(userId, cursor, size);
+
+        // 다음 커서 계산
+        Long nextCursor = notifications.hasNext() ? notifications.getContent().get(notifications.getContent().size() - 1).getId() : null;
+
+        // 안 읽은 알림 DTO 변환
+        return NotificationConverter.toNotiListDto(notifications, nextCursor, notifications.hasNext());
+    }
 }

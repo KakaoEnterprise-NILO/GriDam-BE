@@ -33,4 +33,14 @@ public class NotificationController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(notificationService.getRecentNotifications(userId, cursor, size));
     }
+
+    @GetMapping("/notifications/unchecked")
+    @Operation(summary = "안읽은 알림 조회 API", description = "사용자의 안읽은 알림을 조회하는 API 입니다.")
+    public ApiResponse<NotificationResponseDto.NotiList> getUncheckedNotifications(
+            @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
+            @RequestParam(defaultValue = "4") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(notificationService.getUncheckedNotifications(userId, cursor, size));
+    }
 }

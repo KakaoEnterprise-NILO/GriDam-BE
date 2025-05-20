@@ -7,4 +7,6 @@ import java.util.UUID;
 public interface NotificationService {
 
     NotificationResponseDto.NotiList getRecentNotifications(UUID userId, Long cursor, int size);
+
+    NotificationResponseDto.NotiList getUncheckedNotifications(UUID userId, Long cursor, int size);
 }
