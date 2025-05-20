@@ -1,8 +1,6 @@
 package nilo.gridam.domain.user.dto;
 
 import lombok.*;
-import nilo.gridam.domain.enums.NoticeType;
-import org.aspectj.weaver.ast.Not;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -119,28 +117,5 @@ public class UserResponseDto {
         private LocalDate createdAt;
         private int diaryCount;
         private int followerCount;
-    }
-
-    @Getter
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
-    public static class NotiList {
-        private List<Noti> notiList;
-        private Long nextCursor;
-        private boolean hasNext;
-
-        @Getter
-        @AllArgsConstructor
-        @NoArgsConstructor
-        @Builder
-        public static class Noti {
-            private Long id;
-            private Long entityId;
-            private NoticeType noticeType;
-            private String title;
-            private String message;
-            private boolean checked;
-        }
     }
 }

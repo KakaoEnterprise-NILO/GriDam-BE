@@ -22,6 +22,4 @@ public interface UserService {
     UserResponseDto.UpdatePassword updatePassword(UUID userId, UserRequestDto.UpdatePassword request);
 
     UserResponseDto.MyPage getMyPage(UUID userId);
-
-    UserResponseDto.NotiList getRecentNotifications(UUID userId, Long cursor, int size);
 }

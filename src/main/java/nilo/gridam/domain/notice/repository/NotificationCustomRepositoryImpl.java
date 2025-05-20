@@ -1,9 +1,9 @@
-package nilo.gridam.domain.user.repository;
+package nilo.gridam.domain.notice.repository;
 
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.user.entity.Notification;
+import nilo.gridam.domain.notice.entity.Notification;
 import nilo.gridam.domain.user.entity.QNotification;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;

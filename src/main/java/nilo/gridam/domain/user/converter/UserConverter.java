@@ -4,7 +4,6 @@ import nilo.gridam.domain.enums.SocialType;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
-import nilo.gridam.domain.user.entity.Notification;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.global.auth.util.SocialUtil;
 import org.springframework.data.domain.Slice;
@@ -139,30 +138,6 @@ public class UserConverter {
                 .createdAt(LocalDate.from(user.getCreatedAt()))
                 .diaryCount(diaryCount)
                 .followerCount(followerCount)
-                .build();
-    }
-
-    public static UserResponseDto.NotiList toNotiListDto(Slice<Notification> notifications, Long nextCursor, boolean hasNext) {
-        return UserResponseDto.NotiList.builder()
-                .notiList(toNotiList(notifications))
-                .nextCursor(nextCursor)
-                .hasNext(hasNext)
-                .build();
-    }
-
-    private static List<UserResponseDto.NotiList.Noti> toNotiList(Slice<Notification> notifications) {
-        return notifications.getContent().stream()
-                .map(UserConverter::toNotiDto)
-                .toList();
-    }
-
-    private static UserResponseDto.NotiList.Noti toNotiDto(Notification notification) {
-        return UserResponseDto.NotiList.Noti.builder()
-                .id(notification.getId())
-                .noticeType(notification.getNoticeType())
-                .entityId(notification.getEntityId())
-                .message(notification.getMessage())
-                .checked(notification.isChecked())
                 .build();
     }
 }

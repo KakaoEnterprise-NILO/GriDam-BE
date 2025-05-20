@@ -1,6 +1,6 @@
-package nilo.gridam.domain.user.repository;
+package nilo.gridam.domain.notice.repository;
 
-import nilo.gridam.domain.user.entity.Notification;
+import nilo.gridam.domain.notice.entity.Notification;
 import org.springframework.data.domain.Slice;
 
 import java.util.UUID;

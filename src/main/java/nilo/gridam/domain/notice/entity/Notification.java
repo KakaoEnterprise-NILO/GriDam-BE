@@ -1,9 +1,10 @@
-package nilo.gridam.domain.user.entity;
+package nilo.gridam.domain.notice.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
 import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.user.entity.User;
 
 @Entity
 @Table(name = "notifications")

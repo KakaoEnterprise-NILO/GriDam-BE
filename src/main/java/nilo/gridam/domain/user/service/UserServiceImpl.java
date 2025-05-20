@@ -8,10 +8,8 @@ import nilo.gridam.domain.user.converter.UserConverter;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
-import nilo.gridam.domain.user.entity.Notification;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.FollowRepository;
-import nilo.gridam.domain.user.repository.NotificationRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.data.domain.Slice;
@@ -34,7 +32,6 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final DiaryRepository diaryRepository;
     private final ImageService imageService;
-    private final NotificationRepository notificationRepository;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -155,18 +152,5 @@ public class UserServiceImpl implements UserService {
         int followerCount = followRepository.countByTargetId(userId);
 
         return UserConverter.toMyPageDto(user, diaryCount, followerCount);
-    }
-
-    @Override
-    public UserResponseDto.NotiList getRecentNotifications(UUID userId, Long cursor, int size) {
-
-        // 최근 알림 조회
-        Slice<Notification> notifications = notificationRepository.findRecentNotificationsByUserId(userId, cursor, size);
-
-        // 다음 커서 계산
-        Long nextCursor = notifications.hasNext() ? notifications.getContent().get(notifications.getContent().size() - 1).getId() : null;
-
-        // 최근 알림 DTO 변환
-        return UserConverter.toNotiListDto(notifications, nextCursor, notifications.hasNext());
     }
 }
