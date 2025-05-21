@@ -57,5 +57,14 @@ public class CommentController {
         return ApiResponse.onSuccess(CommentConverter.toUpdateCommentDto(updatedComment));
     }
 
+    @DeleteMapping("/{commentId}")
+    @Operation(summary = "댓글 삭제 API", description = "댓글을 삭제하는 API입니다.")
+    public ApiResponse<String> deleteComment(
+            @PathVariable Long commentId
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        commentService.deleteComment(commentId, userId);
+        return ApiResponse.onSuccess(null);
+    }
 //댓글 삭제(id가 본인인지 확인
 }

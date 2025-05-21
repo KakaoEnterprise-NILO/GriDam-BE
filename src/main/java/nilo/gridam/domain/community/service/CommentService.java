@@ -13,4 +13,6 @@ public interface CommentService {
     public CommentResponseDto.GetCommentList getCommentList(Long feedId);
 
     public Comment updateComment(CommentRequestDto.UpdateComment request, Long commentId, UUID userId);
+
+    public void deleteComment(Long commentId, UUID userId);
 }

@@ -100,6 +100,22 @@ public class CommentServiceImpl implements CommentService {
         comment.setContent(request.getContent());
 
         return commentRepository.save(comment);
+    }
 
+    @Override
+    @Transactional
+    public void deleteComment(Long commentId, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Comment comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.COMMENT_NOT_FOUND));
+
+        // 작성자 본인인지 확인
+        if (!comment.getUser().getId().equals(user.getId())) {
+            throw new RestApiException(CommunityErrorStatus.UNAUTHORIZED_COMMENT_DELETE);
+        }
+
+        commentRepository.delete(comment);
     }
 }
