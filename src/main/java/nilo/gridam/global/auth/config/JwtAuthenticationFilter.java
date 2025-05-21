@@ -34,10 +34,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String uri = request.getRequestURI();
 
-        feature/#55-emotion-statistic/CCS-143
-        // 💡 예외 처리: /images/save 경로와 /api/auth/** 경로는 토큰 검증 생략
-        if (uri.startsWith("/images/save") || uri.startsWith("/api/auth")) {
 
+        if (uri.startsWith("/images/save") || uri.startsWith("/api/auth")) {
+            // 이미지 저장 및 인증 관련 API는 JWT 인증을 하지 않음
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         if(StringUtils.hasText(token) && jwtTokenProvider.validateToken(token)) {
             String logOut=(String) redisTemplate.opsForValue().get(token);
