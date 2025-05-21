@@ -43,7 +43,7 @@ public class UserController {
     @GetMapping("/follows")
     @Operation(summary = "친구 목록 조회 API", description = "팔로우 한 유저 목록 페이지를 조회하는 API 입니다.")
     public ApiResponse<UserResponseDto.FollowList> getFollowList(
-            @RequestParam(required = false) @Min(value = 0, message = "lastValue는 0 이상 입니다.") Long cursor,
+            @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
             @RequestParam(defaultValue = "8") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
     ) {
         UUID userId = securityUtil.getCurrentUserId();
