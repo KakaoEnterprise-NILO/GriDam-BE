@@ -19,6 +19,7 @@ spring:
       password: ${redis.pw}
     mongodb:
       uri: ${mongodb.uri}
+      database: ${mongodb.database}
 
   cache:
     type: redis

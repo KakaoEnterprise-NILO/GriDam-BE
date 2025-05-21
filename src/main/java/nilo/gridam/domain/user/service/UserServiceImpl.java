@@ -21,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -152,5 +153,12 @@ public class UserServiceImpl implements UserService {
         int followerCount = followRepository.countByTargetId(userId);
 
         return UserConverter.toMyPageDto(user, diaryCount, followerCount);
+    }
+
+    @Override
+    public List<UUID> getAllUserIds() {
+        return userRepository.findAll().stream()
+                .map(User::getId)
+                .collect(Collectors.toList());
     }
 }
