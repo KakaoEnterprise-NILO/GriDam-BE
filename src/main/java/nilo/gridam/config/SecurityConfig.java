@@ -34,7 +34,9 @@ public class SecurityConfig {
             "/swagger-resources/**",
             "/v3/api-docs/**",
             "/api/auth/**",
-            "/api/analysis/**" // FastAPI 결과를 받는 경로 전체 허용 TODO: 추후 삭제
+            "/api/analysis/**",
+            "/api/emotion-stat/**",
+            "/api/word-cloud/**"// FastAPI 결과를 받는 경로 전체 허용 TODO: 추후 삭제
     };
 
     @Bean
