@@ -29,13 +29,21 @@ public enum UserErrorStatus implements ApiErrorCodeInterface {
     TOKE_DELETE_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "USER5017", "토큰 삭제 오류입니다."),
     ALREADY_EXIST_USER(HttpStatus.BAD_REQUEST, "USER4018", "이미 존재하는 사용자입니다."),
     ALREADY_LOGOUT(HttpStatus.BAD_REQUEST, "USER4019", "이미 로그아웃 된 사용자입니다."),
-    INVALID_SOCIAL_TYPE(HttpStatus.BAD_REQUEST, "USER4021", "잘못된 소셜 타입입니다."),
+    INVALID_SOCIAL_TYPE(HttpStatus.BAD_REQUEST, "USER4020", "잘못된 소셜 타입입니다."),
+    PASSWORD_WRONG(HttpStatus.BAD_REQUEST, "USER4021", "비밀번호가 틀렸습니다."),
+    PASSWORD_SAME_AS_BEFORE(HttpStatus.BAD_REQUEST, "USER4022", "이전 비밀번호와 동일합니다."),
+    USER_FORBIDDEN(HttpStatus.FORBIDDEN, "USER4023", "접근 권한이 없는 사용자입니다."),
 
     // Resign Error Status
     UNAUTHORIZED_ACCESS(HttpStatus.UNAUTHORIZED, "RESIGN4001", "비로그인 상태에서 탈퇴할 수 없습니다."),
     MISSING_RESIGN_REASON(HttpStatus.BAD_REQUEST, "RESIGN4002", "탈퇴 사유를 입력해야합니다."),
     RESIGN_PROCESS_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "RESIGN4003", "회원 탈퇴 처리 중 서버 오류가 발생했습니다."),
     DELETE_USER_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "RESIGN4004", "회원 정보 삭제 중 오류가 발생했습니다."),
+
+    // Follow Error Status
+    SELF_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4001", "자기 자신을 팔로우할 수 없습니다."),
+    ALREADY_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4002", "이미 팔로우한 유저입니다."),
+    FOLLOW_NOT_FOUND(HttpStatus.NOT_FOUND, "FOLLOW4003", "팔로우 관계가 존재하지 않습니다."),
 
     ;
 

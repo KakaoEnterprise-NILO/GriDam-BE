@@ -61,6 +61,6 @@ public class CustomUserDetails implements UserDetails {
 
     // 추가 메서드: 사용자의 이름을 반환
     public String getName() {
-        return user.getName();
+        return user.getNickname();
     }
 }
