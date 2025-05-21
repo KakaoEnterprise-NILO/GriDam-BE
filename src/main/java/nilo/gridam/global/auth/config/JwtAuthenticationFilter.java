@@ -28,14 +28,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final RedisTemplate<String,String> redisTemplate;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException, IOException {
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         // Request Header에서 JWT 토큰 추출
         String token = resolveToken(request);
 
         String uri = request.getRequestURI();
 
-        // 💡 예외 처리: /images/save 경로는 토큰 검증 생략
-        if (uri.startsWith("/images/save")) {
+        // 💡 예외 처리: /images/save 경로와 /api/auth/** 경로는 토큰 검증 생략
+        if (uri.startsWith("/images/save") || uri.startsWith("/api/auth/")) {
             filterChain.doFilter(request, response);
             return;
         }
