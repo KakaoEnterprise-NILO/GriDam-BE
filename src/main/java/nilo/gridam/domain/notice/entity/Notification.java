@@ -24,7 +24,7 @@ public class Notification extends BaseEntity { // 피드 반응, 댓글 작성, 
     private User user; // 알림을 받은 사용자
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "actor_id", nullable = false)
     private User actor; // 알림을 발생시킨 사용자 (ex. 댓글 단 사람, 팔로우 한 사람 등)
 
     @Enumerated(EnumType.STRING)
