@@ -15,14 +15,14 @@ public class EmotionStatConverter {
                 .build();
     }
 
-    public static EmotionStat toEntity(UUID userId, EmotionStatRequestDto dto) {
-        EmotionStat entity = new EmotionStat();
-        entity.setUserId(userId);
-        entity.setDate(dto.getDate());
-        entity.setDay(dto.getDay());
-        entity.setEmotion(dto.getEmotion());
-        entity.setHashtag(dto.getHashtag());
-        return entity;
+    public static EmotionStat toEntity(UUID uuid,EmotionStatRequestDto dto) {
+        return EmotionStat.builder()
+                .userId(uuid)
+                .date(dto.getDate())
+                .day(dto.getDay())
+                .emotion(dto.getEmotion())
+                .hashtag(dto.getHashtag())
+                .build();
     }
 
 }
