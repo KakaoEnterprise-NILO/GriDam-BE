@@ -36,4 +36,21 @@ public class CommentConverter {
     }
 
 
+    public static CommentResponseDto.GetComment toGetCommentDto(Comment comment) {
+        return CommentResponseDto.GetComment.builder()
+                .id(comment.getId())
+                .userId(comment.getUser().getId())
+                .content(comment.getContent())
+                .createdAt(comment.getCreatedAt())
+                .updatedAt(comment.getUpdatedAt())
+                .childComments(new java.util.ArrayList<>())
+                .build();
+    }
+
+    public static CommentResponseDto.GetCommentList toGetCommentListDto(Feed feed, List<CommentResponseDto.GetComment> comments) {
+        return CommentResponseDto.GetCommentList.builder()
+                .feedId(feed.getId())
+                .commentList(comments)
+                .build();
+    }
 }

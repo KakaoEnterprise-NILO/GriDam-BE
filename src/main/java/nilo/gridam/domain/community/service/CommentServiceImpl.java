@@ -49,4 +49,36 @@ public class CommentServiceImpl implements CommentService {
     }
 
 
+    @Override
+    @Transactional(readOnly = true)
+    public CommentResponseDto.GetCommentList getCommentList(Long feedId) {
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
+
+        List<Comment> allComments = commentRepository.findAllByFeedId(feedId);
+
+        Map<Long, CommentResponseDto.GetComment> map = new HashMap<>();
+        List<CommentResponseDto.GetComment> rootComments = new ArrayList<>();
+
+        for (Comment comment : allComments) {
+            CommentResponseDto.GetComment dto = CommentConverter.toGetCommentDto(comment);
+            dto.setChildComments(new ArrayList<>());
+            map.put(dto.getId(), dto);
+        }
+
+        for (Comment comment : allComments) {
+            Long parentId = comment.getParentComment() != null ? comment.getParentComment().getId() : null;
+            CommentResponseDto.GetComment dto = map.get(comment.getId());
+            if (parentId == null) {
+                rootComments.add(dto);
+            } else {
+                map.get(parentId).getChildComments().add(dto);
+            }
+        }
+
+        CommentResponseDto.GetCommentList result = new CommentResponseDto.GetCommentList();
+        result.setFeedId(feed.getId());
+        result.setCommentList(rootComments);
+        return result;
+    }
 }

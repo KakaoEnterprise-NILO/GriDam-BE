@@ -10,4 +10,5 @@ import java.util.UUID;
 public interface CommentService {
     public Comment createComment(Long feedId, UUID userId, CommentRequestDto.CreateComment request);
 
+    public CommentResponseDto.GetCommentList getCommentList(Long feedId);
 }

@@ -37,6 +37,12 @@ public class CommentController {
         return ApiResponse.onSuccess(CommentConverter.toCreateCommentDto(comment));
     }
 
+    @GetMapping("/list")
+    @Operation(summary = "댓글 목록 조회 API", description = "특정 피드에 달린 댓글 목록을 조회합니다.")
+    public ApiResponse<CommentResponseDto.GetCommentList> getCommentList (
+            @PathVariable Long feedId) {
+        return ApiResponse.onSuccess(commentService.getCommentList(feedId));
+    }
 
     //댓글 수정
 

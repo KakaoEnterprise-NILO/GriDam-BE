@@ -27,7 +27,31 @@ public class CommentResponseDto {
         private Long parentCommentId;
     }
 
+    @Schema(description = "댓글 리스트 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GetCommentList {
+        private Long feedId;
+        List<CommentResponseDto.GetComment> commentList;
+    }
 
+    @Schema(description = "댓글 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GetComment {
+        private Long id;
+        private UUID userId;
+        private String content;
+        private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
+        private List<GetComment> childComments;
+    }
 }
 
 
