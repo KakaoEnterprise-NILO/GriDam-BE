@@ -10,9 +10,6 @@ import java.util.Optional;
 
 public interface CommentRepository extends JpaRepository<Comment, Long> {
 
-//    // 게시글의 모든 댓글 조회 (대댓글 포함)
-//    List<Comment> findByPostId(Long postId);
-//
 //    // 게시글의 최상위 댓글만 조회 (대댓글 제외)
 //    List<Comment> findByPostIdAndUpperCommentIsNull(Long postId);
 //

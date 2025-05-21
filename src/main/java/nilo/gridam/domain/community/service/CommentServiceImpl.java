@@ -1,0 +1,52 @@
+package nilo.gridam.domain.community.service;
+
+import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.community.code.CommunityErrorStatus;
+import nilo.gridam.domain.community.converter.CommentConverter;
+import nilo.gridam.domain.community.dto.CommentRequestDto;
+import nilo.gridam.domain.community.dto.CommentResponseDto;
+import nilo.gridam.domain.community.entity.Comment;
+import nilo.gridam.domain.community.entity.Feed;
+import nilo.gridam.domain.community.repository.CommentRepository;
+import nilo.gridam.domain.community.repository.FeedRepository;
+import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.entity.User;
+import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.global.exception.RestApiException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.*;
+
+@Service
+@RequiredArgsConstructor
+public class CommentServiceImpl implements CommentService {
+    private final UserRepository userRepository;
+    private final FeedRepository feedRepository;
+    private final CommentRepository commentRepository;
+
+    @Override
+    @Transactional
+    public Comment createComment(Long feedId, UUID userId, CommentRequestDto.CreateComment request) {
+        //user와 feed 찾기
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
+
+        Comment parentComment = null;
+
+        if(request.getParentCommentId() != null) {
+            parentComment = commentRepository.findById(request.getParentCommentId())
+                    .orElseThrow(() -> new RestApiException(CommunityErrorStatus.COMMENT_NOT_FOUND));
+        }
+
+        //comment 엔티티 생성
+        Comment comment = CommentConverter.toComment(feed, user, parentComment, request);
+
+        return commentRepository.save(comment);
+    }
+
+
+}

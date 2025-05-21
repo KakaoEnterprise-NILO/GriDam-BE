@@ -1,0 +1,13 @@
+package nilo.gridam.domain.community.service;
+
+import nilo.gridam.domain.community.dto.CommentRequestDto;
+import nilo.gridam.domain.community.dto.CommentResponseDto;
+import nilo.gridam.domain.community.entity.Comment;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface CommentService {
+    public Comment createComment(Long feedId, UUID userId, CommentRequestDto.CreateComment request);
+
+}

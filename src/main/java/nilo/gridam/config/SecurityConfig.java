@@ -40,9 +40,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // TODO: CORS 설정을 추가해야 함
-
+        http.cors(AbstractHttpConfigurer::disable)
         // csrf 토큰 없이 요청하면 해당 요청을 막기 때문에 잠깐 비활성화
-        http.csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable())
 
                 // Exception Handling 설정
                 .exceptionHandling(exception -> exception
@@ -54,7 +54,7 @@ public class SecurityConfig {
                         // 허용된 URL에 대한 권한 설정
                         .requestMatchers(ALLOWED_URLS).permitAll()
                         // 관리자(ROLE_ADMIN)만 접근 허용
-                        .requestMatchers("api/admin/**").hasAnyAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/admin/**").hasAnyAuthority("ROLE_ADMIN")
                         // 로그인한 사용자(ROLE_USER)만 접근 허용
                         .requestMatchers("/api/user/**").hasAnyAuthority("ROLE_USER")
                         //크롤링 접근 허용

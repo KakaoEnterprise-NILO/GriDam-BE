@@ -1,21 +1,17 @@
 package nilo.gridam.domain.community.service;
 
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.community.code.FeedErrorStatus;
+import nilo.gridam.domain.community.code.CommunityErrorStatus;
 import nilo.gridam.domain.community.converter.FeedConverter;
 import nilo.gridam.domain.community.dto.FeedRequestDto;
 import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.repository.FeedRepository;
-import nilo.gridam.domain.diary.code.DiaryErrorStatus;
 import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
-import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
-import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
-import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,7 +51,7 @@ public class FeedServiceImpl implements FeedService {
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         Feed feed = feedRepository.findById(feedId)
-                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
 
         // 작성자 본인인지 확인
         if (!feed.getUser().getId().equals(user.getId())) {
@@ -75,7 +71,7 @@ public class FeedServiceImpl implements FeedService {
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         Feed feed = feedRepository.findById(feedId)
-                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
 
         // 작성자 본인인지 확인
         if (!feed.getUser().getId().equals(user.getId())) {
@@ -101,7 +97,7 @@ public class FeedServiceImpl implements FeedService {
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         Feed feed = feedRepository.findById(feedId)
-                .orElseThrow(() -> new RestApiException(FeedErrorStatus.FEED_NOT_FOUND));
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
 
         if(!feed.getUser().getId().equals(userId)) {
             throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
