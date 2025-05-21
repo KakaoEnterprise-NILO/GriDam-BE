@@ -1,4 +1,4 @@
-package nilo.gridam.domain.user.Service;
+package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.user.converter.EmotionStatConverter;

@@ -1,4 +1,4 @@
-package nilo.gridam.domain.user.Service;
+package nilo.gridam.domain.user.service;
 
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;

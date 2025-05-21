@@ -3,15 +3,14 @@ package nilo.gridam.domain.user.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.user.Service.EmotionStatService;
-import nilo.gridam.domain.user.Service.UserService;
+import nilo.gridam.domain.user.service.EmotionStatService;
+import nilo.gridam.domain.user.service.UserService;
 import nilo.gridam.domain.user.dto.WordCloudResponseDTO;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.util.List;
 import java.util.Map;

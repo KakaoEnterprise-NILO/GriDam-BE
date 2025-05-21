@@ -3,7 +3,7 @@ package nilo.gridam.domain.user.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.user.Service.EmotionStatService;
+import nilo.gridam.domain.user.service.EmotionStatService;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
 import nilo.gridam.domain.user.entity.EmotionStat;
