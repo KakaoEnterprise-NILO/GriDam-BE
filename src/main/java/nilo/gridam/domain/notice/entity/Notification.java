@@ -29,19 +29,16 @@ public class Notification extends BaseEntity { // 피드 반응, 댓글 작성, 
 
     @Enumerated(EnumType.STRING)
     @Column(name = "notice_type", nullable = false)
-    private NoticeType noticeType; // 알림 타입 (예: "FEED", "COMMENT", "FOLLOW" 등)
+    private NoticeType noticeType; // 알림 타입 (예: "REACTION", "COMMENT", "COMMENT_LIKE", "FOLLOW" 등)
 
     @Column(name = "entity_id", nullable = false)
     private Long entityId; // 알림의 대상 ID (예: 피드 ID, 댓글 ID 등)
 
-    @Column(name = "action_detail", nullable = false)
+    @Column(name = "action_detail")
     private String actionDetail; // 알림의 세부 내용 (예: "댓글 작성", "댓글 좋아요" 등)
 
-    @Column(name = "title", length = 30, nullable = false)
-    private String title;
-
-    @Column(name = "message", length = 30)
-    private String message;
+    @Column(name = "content", length = 30)
+    private String content;
 
     @Column(name = "image_url")
     private String imageUrl; // 알림에 포함된 이미지 URL

@@ -12,9 +12,11 @@ import nilo.gridam.global.exception.RestApiException;
 @Slf4j
 @RequiredArgsConstructor
 public enum NoticeType {
-    FEED("피드"),
+    REACTION("피드 반응"),
     COMMENT("댓글"),
+    COMMENT_LIKE("댓글 좋아요"),
     FOLLOW("팔로우");
+
 
     @JsonValue
     private final String value;
@@ -26,7 +28,7 @@ public enum NoticeType {
                 return noticeType;
             }
         }
-        log.error("NotiType.from() exception occur param: {}", param);
+        log.error("NoticeType.from() exception occur param: {}", param);
         throw new RestApiException(NoticeErrorStatus.INVALID_NOTICE_TYPE);
     }
 }

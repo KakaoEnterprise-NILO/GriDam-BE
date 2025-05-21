@@ -25,10 +25,11 @@ public class NotificationResponseDto {
         @Builder
         public static class Noti {
             private Long id;
-            private Long entityId;
             private NoticeType noticeType;
-            private String title;
+            private Long entityId;
+            private String imageUrl;
             private String message;
+            private String content;
             private boolean checked;
             private String createdAt;
         }
