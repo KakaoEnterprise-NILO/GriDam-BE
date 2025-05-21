@@ -53,4 +53,11 @@ public class CommentConverter {
                 .commentList(comments)
                 .build();
     }
+
+    public static CommentResponseDto.UpdateComment toUpdateCommentDto(Comment comment) {
+        return CommentResponseDto.UpdateComment.builder()
+                .id(comment.getId())
+                .content(comment.getContent())
+                .build();
+    }
 }

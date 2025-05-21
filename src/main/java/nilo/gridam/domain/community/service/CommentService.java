@@ -11,4 +11,6 @@ public interface CommentService {
     public Comment createComment(Long feedId, UUID userId, CommentRequestDto.CreateComment request);
 
     public CommentResponseDto.GetCommentList getCommentList(Long feedId);
+
+    public Comment updateComment(CommentRequestDto.UpdateComment request, Long commentId, UUID userId);
 }

@@ -45,6 +45,17 @@ public class CommentController {
     }
 
     //댓글 수정
+    @PatchMapping("/{commentId}")
+    @Operation(summary = "댓글 수정 API", description = "댓글 내용을 수정하는 API 입니다.")
+    public ApiResponse<CommentResponseDto.UpdateComment> updateComment(
+            @PathVariable Long commentId,
+            @RequestBody CommentRequestDto.UpdateComment request) {
+        UUID userId = securityUtil.getCurrentUserId();
 
-    //댓글 삭제(id가 본인인지 확인
+        Comment updatedComment = commentService.updateComment(request, commentId, userId);
+
+        return ApiResponse.onSuccess(CommentConverter.toUpdateCommentDto(updatedComment));
+    }
+
+//댓글 삭제(id가 본인인지 확인
 }

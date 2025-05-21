@@ -52,6 +52,17 @@ public class CommentResponseDto {
         private LocalDateTime updatedAt;
         private List<GetComment> childComments;
     }
+
+    @Schema(description = "댓글 수정 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class UpdateComment {
+        private Long id;
+        private String content;
+    }
 }
 
 
