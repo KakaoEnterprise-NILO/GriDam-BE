@@ -16,7 +16,7 @@ public class MongoDbConnectionTest {
 
     @Test
     void mongoDb연결_테스트() {
-        MongoDatabase database = mongoClient.getDatabase("sample_mflix");
+        MongoDatabase database = mongoClient.getDatabase("gridam");
         assertThat(database).isNotNull();
         System.out.println("MongoDB 연결 성공!");
     }

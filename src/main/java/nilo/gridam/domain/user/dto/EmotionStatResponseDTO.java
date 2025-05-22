@@ -1,0 +1,55 @@
+package nilo.gridam.domain.user.dto;
+
+import lombok.*;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+@Getter
+@Setter
+@Builder
+public class EmotionStatResponseDTO {
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Period {
+        private LocalDate date;
+
+        private Map<String, Double> emotion;
+    }
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class DayAvg {
+        private String day;
+
+        private Map<String, Double> emotion;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class DayAvgAggregation {
+        private String day;
+
+        private List<Map<String, Double>> emotions;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class WeeklyBias {
+        private String bias;
+
+        private double value;
+
+        private String message;
+    }
+
+
+}
