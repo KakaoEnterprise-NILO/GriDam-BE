@@ -15,6 +15,7 @@ public class CorsConfig {
         config.addAllowedOriginPattern("*"); // allowCredentials=true일 때는 addAllowedOrigin("*") 대신 addAllowedOriginPattern("*") 사용
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
+        config.addExposedHeader("*"); // TODO : 추후에 필요한 헤더만 노출하도록 수정
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);
