@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gridam-backend
+  labels:
+    app: gridam-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gridam-backend
+  template:
+    metadata:
+      labels:
+        app: gridam-backend
+    spec:
+      containers:
+        - name: gridam-backend
+          image: jihoonkim501/gridam-backend:latest
+          ports:
+            - containerPort: 8080
+          imagePullPolicy: Always
+      imagePullSecrets:
+        - name: regcred   # ← 방금 만든 secret 이름

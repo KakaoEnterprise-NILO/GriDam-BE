@@ -1,0 +1,47 @@
+package nilo.gridam.domain.diary.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
+import nilo.gridam.domain.enums.Emotion;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@NoArgsConstructor
+@Data
+@Builder
+public class DiaryResponseDto {
+    @Schema(description = "일기 작성 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class CreateDiary {
+        private UUID id;
+        private Long imageId;
+        private String title;
+        private String content;
+        private String summary;
+        private Emotion emotion;
+        private String phrase;
+        @Builder.Default
+        private List<String> hashtags = new ArrayList<>();
+        private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
+    }
+
+    @Schema(description = "일기 감정 분석 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class EmotionAnalysis {
+        private String summary;
+        private Emotion emotion;
+        @Builder.Default
+        private List<String> hashtags = new ArrayList<>();
+        private String phrase;
+    }
+}
