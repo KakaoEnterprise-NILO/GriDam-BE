@@ -36,6 +36,23 @@ out/
 ### VS Code ###
 .vscode/
 
+# 로그 파일
+logs/
+*.log
+
+# 환경 설정
+.env
+docker-compose.override.yml
+
+# Kubernetes 파일 백업
+k8s/*.yaml~
+
+# 빌드 시 생성된 jar 파일
+*.jar
+
+# 기타 시스템 파일
+Thumbs.db
+
 ### application files ###
 application-secret.yml
 src/main/resources/application-secret.yml
