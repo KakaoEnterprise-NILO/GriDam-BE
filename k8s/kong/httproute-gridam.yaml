@@ -13,8 +13,42 @@ spec:
         - path:
             type: PathPrefix
             value: /test
+        - path:
+            type: PathPrefix
+            value: /api/auth
+        - path:
+            type: PathPrefix
+            value: /api/image
+        - path:
+            type: PathPrefix
+            value: /api/emotion-stat
+        - path:
+            type: PathPrefix
+            value: /api/feed
+        - path:
+            type: PathPrefix
+            value: /api/diaries
+        - path:
+            type: PathPrefix
+            value: /api/users
+        - path:
+            type: PathPrefix
+            value: /swagger-ui
       backendRefs:
         - name: gridam-backend
           namespace: default
           port: 80
-          weight: 1
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v3/api-docs
+        - path:
+            type: PathPrefix
+            value: /swagger-resources
+        - path:
+            type: PathPrefix
+            value: /api/notifications
+      backendRefs:
+        - name: gridam-backend
+          namespace: default
+          port: 80
