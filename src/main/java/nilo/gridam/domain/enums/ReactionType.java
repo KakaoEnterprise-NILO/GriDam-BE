@@ -15,6 +15,7 @@ import nilo.gridam.global.exception.RestApiException;
 public enum ReactionType {
     LIKE("좋아요"),
     AGREE("공감해요"),
+    SAD("슬퍼요"),
     ENCOURAGE("힘내요");
 
     @JsonValue
