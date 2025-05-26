@@ -10,13 +10,14 @@ import org.springframework.http.HttpStatus;
 @AllArgsConstructor
 public enum CommunityErrorStatus implements ApiErrorCodeInterface {
 
-    // Post Error Status
-    MISSING_POST_INPUT(HttpStatus.BAD_REQUEST, "POST4001", "필수 입력 항목이 누락되었습니다."),
-    FORBIDDEN_ACCESS(HttpStatus.FORBIDDEN, "POST4002", "작성자만 수정이 가능합니다."),
-    NOT_POST_OWNER(HttpStatus.FORBIDDEN, "POST4003", "작성자만 삭제가 가능합니다."),
-    VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "POST4004", "유효성 검사에 실패했습니다."),
-    POST_NOT_FOUND(HttpStatus.NOT_FOUND, "POST4005", "삭제된 게시글을 조회할 수 없습니다."),
-    INVALID_REACTION_TYPE(HttpStatus.BAD_REQUEST, "POST4006", "잘못된 리액션 타입입니다."),
+    // Feed Error Status
+    FEED_NOT_FOUND(HttpStatus.NOT_FOUND, "FEED4001", "피드를 찾을 수 없습니다."),
+    FORBIDDEN_ACCESS(HttpStatus.FORBIDDEN, "FEED4002", "작성자만 수정이 가능합니다."),
+    NOT_POST_OWNER(HttpStatus.FORBIDDEN, "FEED4003", "작성자만 삭제가 가능합니다."),
+    POST_NOT_FOUND(HttpStatus.NOT_FOUND, "FEED4004", "삭제된 게시글을 조회할 수 없습니다."),
+    INVALID_REACTION_TYPE(HttpStatus.BAD_REQUEST, "FEED4005", "잘못된 리액션 타입입니다."),
+    MISSING_POST_INPUT(HttpStatus.BAD_REQUEST, "FEED4006", "필수 입력 항목이 누락되었습니다."),
+    VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "FEED4007", "유효성 검사에 실패했습니다."),
 
     // Comment Error Status
     MISSING_COMMENT_CONTENT(HttpStatus.BAD_REQUEST, "COMMENT4001", "댓글 내용을 입력하지 않았습니다"),
