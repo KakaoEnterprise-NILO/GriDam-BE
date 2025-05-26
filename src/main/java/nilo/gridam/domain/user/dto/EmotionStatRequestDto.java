@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import nilo.gridam.domain.enums.Emotion;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,7 +20,7 @@ import java.util.UUID;
 public class EmotionStatRequestDto {
     private LocalDate date;
     private String day;
-    private Map<String, Double> emotion;
+    private Map<Emotion, Double> emotion;
     private List<String> hashtag;
 }
 

@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.dto;
 
 import lombok.*;
+import nilo.gridam.domain.enums.Emotion;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,7 +18,7 @@ public class EmotionStatResponseDTO {
     public static class Period {
         private LocalDate date;
 
-        private Map<String, Double> emotion;
+        private Map<Emotion, Double> emotion;
     }
     @Getter
     @AllArgsConstructor
