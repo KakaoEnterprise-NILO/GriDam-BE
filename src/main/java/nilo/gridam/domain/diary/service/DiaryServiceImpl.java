@@ -14,16 +14,15 @@ import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.diary.repository.HashtagRepository;
-import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.EmotionStatConverter;
-import nilo.gridam.domain.user.entity.EmotionStat;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.domain.user.service.EmotionStatService;
 import nilo.gridam.global.auth.config.FastApiConfig;
 import nilo.gridam.global.exception.RestApiException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +45,9 @@ public class DiaryServiceImpl implements DiaryService {
     private final FastApiConfig fastApiConfig;
     private final EmotionStatService emotionStatService;
 
+    @Value("${cloud.kakao.object-storage.path.diary}")
+    private String diaryImagePath;
+
     @Override
     @Transactional
     public DiaryResponseDto.CreateDiary createDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException {
@@ -55,8 +57,8 @@ public class DiaryServiceImpl implements DiaryService {
         Diary diary = DiaryConverter.toDiary(request, user);
 
         if (image != null) {
-            ImageFile uploadImage = imageService.uploadImage(image);
-            diary.setImageFile(uploadImage);
+            String diaryImageUrl = imageService.uploadImage(image, diaryImagePath);
+            diary.setImageUrl(diaryImageUrl);
         }
 
         diaryRepository.save(diary);
@@ -70,7 +72,7 @@ public class DiaryServiceImpl implements DiaryService {
         EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
 
         // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
-        emotionCard.setCardImage(diary.getImageFile()); // 임시로 일기 이미지 저장
+        // emotionCard.setCardImage(diary.getImageFile()); // 임시로 일기 이미지 저장
 
         emotionCardRepository.save(emotionCard);
 

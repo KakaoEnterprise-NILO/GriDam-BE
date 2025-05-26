@@ -25,8 +25,8 @@ public class ImageController {
     public ApiResponse<ImageResponseDto.ImageUpload> uploadImage(
             @RequestPart(value = "file", required = false) MultipartFile file
     ) throws IOException {
-        ImageFile image = imageService.uploadImage(file);
-        return ApiResponse.onSuccess(ImageConverter.toUploadDto(image));
+        String imageUrl = imageService.uploadImage(file, null);
+        return ApiResponse.onSuccess(ImageConverter.toUploadDto(imageUrl));
     }
 
     //크롤링한 이미지 (경로) 저장

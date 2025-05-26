@@ -18,7 +18,7 @@ public class DiaryResponseDto {
     @Builder
     public static class CreateDiary {
         private UUID id;
-        private Long imageId;
+        private String imageUrl;
         private String title;
         private String content;
         private String summary;

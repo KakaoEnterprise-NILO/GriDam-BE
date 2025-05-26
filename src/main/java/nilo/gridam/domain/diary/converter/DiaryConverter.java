@@ -11,7 +11,7 @@ public class DiaryConverter {
     public static DiaryResponseDto.CreateDiary toCreateDiaryDto(Diary diary, DiaryResponseDto.EmotionAnalysis response) {
         return DiaryResponseDto.CreateDiary.builder()
                 .id(diary.getId())
-                .imageId(diary.getImageFile().getId())
+                .imageUrl(diary.getImageUrl())
                 .title(diary.getTitle())
                 .content(diary.getContent())
                 .summary(response.getSummary())
