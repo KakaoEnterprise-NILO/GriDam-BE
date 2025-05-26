@@ -42,6 +42,9 @@ public class EmotionCard extends BaseEntity {
     @Column(name = "phrase", length = 100, nullable = false)
     private String phrase;
 
+    @Column(name = "source", length = 100, nullable = false)
+    private String source;
+
     @Builder.Default
     @OneToMany(mappedBy = "emotionCard", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Hashtag> hashtags = new ArrayList<>();

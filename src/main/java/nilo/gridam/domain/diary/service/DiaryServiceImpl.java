@@ -1,6 +1,7 @@
 package nilo.gridam.domain.diary.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import nilo.gridam.domain.diary.code.DiaryErrorStatus;
 import nilo.gridam.domain.diary.converter.DiaryConverter;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
@@ -16,8 +17,11 @@ import nilo.gridam.domain.diary.repository.HashtagRepository;
 import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.converter.EmotionStatConverter;
+import nilo.gridam.domain.user.entity.EmotionStat;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
+import nilo.gridam.domain.user.service.EmotionStatService;
 import nilo.gridam.global.auth.config.FastApiConfig;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.http.*;
@@ -30,6 +34,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class DiaryServiceImpl implements DiaryService {
 
@@ -39,6 +44,7 @@ public class DiaryServiceImpl implements DiaryService {
     private final HashtagRepository hashtagRepository;
     private final ImageService imageService;
     private final FastApiConfig fastApiConfig;
+    private final EmotionStatService emotionStatService;
 
     @Override
     @Transactional
@@ -55,8 +61,12 @@ public class DiaryServiceImpl implements DiaryService {
 
         diaryRepository.save(diary);
 
+        // FastApi를 통해 감정 분석 수행
         DiaryResponseDto.EmotionAnalysis emotionAnalysis = emotionAnalysis(request);
 
+        emotionStatService.save(userId, EmotionStatConverter.toEmotionStatRequestDto(emotionAnalysis, diary.getCreatedAt()));
+
+        // 감정 카드 생성 및 저장
         EmotionCard emotionCard = EmotionCardConverter.toEmotionCard(diary, emotionAnalysis);
 
         // TODO : 추후 이미지 서버에 저장 시, 요약 텍스트와 키워드로 이미지 가져올 수 있도록 구현
@@ -90,52 +100,4 @@ public class DiaryServiceImpl implements DiaryService {
             throw new RestApiException(DiaryErrorStatus.AI_ANALYSIS_FAILED);
         }
     }
-/*
-    @Override
-    @Transactional
-    public void deleteDiary(UUID diaryId) {
-        Diary diary = diaryRepository.findById(diaryId)
-                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
-        diaryRepository.delete(diary);
-    }
-
-    @Override
-    @Transactional
-    public DiaryResponseDto.detailResponse updateDiary(UUID diaryId, DiaryRequestDto.Write request) {
-        Diary diary = diaryRepository.findById(diaryId)
-                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
-
-        Image image = imageRepository.findById(request.getImageId())
-                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.PICTURE_NO_ATTACHED));
-
-        diary.updateDiary(request.getContent(), image);
-        Diary updatedDiary = diaryRepository.save(diary);
-
-        image.assignToEntity(updatedDiary.getId().toString(), EntityType.DIARY);
-        imageRepository.save(image);
-
-        return DiaryConverter.toDto(updatedDiary);
-    }
-
-    @Override
-    public DiaryResponseDto.detailResponse getDiary(UUID diaryId) {
-        Diary diary = diaryRepository.findById(diaryId)
-                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
-        return DiaryConverter.toDto(diary);
-    }
-
-    @Override
-    public DiaryResponseDto.ListResponse getDiaryListByChild(UUID childId, Pageable pageable) {
-        if (!childRepository.existsById(childId)) {
-            throw new RestApiException(UserErrorStatus.USER_NOT_FOUND);
-        }
-        Page<Diary> diaryPage = diaryRepository.findByChildUserId(childId, pageable);
-        return DiaryConverter.toListResponse(diaryPage);
-    }
-
-    @Override
-    public List<DiaryResponseDto.detailResponse> getRecentDiaries() {
-        List<Diary> diaries = diaryRepository.findTop10OrderByCreatedAtDesc();
-        return DiaryConverter.toDtoList(diaries);
-    }*/
 }
