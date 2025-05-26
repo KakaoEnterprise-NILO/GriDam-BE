@@ -1,2 +1,2 @@
 # GriDam-BE
-hi
+hi I'm jihoon
