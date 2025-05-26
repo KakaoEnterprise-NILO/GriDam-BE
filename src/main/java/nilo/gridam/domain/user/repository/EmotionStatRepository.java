@@ -2,6 +2,7 @@ package nilo.gridam.domain.user.repository;
 
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
 import nilo.gridam.domain.user.entity.EmotionStat;
+import java.util.Optional;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
@@ -33,4 +34,6 @@ public interface EmotionStatRepository extends MongoRepository<EmotionStat, Stri
 
     @Query("{ 'userId': ?0, 'date': { '$gte': ?1 } }")
     List<EmotionStat> findByUserIdAndDateGreaterThanEqual(UUID userId, LocalDate oneWeekAgo);
+
+    Optional<EmotionStat> findByUserIdAndDate(UUID userId, LocalDate date);
 }
