@@ -13,6 +13,7 @@ import nilo.gridam.global.exception.RestApiException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,10 +26,13 @@ public class EmotionCardServiceImpl implements EmotionCardService {
     private final EmotionStatRepository emotionStatRepository;
 
     @Override
-    public EmotionCardResponseDto.getEmotionCard getEmotionCard(UUID userId, LocalDate date) {
+    public EmotionCardResponseDto.getEmotionCard getEmotionCard(UUID diaryId) {
         // 해시태그 목록과 감정카드 사진은 MySQL EmotionCard 에서 가져옴
-        EmotionCard emotionCard = emotionCardRepository.findByUserIdAndDate(userId, date)
+        EmotionCard emotionCard = emotionCardRepository.findByDiaryId(diaryId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        UUID userId= emotionCard.getDiary().getUser().getId();
+        LocalDate date = emotionCard.getDiary().getCreatedAt().toLocalDate();
 
         // 세부 감정과 작성 날짜/요일은 MongoDB EmotionStat 에서 가져옴
         EmotionStat emotionStat = emotionStatRepository.findByUserIdAndDate(userId, date)

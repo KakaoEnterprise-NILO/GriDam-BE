@@ -26,5 +26,15 @@ public class EmotionCardConverter {
                 .cardImage(emotionCard.getCardImage())
                 .build();
     }
+
+    public static EmotionCardResponseDto.getEmotionCard toEmotionCardResponseDto(EmotionCard emotionCard, EmotionStat emotionStat) {
+        return EmotionCardResponseDto.getEmotionCard.builder()
+                .date(emotionStat.getDate().toString())
+                .day(emotionStat.getDay())
+                .emotion(emotionStat.getEmotion())
+                .hashtags(emotionCard.getHashtags())
+                .cardImage(emotionCard.getCardImage())
+                .build();
+    }
 }
 
