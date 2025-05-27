@@ -5,9 +5,7 @@ import lombok.*;
 import nilo.gridam.domain.enums.Emotion;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @NoArgsConstructor
 @Data
@@ -20,12 +18,13 @@ public class DiaryResponseDto {
     @Builder
     public static class CreateDiary {
         private UUID id;
-        private Long imageId;
+        private String imageUrl;
         private String title;
         private String content;
         private String summary;
         private Emotion emotion;
         private String phrase;
+        private String source;
         @Builder.Default
         private List<String> hashtags = new ArrayList<>();
         private LocalDateTime createdAt;
@@ -39,9 +38,12 @@ public class DiaryResponseDto {
     @Builder
     public static class EmotionAnalysis {
         private String summary;
-        private Emotion emotion;
+        private Emotion mainEmotion;
+        private Map<Emotion, Double> emotions = new HashMap<>();
         @Builder.Default
         private List<String> hashtags = new ArrayList<>();
+        private String keyword;
         private String phrase;
+        private String source;
     }
 }

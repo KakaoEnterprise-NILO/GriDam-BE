@@ -1,10 +1,11 @@
 package nilo.gridam.domain.user.converter;
 
+import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
 import nilo.gridam.domain.user.entity.EmotionStat;
 
-import java.util.List;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class EmotionStatConverter {
@@ -22,6 +23,15 @@ public class EmotionStatConverter {
                 .day(dto.getDay())
                 .emotion(dto.getEmotion())
                 .hashtag(dto.getHashtag())
+                .build();
+    }
+
+    public static EmotionStatRequestDto toEmotionStatRequestDto(DiaryResponseDto.EmotionAnalysis emotionAnalysis, LocalDateTime dateTime) {
+        return EmotionStatRequestDto.builder()
+                .date(dateTime.toLocalDate())
+                .day(dateTime.getDayOfWeek().name())
+                .emotion(emotionAnalysis.getEmotions())
+                .hashtag(emotionAnalysis.getHashtags())
                 .build();
     }
 

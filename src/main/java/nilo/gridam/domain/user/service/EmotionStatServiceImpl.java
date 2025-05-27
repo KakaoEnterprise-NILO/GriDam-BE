@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.converter.EmotionStatConverter;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
@@ -93,8 +94,8 @@ public class EmotionStatServiceImpl implements EmotionStatService {
         double total = 0.0;
 
         for (EmotionStat stat : stats) {
-            for (Map.Entry<String, Double> entry : stat.getEmotion().entrySet()) {
-                emotionSum.merge(entry.getKey(), entry.getValue(), Double::sum);
+            for (Map.Entry<Emotion, Double> entry : stat.getEmotion().entrySet()) {
+                emotionSum.merge(entry.getKey().getValue(), entry.getValue(), Double::sum);
                 total += entry.getValue();
             }
         }
@@ -141,18 +142,18 @@ public class EmotionStatServiceImpl implements EmotionStatService {
 
     // 지난 1주일의 감정 별 해시태그 조회(단어 + 빈도수)
     @Override
-    public Map<String, Map<String, Integer>> getEmotionHashtags(UUID userId) {
+    public Map<Emotion, Map<String, Integer>> getEmotionHashtags(UUID userId) {
         LocalDate oneWeekAgo = LocalDate.now().minusDays(7);
         List<EmotionStat> stats = emotionStatRepository.findByUserIdAndDateGreaterThanEqual(userId, oneWeekAgo);
 
-        Map<String, Map<String, Integer>> emotionHashtags = new HashMap<>();
+        Map<Emotion, Map<String, Integer>> emotionHashtags = new HashMap<>();
 
         for (EmotionStat stat : stats) {
-            Map<String, Double> emotions = stat.getEmotion();
+            Map<Emotion, Double> emotions = stat.getEmotion();
             List<String> hashtags = stat.getHashtag();
 
             // 대표 감정 찾기 (가장 높은 수치의 감정)
-            String dominantEmotion = emotions.entrySet().stream()
+            Emotion dominantEmotion = emotions.entrySet().stream()
                     .max(Map.Entry.comparingByValue())
                     .map(Map.Entry::getKey)
                     .orElse(null);

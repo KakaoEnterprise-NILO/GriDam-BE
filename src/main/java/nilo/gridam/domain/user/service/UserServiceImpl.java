@@ -12,6 +12,7 @@ import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.FollowRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Slice;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,9 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final DiaryRepository diaryRepository;
     private final ImageService imageService;
+
+    @Value("${cloud.kakao.object-storage.path.user}")
+    private String userProfilePath;
 
     @Override
     public UserResponseDto.Follow follow(UUID userId, UUID targetId) {
@@ -100,7 +104,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        String userProfileImageUrl = imageService.uploadUserProfileImage(image);
+        String userProfileImageUrl = imageService.uploadImage(image, userProfilePath);
 
         user.setProfileImageUrl(userProfileImageUrl);
 

@@ -12,15 +12,4 @@ import java.util.UUID;
 public interface DiaryService {
 
     DiaryResponseDto.CreateDiary createDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
-
-/*
-    void deleteDiary(UUID diaryId);
-
-    DiaryResponseDto.detailResponse updateDiary(UUID diaryId, DiaryRequestDto.Write request);
-
-    DiaryResponseDto.detailResponse getDiary(UUID diaryId);
-
-    DiaryResponseDto.ListResponse getDiaryListByChild(UUID childId, Pageable pageable);
-
-    List<DiaryResponseDto.detailResponse> getRecentDiaries();*/
 }
