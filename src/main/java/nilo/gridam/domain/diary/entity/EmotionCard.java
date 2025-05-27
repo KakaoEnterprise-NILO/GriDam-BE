@@ -23,8 +23,8 @@ public class EmotionCard extends BaseEntity {
     @Column(name = "id")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "diary_id", columnDefinition = "BINARY(16)", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "diary_id", columnDefinition = "BINARY(16)", nullable = false, unique = true)
     private Diary diary;
 
     @OneToOne(fetch = FetchType.LAZY)
