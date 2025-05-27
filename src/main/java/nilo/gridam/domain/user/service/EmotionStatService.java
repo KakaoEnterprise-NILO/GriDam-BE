@@ -1,5 +1,6 @@
 package nilo.gridam.domain.user.service;
 
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
 import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
 import nilo.gridam.domain.user.entity.EmotionStat;
@@ -28,5 +29,5 @@ public interface EmotionStatService {
     EmotionStatResponseDTO.WeeklyBias getWeeklyBias(UUID userId);
 
     // 감정 별 해시태그 조회(단어 + 빈도수)
-    Map<String, Map<String, Integer>> getEmotionHashtags(UUID userId);
+    Map<Emotion, Map<String, Integer>> getEmotionHashtags(UUID userId);
 }

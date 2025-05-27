@@ -28,6 +28,10 @@ public enum CommunityErrorStatus implements ApiErrorCodeInterface {
     COMMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "COMMENT4006", "삭제된 댓글을 조회할 수 없습니다."),
     COMMENT_DELETE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "COMMENT5007", "댓글 삭제 중 데이터베이스 오류가 발생했습니다."),
 
+    // CommentLikes Error Status
+    ALREADY_LIKED_COMMENT(HttpStatus.CONFLICT, "COMMENT-LIKES4001", "이미 좋아요를 누른 댓글입니다."),
+    COMMENT_LIKE_NOT_FOUND(HttpStatus.NOT_FOUND, "COMMENT-LIKES4002", "좋아요를 찾을 수 없습니다."),
+
     // Report Error Status
     ALREADY_REPORTED_USER(HttpStatus.CONFLICT, "REPORT4001", "이미 신고한 사용자입니다."),
     INVALID_REASON_CODE(HttpStatus.BAD_REQUEST, "REPORT4002", "잘못된 신고 사유입니다."),

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import nilo.gridam.domain.enums.Emotion;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDate;
@@ -29,7 +30,7 @@ public class EmotionStat {
 
     private String day;
 
-    private Map<String, Double> emotion;
+    private Map<Emotion, Double> emotion;
 
     private List<String> hashtag;
 }

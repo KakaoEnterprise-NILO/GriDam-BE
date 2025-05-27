@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.dto.WordCloudResponseDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -38,7 +39,7 @@ public class WordCloudServiceImpl implements WordCloudService {
 
     @Override
     public WordCloudResponseDTO generateWordCloud(UUID userId) {
-        Map<String, Map<String, Integer>> emotionHashtags = emotionStatService.getEmotionHashtags(userId);
+        Map<Emotion, Map<String, Integer>> emotionHashtags = emotionStatService.getEmotionHashtags(userId);
         String pythonServerEndpoint = fastApiEndpoint + "/wordcloud";
         
         Map<String, Object> requestData = Map.of(
