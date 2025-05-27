@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import nilo.gridam.domain.diary.entity.Hashtag;
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.image.entity.ImageFile;
 
 import java.util.List;
@@ -25,7 +26,7 @@ public class EmotionCardResponseDto {
         private String day;
 
         @Schema(example = "감정 통계")
-        private Map<String, Double> emotion;
+        private Map<Emotion, Double> emotion;
 
         @Schema(example = "해시태그 목록")
         private List<Hashtag> hashtags;
