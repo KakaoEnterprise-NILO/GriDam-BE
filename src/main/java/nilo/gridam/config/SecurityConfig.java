@@ -35,8 +35,6 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/swagger-resources/**",
             "/v3/api-docs/**",
-            "/test",
-            "/test/**",
             "/api/auth/**",
             "/api/analysis/**",
             "/api/emotion-stat/**",
@@ -47,7 +45,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // TODO: CORS 설정을 추가해야 함
-
+        http.cors(AbstractHttpConfigurer::disable);
         // csrf 토큰 없이 요청하면 해당 요청을 막기 때문에 잠깐 비활성화
         http.csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))

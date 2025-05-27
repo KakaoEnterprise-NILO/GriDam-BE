@@ -1,8 +1,10 @@
 package nilo.gridam.domain.diary.converter;
 
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
+import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.user.entity.EmotionStat;
 
 public class EmotionCardConverter {
 
@@ -13,5 +15,16 @@ public class EmotionCardConverter {
                 .phrase(emotionAnalysis.getPhrase())
                 .build();
     }
+
+    public static EmotionCardResponseDto.getEmotionCard toEmotionCardResponseDto(EmotionCard emotionCard, EmotionStat emotionStat) {
+        return EmotionCardResponseDto.getEmotionCard.builder()
+                .date(emotionStat.getDate().toString())
+                .day(emotionStat.getDay())
+                .emotion(emotionStat.getEmotion())
+                .hashtags(emotionCard.getHashtags())
+                .cardImage(emotionCard.getCardImage())
+                .build();
+    }
+
 }
 

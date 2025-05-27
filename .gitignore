@@ -36,6 +36,7 @@ out/
 ### VS Code ###
 .vscode/
 
+<<<<<<< HEAD
 # 로그 파일
 logs/
 *.log
@@ -49,9 +50,6 @@ k8s/*.yaml~
 
 # 빌드 시 생성된 jar 파일
 *.jar
-
-# 기타 시스템 파일
-Thumbs.db
 
 ### application files ###
 application-secret.yml

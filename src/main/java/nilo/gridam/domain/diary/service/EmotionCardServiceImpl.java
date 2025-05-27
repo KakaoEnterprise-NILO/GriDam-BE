@@ -1,0 +1,39 @@
+package nilo.gridam.domain.diary.service;
+
+import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
+import nilo.gridam.domain.diary.converter.EmotionCardConverter;
+import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
+import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.entity.EmotionStat;
+import nilo.gridam.domain.user.repository.EmotionStatRepository;
+import nilo.gridam.global.exception.RestApiException;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+
+
+@Service
+@RequiredArgsConstructor
+public class EmotionCardServiceImpl implements EmotionCardService {
+
+    private final EmotionCardRepository emotionCardRepository;
+    private final EmotionStatRepository emotionStatRepository;
+
+    @Override
+    public EmotionCardResponseDto.getEmotionCard getEmotionCard(UUID userId, LocalDate date) {
+        // 해시태그 목록과 감정카드 사진은 MySQL EmotionCard 에서 가져옴
+        EmotionCard emotionCard = emotionCardRepository.findByUserIdAndDate(userId, date)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 세부 감정과 작성 날짜/요일은 MongoDB EmotionStat 에서 가져옴
+        EmotionStat emotionStat = emotionStatRepository.findByUserIdAndDate(userId, date)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+
+        return EmotionCardConverter.toEmotionCardResponseDto(emotionCard, emotionStat);
+    }
+}

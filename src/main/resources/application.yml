@@ -3,8 +3,7 @@ spring:
     import: optional:application-secret.yml
 
   profiles:
-    active: dev
-
+    active: local
   datasource:
     url: ${mysql.url}
     username: ${mysql.username}
@@ -99,6 +98,7 @@ spring:
       ddl-auto: update
     show-sql: true
     open-in-view: false
+
 fast-api:
   endpoint: http://fastapi-service:8000  # 쿠버네티스 서비스 이름
   base-url: http://gridam-backend:8080
