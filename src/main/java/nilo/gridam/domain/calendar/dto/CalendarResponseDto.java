@@ -22,7 +22,7 @@ public class CalendarResponseDto {
         private int day;
         private Emotion emotion;
         private String title;
-        private List<Hashtag> hashtags;
+        private List<String> hashtags;
     }
 
     @Schema(description = "특정 월 캘린더 DTO")

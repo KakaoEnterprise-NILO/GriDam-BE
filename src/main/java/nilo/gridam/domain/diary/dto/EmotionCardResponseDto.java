@@ -20,12 +20,6 @@ public class EmotionCardResponseDto {
     @AllArgsConstructor
     @Builder
     public static class getEmotionCard {
-        @Schema(example = "일기 작성 날짜")
-        private LocalDate date;
-
-        @Schema(example = "일기 작성 요일")
-        private String day;
-
         @Schema(example = "감정 통계")
 
         private Map<Emotion, Double> emotion;

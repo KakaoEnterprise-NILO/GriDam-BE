@@ -22,8 +22,6 @@ public class EmotionCardConverter {
 
     public static EmotionCardResponseDto.getEmotionCard toEmotionCardResponseDto(EmotionCard emotionCard, EmotionStat emotionStat) {
         return EmotionCardResponseDto.getEmotionCard.builder()
-                .date(emotionStat.getDate())
-                .day(emotionStat.getDay())
                 .emotion(emotionStat.getEmotion())
                 .hashtags(emotionCard.getHashtags().stream()
                     .map(Hashtag::getTagName)

@@ -14,7 +14,7 @@ public class CalendarConverter {
                 .day(diary.getCreatedAt().getDayOfMonth())
                 .emotion(emotionCard.getEmotion())
                 .title(diary.getTitle())
-                .hashtags(emotionCard.getHashtags())
+                .hashtags(emotionCard.getHashtags().stream().map(hashtag -> hashtag.getTagName()).toList())
                 .build();
     }
 
