@@ -53,4 +53,16 @@ public class FeedResponseDto {
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
     }
+
+    @Schema(description = "피드 공개여부 수정 DTO")
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class UpdateFeedPublicStatus {
+        private Long id;
+        private boolean isPublic;
+        private LocalDateTime updatedAt;
+    }
 }

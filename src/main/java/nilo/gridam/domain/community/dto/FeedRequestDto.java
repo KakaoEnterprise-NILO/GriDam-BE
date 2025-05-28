@@ -25,4 +25,14 @@ public class FeedRequestDto {
         @JsonProperty("public")
         private boolean isPublic;
     }
+
+    @Schema(description = "피드 공개여부 수정 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class UpdateFeedPublicStatus {
+        @Schema(description = "공개 여부", example = "true")
+        private boolean isPublic;
+    }
 }

@@ -68,4 +68,14 @@ public class FeedController{
 
         return ApiResponse.onSuccess(FeedConverter.toGetFeedDto(feed));
     }
+    @PatchMapping("/{feedId}/public")
+    @Operation(summary = "피드 공개여부 수정 API", description = "피드의 공개 여부를 수정하는 API 입니다.")
+    public ApiResponse<FeedResponseDto.UpdateFeedPublicStatus> updateFeedPublicStatus(
+            @PathVariable Long feedId,
+            @RequestBody FeedRequestDto.UpdateFeedPublicStatus request) {
+        UUID userId = securityUtil.getCurrentUserId();
+
+        Feed updatedFeed = feedService.updateFeedPublicStatus(feedId, userId, request);
+        return ApiResponse.onSuccess(FeedConverter.toUpdatePublicStatusDto(updatedFeed));
+    }
 }

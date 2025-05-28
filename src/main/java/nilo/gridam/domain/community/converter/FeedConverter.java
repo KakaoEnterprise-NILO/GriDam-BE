@@ -26,6 +26,14 @@ public class FeedConverter {
                 .build();
     }
 
+    public static FeedResponseDto.UpdateFeedPublicStatus toUpdatePublicStatusDto(Feed feed) {
+        return FeedResponseDto.UpdateFeedPublicStatus.builder()
+                .id(feed.getId())
+                .isPublic(feed.isPublic())
+                .updatedAt(feed.getUpdatedAt())
+                .build();
+    }
+
     //Entity -> DTO
     public static FeedResponseDto.UploadFeed toUploadFeedDto(Feed feed) {
         return FeedResponseDto.UploadFeed.builder()
@@ -58,4 +66,5 @@ public class FeedConverter {
                 .feedList(feedDtoList)
                 .build();
     }
+
 }

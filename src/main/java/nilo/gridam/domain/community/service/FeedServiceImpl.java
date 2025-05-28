@@ -105,6 +105,24 @@ public class FeedServiceImpl implements FeedService {
 
         return feed;
     }
+
+    @Override
+    @Transactional
+    public Feed updateFeedPublicStatus(Long feedId, UUID userId,
+                                       FeedRequestDto.UpdateFeedPublicStatus request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Feed feed = feedRepository.findById(feedId)
+                .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
+
+        if (!feed.getUser().getId().equals(user.getId())) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        feed.setPublic(request.isPublic());
+        return feedRepository.save(feed);
+    }
 }
 
 

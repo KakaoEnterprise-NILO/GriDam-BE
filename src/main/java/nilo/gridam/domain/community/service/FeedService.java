@@ -17,4 +17,7 @@ public interface FeedService {
     public List<Feed> getFeedList(UUID userId);
 
     public Feed getFeed(Long feedId, UUID userId);
+
+    public Feed updateFeedPublicStatus(Long feedId, UUID userId,
+                                       FeedRequestDto.UpdateFeedPublicStatus request);
 }
