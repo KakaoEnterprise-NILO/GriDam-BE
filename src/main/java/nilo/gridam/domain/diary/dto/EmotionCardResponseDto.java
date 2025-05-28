@@ -36,4 +36,29 @@ public class EmotionCardResponseDto {
         @Schema(example = "감정 카드 사진")
         private ImageFile cardImage;
     }
+
+    @Schema(description = "카드 목록 조회 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class EmotionCardList {
+        @Schema(example = "카드 목록")
+        private List<CardInfo> cardInfoList;
+
+        @Schema(example = "다음 커서")
+        private Long nextCursor;
+
+        @Schema(example = "다음 페이지 존재 여부")
+        private boolean hasNext;
+
+        @Getter
+        @AllArgsConstructor
+        @NoArgsConstructor
+        @Builder
+        public static class CardInfo {
+            private Long emotionCardId;
+            private String cardImageUrl;
+        }
+    }
 }
