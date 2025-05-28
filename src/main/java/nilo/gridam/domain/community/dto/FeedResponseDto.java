@@ -24,6 +24,7 @@ public class FeedResponseDto {
         private UUID userId;
         private Long emotionCardId;
         private String content;
+        private boolean isPublic;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
     }

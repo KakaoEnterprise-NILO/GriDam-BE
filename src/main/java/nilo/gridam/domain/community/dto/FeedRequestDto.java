@@ -19,5 +19,8 @@ public class FeedRequestDto {
         @NotEmpty
         @Size(max = 1000)
         private String content;
+
+        @Schema(description = "공개 여부 (true = 공개, false = 비공개)", example = "true")
+        private boolean isPublic;
     }
 }
