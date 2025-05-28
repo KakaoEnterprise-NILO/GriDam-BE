@@ -4,6 +4,8 @@ import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.user.entity.User;
+import java.util.stream.Collectors;
+import java.util.Collections;
 
 public class DiaryConverter {
 
@@ -40,6 +42,22 @@ public class DiaryConverter {
                 .imageUrl(diary.getImageUrl())
                 .build();
     }
+
+    public static DiaryResponseDto.GetDiaryListItem toGetDiaryListItemDto(Diary diary) {
+        return DiaryResponseDto.GetDiaryListItem.builder()
+                .title(diary.getTitle())
+                .content(diary.getContent())
+                .date(diary.getCreatedAt().toLocalDate())
+                .imageUrl(diary.getImageUrl())
+                .hashtags(
+                    diary.getEmotionCard() != null
+                        ? diary.getEmotionCard().getHashtags().stream()
+                            .map(h -> h.getTagName())
+                            .collect(Collectors.toList())
+                        : Collections.emptyList()
+                )
+                .build();
+    }
 /*
     // List<Entity> → List<detailResponse> 변환
     public static List<DiaryResponseDto.detailResponse> toDtoList(List<Diary> diaries) {
@@ -63,4 +81,3 @@ public class DiaryConverter {
                 .build();
     }*/
 }
-
