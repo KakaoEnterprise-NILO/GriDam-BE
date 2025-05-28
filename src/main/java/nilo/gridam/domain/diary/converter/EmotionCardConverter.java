@@ -29,5 +29,11 @@ public class EmotionCardConverter {
                 .url(emotionCard.getCardImage().getUrl())
                 .build();
     }
-}
 
+    public static EmotionCardResponseDto.getEmotionCardImage toEmotionCardImageResponseDto(EmotionCard emotionCard) {
+        return EmotionCardResponseDto.getEmotionCardImage.builder()
+                .emotionCardId(emotionCard.getId())
+                .imageUrl(emotionCard.getCardImage().getUrl())
+                .build();
+    }
+}

@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public class EmotionCardResponseDto {
-    @Schema(description = "일기 감정 카드 조회 DTO")
+    @Schema(description = "감정 카드 조회 DTO")
     @Getter
     @NoArgsConstructor
     @AllArgsConstructor
@@ -29,5 +29,20 @@ public class EmotionCardResponseDto {
 
         @Schema(example = "감정 카드 사진 url")
         private String url;
+    }
+
+    @Schema(description = "감정 카드 이미지 다운로드 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class getEmotionCardImage {
+
+        @Schema(description = "감정 카드 ID", example = "1")
+        private Long emotionCardId;
+
+        @Schema(description = "감정 카드 이미지 URL", example = "https://cdn.gridam.com/image/12345.png")
+        private String imageUrl;
+
     }
 }

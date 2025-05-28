@@ -11,4 +11,6 @@ import java.util.UUID;
 @Service
 public interface EmotionCardService {
     EmotionCardResponseDto.getEmotionCard getEmotionCard(LocalDate date);
+
+    public EmotionCardResponseDto.getEmotionCardImage getEmotionCardImage(Long emotionCardId, UUID currentUserId);
 }
