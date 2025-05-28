@@ -63,7 +63,7 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/gridam-spring:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/gridam-backend:latest
 
 
       - name: Trigger CD workflow
