@@ -29,4 +29,7 @@ public class Feed extends BaseEntity {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "emotion_card_id", nullable = false)
     private EmotionCard emotionCard;
+
+    @Column(name = "is_public", nullable = false)
+    private boolean isPublic;
 }
