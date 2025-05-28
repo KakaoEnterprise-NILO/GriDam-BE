@@ -1,6 +1,6 @@
 package nilo.gridam.domain.user.repository;
 
-import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
+import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
 import nilo.gridam.domain.user.entity.EmotionStat;
 import java.util.Optional;
 import org.springframework.data.mongodb.repository.Aggregation;
@@ -28,7 +28,7 @@ public interface EmotionStatRepository extends MongoRepository<EmotionStat, Stri
                     "} }",
             "{ '$sort': { 'day': 1 } }"
     })
-    List<EmotionStatResponseDTO.DayAvgAggregation> getEmotionsGroupedByDay(UUID userId);
+    List<EmotionStatResponseDto.DayAvgAggregation> getEmotionsGroupedByDay(UUID userId);
 
     List<EmotionStat> findByUserId(UUID userId);
 

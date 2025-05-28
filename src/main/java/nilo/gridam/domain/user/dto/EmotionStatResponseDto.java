@@ -10,7 +10,7 @@ import java.util.Map;
 @Getter
 @Setter
 @Builder
-public class EmotionStatResponseDTO {
+public class EmotionStatResponseDto {
     @Getter
     @AllArgsConstructor
     @NoArgsConstructor
@@ -52,5 +52,12 @@ public class EmotionStatResponseDTO {
         private String message;
     }
 
-
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class GetEmotionStatsByMonth {
+        private int totalCount;
+        private Map<Emotion, Integer> ratios;
+    }
 }

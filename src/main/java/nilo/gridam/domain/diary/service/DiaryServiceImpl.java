@@ -30,6 +30,8 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -101,5 +103,20 @@ public class DiaryServiceImpl implements DiaryService {
         } else {
             throw new RestApiException(DiaryErrorStatus.AI_ANALYSIS_FAILED);
         }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public DiaryResponseDto.GetDiary getDiary(UUID userId, LocalDate date) {
+        LocalDateTime startOfDay = date.atStartOfDay();
+        LocalDateTime endOfDay = date.plusDays(1).atStartOfDay();
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Diary diary = diaryRepository.findByUserAndCreatedAtBetween(user, startOfDay, endOfDay)
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        return DiaryConverter.toGetDiaryDto(diary);
     }
 }
