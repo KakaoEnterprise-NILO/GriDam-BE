@@ -28,4 +28,6 @@ public interface DiaryRepository extends JpaRepository<Diary, UUID> {
     );
 
     Optional<Diary> findByUserAndCreatedAtBetween(User user, LocalDateTime start, LocalDateTime end);
+
+    List<Diary> findAllByUserOrderByCreatedAtDesc(User user);
 }

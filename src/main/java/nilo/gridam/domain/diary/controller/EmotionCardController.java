@@ -21,7 +21,7 @@ public class EmotionCardController {
     private final EmotionCardService emotionCardService;
 
     @GetMapping("/date")
-    @Operation(summary = "감정 카드 조회 API", description = "날짜를 기반으로 감정 카드 정보를 조회합니다.(ex: 2025-05-27)")
+    @Operation(summary = "감정 카드 조회 API", description = "날짜를 기반으로 감정 카드 정보를 조회합니다.(ex: 2025-05-27), 캘린더 뷰에서 사용")
     public ApiResponse<EmotionCardResponseDto.getEmotionCard> getEmotionCard(
             @RequestParam LocalDate date
     ) {
