@@ -10,5 +10,7 @@ public interface FollowService {
 
     String unfollow(UUID userId, UUID toUserId);
 
-    FollowResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
+    FollowResponseDto.FollowList getFollowingList(UUID userId, Long cursor, int size);
+
+    FollowResponseDto.FollowList getFollowerList(UUID userId, Long cursor, int size);
 }

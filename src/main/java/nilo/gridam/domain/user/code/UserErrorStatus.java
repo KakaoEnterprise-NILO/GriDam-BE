@@ -44,7 +44,7 @@ public enum UserErrorStatus implements ApiErrorCodeInterface {
     SELF_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4001", "자기 자신을 팔로우할 수 없습니다."),
     ALREADY_FOLLOW(HttpStatus.BAD_REQUEST, "FOLLOW4002", "이미 팔로우한 유저입니다."),
     FOLLOW_NOT_FOUND(HttpStatus.NOT_FOUND, "FOLLOW4003", "팔로우 관계가 존재하지 않습니다."),
-
+    INVALID_FOLLOW_TYPE(HttpStatus.BAD_REQUEST, "FOLLOW4004", "잘못된 팔로우 타입입니다."),
     ;
 
     private final HttpStatus httpStatus;

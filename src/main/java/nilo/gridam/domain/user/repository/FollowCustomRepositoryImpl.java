@@ -3,8 +3,11 @@ package nilo.gridam.domain.user.repository;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
+import nilo.gridam.domain.enums.FollowType;
+import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.QFollow;
+import nilo.gridam.global.exception.RestApiException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.SliceImpl;
@@ -20,13 +23,13 @@ public class FollowCustomRepositoryImpl implements FollowCustomRepository{
     private final JPAQueryFactory queryFactory;
 
     @Override
-    public Slice<Follow> findFollowsByUserId(UUID userId, Long cursor, int size) {
+    public Slice<Follow> findFollowsByUserIdAndFollowType(UUID userId, FollowType type, Long cursor, int size) {
         QFollow follow = QFollow.follow;
 
         List<Follow> content = queryFactory
                 .selectFrom(follow)
                 .where( // 조건절
-                        follow.user.id.eq(userId),
+                        getFollowCondition(type, userId, follow),
                         cursorCondition(cursor)
                 )
                 .orderBy(follow.id.desc()) // 내림차순 정렬
@@ -45,5 +48,14 @@ public class FollowCustomRepositoryImpl implements FollowCustomRepository{
         // 커서가 null이 아닐 경우에만 조건 추가
         // cursor보다 더 작은 값의 경우에만 조회
         return cursor != null ? QFollow.follow.id.lt(cursor) : null;
+    }
+
+    public BooleanExpression getFollowCondition(FollowType type, UUID userId, QFollow follow) {
+        if (type == FollowType.FOLLOWING) {
+            return follow.user.id.eq(userId);
+        } else if (type == FollowType.FOLLOWER) {
+            return follow.target.id.eq(userId);
+        }
+        throw new RestApiException(UserErrorStatus.INVALID_FOLLOW_TYPE);
     }
 }
