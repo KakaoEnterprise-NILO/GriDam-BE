@@ -37,6 +37,11 @@ public class FeedServiceImpl implements FeedService {
         EmotionCard emotionCard = emotionCardRepository.findById(emotionCardId)
                 .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
 
+        // 사용자 본인의 감정 카드인지 확인
+        if (!emotionCard.getDiary().getUser().getId().equals(user.getId())) {
+            throw new RestApiException(CommunityErrorStatus.UNAUTHORIZED_FEED_CREATION);
+        }
+
         //feed 엔티티 생성
         Feed feed = FeedConverter.toFeed(request, user, emotionCard);
 
@@ -83,11 +88,17 @@ public class FeedServiceImpl implements FeedService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<Feed> getFeedList(UUID userId) {
-        User user = userRepository.findById(userId)
+    public List<Feed> getFeedList(UUID targetUserId, UUID currentUserId) {
+        User targetUser = userRepository.findById(targetUserId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+        User currentUser = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        return feedRepository.findAllByUser(user);
+        if (targetUserId.equals(currentUserId)) {
+            return feedRepository.findAllByUserId(targetUserId);
+        } else {
+            return feedRepository.findAllByUserIdAndIsPublicTrue(targetUserId);
+        }
     }
 
     @Override
@@ -99,7 +110,9 @@ public class FeedServiceImpl implements FeedService {
         Feed feed = feedRepository.findById(feedId)
                 .orElseThrow(() -> new RestApiException(CommunityErrorStatus.FEED_NOT_FOUND));
 
-        if(!feed.getUser().getId().equals(userId)) {
+        // 본인이 작성한 피드는 공개여부와 관계없이 반환
+        // 타인이 작성한 피드는 공개 상태인 경우에만 반환
+        if (!feed.getUser().getId().equals(user.getId()) && !feed.isPublic()) {
             throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
         }
 
@@ -124,6 +137,3 @@ public class FeedServiceImpl implements FeedService {
         return feedRepository.save(feed);
     }
 }
-
-
-

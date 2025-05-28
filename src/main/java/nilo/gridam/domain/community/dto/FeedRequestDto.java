@@ -33,6 +33,7 @@ public class FeedRequestDto {
     @Builder
     public static class UpdateFeedPublicStatus {
         @Schema(description = "공개 여부", example = "true")
+        @JsonProperty("public")
         private boolean isPublic;
     }
 }

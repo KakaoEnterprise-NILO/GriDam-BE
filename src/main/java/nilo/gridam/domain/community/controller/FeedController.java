@@ -53,12 +53,13 @@ public class FeedController{
         return ApiResponse.onSuccess(null);
     }
 
-    @GetMapping("/user/{userId}")
+    @GetMapping("/user/{targetId}")
     @Operation(summary = "피드 리스트 조회 API", description = "특정 유저의 피드 리스트를 조회하는 API 입니다.")
-    public ApiResponse<FeedResponseDto.GetFeedList> getFeedList(@PathVariable UUID userId) {
-        List<Feed> feedList = feedService.getFeedList(userId);
+    public ApiResponse<FeedResponseDto.GetFeedList> getFeedList(@PathVariable UUID targetId) {
+        UUID userId = securityUtil.getCurrentUserId();
+        List<Feed> feedList = feedService.getFeedList(targetId, userId);
 
-        return ApiResponse.onSuccess(FeedConverter.toGetFeedListDto(userId, feedList));
+        return ApiResponse.onSuccess(FeedConverter.toGetFeedListDto(targetId, feedList));
     }
 
     @GetMapping("/{feedId}")
