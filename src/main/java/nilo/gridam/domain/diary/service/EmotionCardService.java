@@ -10,5 +10,5 @@ import java.util.UUID;
 
 @Service
 public interface EmotionCardService {
-    EmotionCardResponseDto.getEmotionCard getEmotionCard(UUID diaryId);
+    EmotionCardResponseDto.getEmotionCard getEmotionCard(LocalDate date);
 }

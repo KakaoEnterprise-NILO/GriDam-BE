@@ -46,4 +46,15 @@ public class DiaryResponseDto {
         private String phrase;
         private String source;
     }
+
+    @Schema(description = "일기 상세조회 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GetDiary {
+        private String title;
+        private String content;
+        private String imageUrl;
+    }
 }

@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.user.service.EmotionStatService;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
+import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
 import nilo.gridam.domain.user.entity.EmotionStat;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
@@ -40,26 +40,38 @@ public class EmotionStatController {
 
     @Operation(summary = "특정 기간 동안의 감정 통계 조회", description = "특정 기간(from~to) 동안의 감정 통계를 조회합니다.")
     @GetMapping("/period")
-    public ApiResponse<List<EmotionStatResponseDTO.Period>> getEmotionStatsForPeriod(
+    public ApiResponse<List<EmotionStatResponseDto.Period>> getEmotionStatsForPeriod(
             @RequestParam LocalDate from,
             @RequestParam LocalDate to) {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(emotionStatService.getEmotionStatsForPeriod(userId, from, to));
     }
 
+    @Operation(summary = "월별 감정 통계 조회", description = "한달간 감정 통계를 조회합니다.")
+    @GetMapping("/monthly")
+    public ApiResponse<EmotionStatResponseDto.GetEmotionStatsByMonth> getEmotionStatsByMonth(
+            @RequestParam int year,
+            @RequestParam int month
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(emotionStatService.getEmotionStatsByMonth(userId, year, month));
+    }
+
     @Operation(summary = "요일 마다의 감정 평균 조회", description = "요일 마다의 감정 평균을 조회합니다.")
     @GetMapping("/day-avg")
-    public ApiResponse<List<EmotionStatResponseDTO.DayAvg>> getDayAverage() {
+    public ApiResponse<List<EmotionStatResponseDto.DayAvg>> getDayAverage() {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(emotionStatService.getDayAverage(userId));
     }
 
     @Operation(summary = "최근 7일간 감정 편향 조회", description = "최근 7일간의 감정 편향을 조회합니다.")
     @GetMapping("/weekly-bias")
-    public ApiResponse<EmotionStatResponseDTO.WeeklyBias> getWeeklyBias() {
+    public ApiResponse<EmotionStatResponseDto.WeeklyBias> getWeeklyBias() {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(emotionStatService.getWeeklyBias(userId));
     }
+
+
 
 
 

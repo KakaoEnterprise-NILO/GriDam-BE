@@ -32,6 +32,14 @@ public class DiaryConverter {
                 .content(request.getContent())
                 .build();
     }
+
+    public static DiaryResponseDto.GetDiary toGetDiaryDto(Diary diary) {
+        return DiaryResponseDto.GetDiary.builder()
+                .title(diary.getTitle())
+                .content(diary.getContent())
+                .imageUrl(diary.getImageUrl())
+                .build();
+    }
 /*
     // List<Entity> → List<detailResponse> 변환
     public static List<DiaryResponseDto.detailResponse> toDtoList(List<Diary> diaries) {

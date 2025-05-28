@@ -19,6 +19,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/diaries")
@@ -35,5 +37,13 @@ public class DiaryController {
             @RequestPart @Valid DiaryRequestDto.CreateDiary request) throws IOException {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(diaryService.createDiary(request, userId, image));
+    }
+
+    @Operation(summary = "일기 조회 API", description = "지정한 날짜에 해당하는 일기를 조회합니다.")
+    @GetMapping
+    public ApiResponse<DiaryResponseDto.GetDiary> getDiary(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(diaryService.getDiary(userId, date));
     }
 } 

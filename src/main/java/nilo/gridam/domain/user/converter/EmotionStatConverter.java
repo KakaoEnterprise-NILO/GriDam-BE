@@ -1,16 +1,19 @@
 package nilo.gridam.domain.user.converter;
 
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
+import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
 import nilo.gridam.domain.user.entity.EmotionStat;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class EmotionStatConverter {
-    public static EmotionStatResponseDTO.Period toPeriodDto(EmotionStat emotionStat) {
-        return EmotionStatResponseDTO.Period.builder()
+    public static EmotionStatResponseDto.Period toPeriodDto(EmotionStat emotionStat) {
+        return EmotionStatResponseDto.Period.builder()
                 .date(emotionStat.getDate())
                 .emotion(emotionStat.getEmotion())
                 .build();
@@ -35,4 +38,10 @@ public class EmotionStatConverter {
                 .build();
     }
 
+    public static EmotionStatResponseDto.GetEmotionStatsByMonth toGetEmotionStatByMonthDto(List<EmotionStat> stats, Map<Emotion, Integer> emotionRatio) {
+        return EmotionStatResponseDto.GetEmotionStatsByMonth.builder()
+                .totalCount(stats.size())
+                .ratios(emotionRatio)
+                .build();
+    }
 }
