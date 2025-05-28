@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.converter.EmotionStatConverter;
 import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDTO;
+import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
 import nilo.gridam.domain.user.entity.EmotionStat;
 import nilo.gridam.domain.user.repository.EmotionStatRepository;
 import org.springframework.stereotype.Service;
@@ -35,7 +35,7 @@ public class EmotionStatServiceImpl implements EmotionStatService {
 
     // 특정 기간(from~to) 동안의 감정 통계 조회
     @Override
-    public List<EmotionStatResponseDTO.Period> getEmotionStatsForPeriod(UUID userId, LocalDate from, LocalDate to) {
+    public List<EmotionStatResponseDto.Period> getEmotionStatsForPeriod(UUID userId, LocalDate from, LocalDate to) {
         ZoneId zone = ZoneId.systemDefault();
         Date fromDate = Date.from(from.atStartOfDay(zone).toInstant());
         Date toDate = Date.from(to.atTime(LocalTime.MAX).atZone(zone).toInstant()); // 하루 끝까지 포함
@@ -46,11 +46,41 @@ public class EmotionStatServiceImpl implements EmotionStatService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public EmotionStatResponseDto.GetEmotionStatsByMonth getEmotionStatsByMonth(UUID userId, int year, int month) {
+        LocalDate startDate = LocalDate.of(year, month, 1);
+        LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());
+
+        ZoneId zone = ZoneId.systemDefault();
+        Date from = Date.from(startDate.atStartOfDay(zone).toInstant());
+        Date to = Date.from(endDate.atTime(LocalTime.MAX).atZone(zone).toInstant());
+
+        List<EmotionStat> stats = emotionStatRepository.findByUserIdAndDateBetween(userId, from, to);
+
+        Map<Emotion, Double> emotionSum = new HashMap<>();
+        double total = 0.0;
+
+        for (EmotionStat stat : stats) {
+            for (Map.Entry<Emotion, Double> entry : stat.getEmotion().entrySet()) {
+                emotionSum.merge(entry.getKey(), entry.getValue(), Double::sum);
+                total += entry.getValue();
+            }
+        }
+
+        Map<Emotion, Integer> emotionRatio = new HashMap<>();
+        for (Map.Entry<Emotion, Double> entry : emotionSum.entrySet()) {
+            double ratio = (total == 0.0) ? 0.0 : entry.getValue() / total;
+            emotionRatio.put(entry.getKey(), (int) Math.round(ratio * 100));
+        }
+
+        return EmotionStatConverter.toGetEmotionStatByMonthDto(stats, emotionRatio);
+    }
+
 
     // 요일 마다의 감정 평균 조회
     @Override
-    public List<EmotionStatResponseDTO.DayAvg> getDayAverage(UUID userId) {
-        List<EmotionStatResponseDTO.DayAvgAggregation> rawStats = emotionStatRepository.getEmotionsGroupedByDay(userId);
+    public List<EmotionStatResponseDto.DayAvg> getDayAverage(UUID userId) {
+        List<EmotionStatResponseDto.DayAvgAggregation> rawStats = emotionStatRepository.getEmotionsGroupedByDay(userId);
 
         return rawStats.stream()
                 .map(dayStat -> {
@@ -73,14 +103,14 @@ public class EmotionStatServiceImpl implements EmotionStatService {
                         emotionAvg.put(entry.getKey(), avg);
                     }
 
-                    return new EmotionStatResponseDTO.DayAvg(dayStat.getDay(), emotionAvg);
+                    return new EmotionStatResponseDto.DayAvg(dayStat.getDay(), emotionAvg);
                 })
                 .collect(Collectors.toList());
     }
 
     // 최근 7일간 감정 편향 조회
     @Override
-    public EmotionStatResponseDTO.WeeklyBias getWeeklyBias(UUID userId) {
+    public EmotionStatResponseDto.WeeklyBias getWeeklyBias(UUID userId) {
         LocalDate to = LocalDate.now();
         LocalDate from = to.minusDays(6); // 최근 7일
 
@@ -101,7 +131,7 @@ public class EmotionStatServiceImpl implements EmotionStatService {
         }
 
         if (total == 0.0 || emotionSum.isEmpty()) {
-            return EmotionStatResponseDTO.WeeklyBias.builder()
+            return EmotionStatResponseDto.WeeklyBias.builder()
                     .bias(null)
                     .value(0.0)
                     .message("감정 데이터가 충분하지 않습니다.")
@@ -125,7 +155,7 @@ public class EmotionStatServiceImpl implements EmotionStatService {
             String bias = biasedEmotion.get().getKey();
             double value = biasedEmotion.get().getValue();
 
-            return EmotionStatResponseDTO.WeeklyBias.builder()
+            return EmotionStatResponseDto.WeeklyBias.builder()
                     .bias(bias)
                     .value(value)
                     .message("최근 7일간 " + bias + " 감정이 전체 감정의 " +
@@ -133,7 +163,7 @@ public class EmotionStatServiceImpl implements EmotionStatService {
                     .build();
         }
 
-        return EmotionStatResponseDTO.WeeklyBias.builder()
+        return EmotionStatResponseDto.WeeklyBias.builder()
                 .bias(null)
                 .value(0.0)
                 .message("특정 감정에 대한 편향은 감지되지 않았습니다.")
