@@ -22,15 +22,6 @@ public class FollowConverter {
                 .build();
     }
 
-    public static FollowResponseDto.FollowList.Profile toProfileDto(User user, int followerCount, int followingCount) {
-        return FollowResponseDto.FollowList.Profile.builder()
-                .profileImgUrl(user.getProfileImageUrl())
-                .userName(user.getNickname())
-                .followerCount(followerCount)
-                .followingCount(followingCount)
-                .build();
-    }
-
     public static List<FollowResponseDto.FollowList.FollowInfo> toFollowInfoListDto(Slice<Follow> follows) {
         return follows.getContent().stream()
                 .map(FollowConverter::toFollowInfo)
@@ -46,12 +37,10 @@ public class FollowConverter {
     }
 
     public static FollowResponseDto.FollowList toFollowListDto(
-            FollowResponseDto.FollowList.Profile profile,
             List<FollowResponseDto.FollowList.FollowInfo> followList,
             Long nextCursor,
             boolean hasNext) {
         return FollowResponseDto.FollowList.builder()
-                .profile(profile)
                 .followList(followList)
                 .nextCursor(nextCursor)
                 .hasNext(hasNext)

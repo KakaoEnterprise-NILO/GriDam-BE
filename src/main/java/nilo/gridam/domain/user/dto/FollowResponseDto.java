@@ -24,22 +24,9 @@ public class FollowResponseDto {
     @NoArgsConstructor
     @Builder
     public static class FollowList {
-        private Profile profile;
         private List<FollowInfo> followList;
         private Long nextCursor;
         private boolean hasNext;
-
-        @Getter
-        @AllArgsConstructor
-        @NoArgsConstructor
-        @Builder
-        public static class Profile {
-            private String profileImgUrl;
-            private String userName;
-            private String introduction;
-            private int followingCount;
-            private int followerCount;
-        }
 
         @Getter
         @AllArgsConstructor
