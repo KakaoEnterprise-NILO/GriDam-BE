@@ -54,4 +54,11 @@ public class UserController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.updatePassword(userId, request));
     }
+
+    @GetMapping("/profile")
+    @Operation(summary = "내 프로필 조회 API", description = "내 프로필 정보를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.Profile> getMyProfile() {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.getProfile(userId));
+    }
 }

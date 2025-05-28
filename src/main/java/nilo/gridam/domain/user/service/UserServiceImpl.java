@@ -2,9 +2,12 @@ package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
+import nilo.gridam.domain.enums.FollowType;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
+import nilo.gridam.domain.user.converter.FollowConverter;
 import nilo.gridam.domain.user.converter.UserConverter;
+import nilo.gridam.domain.user.dto.FollowResponseDto;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
@@ -104,5 +107,22 @@ public class UserServiceImpl implements UserService {
         return userRepository.findAll().stream()
                 .map(User::getId)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserResponseDto.Profile getProfile(UUID userId) {
+
+        // 1. 사용자 프로필 정보 조회
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 2. 팔로워/팔로잉 수 조회
+        int followerCount = followRepository.countByTargetId(userId);
+        int followingCount = followRepository.countByUserId(userId);
+
+        // 3. 일기 수 조회
+        int diaryCount = diaryRepository.countByUserId(userId);
+
+        return UserConverter.toProfileDto(user, diaryCount, followingCount, followerCount);
     }
 }

@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.dto;
 
 import lombok.*;
+import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -75,5 +76,19 @@ public class UserResponseDto {
         private LocalDate createdAt;
         private int diaryCount;
         private int followerCount;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Profile {
+        private UUID userId;
+        private String profileImgUrl;
+        private String userName;
+        private String introduction;
+        private int followingCount;
+        private int followerCount;
+        private int diaryCount;
     }
 }

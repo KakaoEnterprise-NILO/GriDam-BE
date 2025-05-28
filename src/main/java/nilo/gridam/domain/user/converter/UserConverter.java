@@ -90,4 +90,16 @@ public class UserConverter {
                 .followerCount(followerCount)
                 .build();
     }
+
+    public static UserResponseDto.Profile toProfileDto(User user, int diaryCount, int followingCount, int followerCount) {
+        return UserResponseDto.Profile.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .userName(user.getNickname())
+                .introduction(user.getIntroduction())
+                .diaryCount(diaryCount)
+                .followingCount(followingCount)
+                .followerCount(followerCount)
+                .build();
+    }
 }

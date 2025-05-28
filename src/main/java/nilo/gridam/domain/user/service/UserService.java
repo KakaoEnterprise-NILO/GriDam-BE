@@ -19,4 +19,6 @@ public interface UserService {
     UserResponseDto.MyPage getMyPage(UUID userId);
 
     List<UUID> getAllUserIds();
+
+    UserResponseDto.Profile getProfile(UUID userId);
 }
