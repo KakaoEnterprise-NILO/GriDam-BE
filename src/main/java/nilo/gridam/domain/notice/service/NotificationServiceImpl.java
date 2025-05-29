@@ -66,23 +66,29 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void createNotificationForUser(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID actorId, UUID userId) {
 
-        // 1. 알림을 받을 유저 조회
+        // 1. 알림을 발생시킨 유저와 받을 유저가 같으면 알림 생성하지 않음
+        if (actorId.equals(userId)) {
+            return;
+        }
+
+        // 2. 알림을 받을 유저 조회
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        // 2. 알림을 발생 시킨 유저 조회
+        // 3. 알림을 발생 시킨 유저 조회
         User actor = userRepository.findById(actorId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
-        // 3. Notification 객체 생성 및 값 세팅
+        // 4. Notification 객체 생성 및 값 세팅
         Notification notification = NotificationConverter.toNotification(noticeType, entityId, actionDetail, content, imageUrl, user, actor);
 
-        // 4. DB에 저장
+        // 5. DB에 저장
         notificationRepository.save(notification);
     }
 
     @Override
     public void createNotificationForFollowers(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID actorId) {
+
         // 1. 알림을 발생시킨 유저 (나) 조회
         User actor = userRepository.findById(actorId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
