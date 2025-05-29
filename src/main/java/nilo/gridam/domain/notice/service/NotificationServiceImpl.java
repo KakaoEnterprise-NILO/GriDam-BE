@@ -51,14 +51,14 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public Notification createNotification(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID userId, UUID targetId) {
+    public void createNotification(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID actorId, UUID userId) {
 
         // 1. 알림을 받을 유저 조회
-        User user = userRepository.findById(targetId)
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         // 2. 알림을 발생 시킨 유저 조회
-        User actor = userRepository.findById(userId)
+        User actor = userRepository.findById(actorId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         // 3. Notification 객체 생성 및 값 세팅
@@ -66,9 +66,6 @@ public class NotificationServiceImpl implements NotificationService {
 
         // 4. DB에 저장
         notificationRepository.save(notification);
-
-        // 5. 저장된 객체 반환
-        return notification;
     }
 
 }

@@ -12,5 +12,5 @@ public interface NotificationService {
 
     NotificationResponseDto.NotiList getUncheckedNotifications(UUID userId, Long cursor, int size);
 
-    Notification createNotification(NoticeType noticeType, Long entityId, String actionDetail, String message, String imageUrl, UUID userId, UUID targetId);
+    void createNotification(NoticeType noticeType, Long entityId, String actionDetail, String message, String imageUrl, UUID actorId, UUID userId);
 }
