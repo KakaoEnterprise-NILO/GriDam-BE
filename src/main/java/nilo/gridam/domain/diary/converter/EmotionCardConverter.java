@@ -52,6 +52,8 @@ public class EmotionCardConverter {
         return EmotionCardResponseDto.EmotionCardList.CardInfo.builder()
                 .cardImageUrl(emotionCard.getCardImage().getUrl())
                 .emotionCardId(emotionCard.getId())
+                .emotion(emotionCard.getEmotion())
+                .createdAt(emotionCard.getCreatedAt().toLocalDate())
                 .build();
     }
 }

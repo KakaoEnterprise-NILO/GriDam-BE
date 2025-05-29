@@ -51,8 +51,10 @@ public class EmotionCardResponseDto {
         @NoArgsConstructor
         @Builder
         public static class CardInfo {
-            private Long emotionCardId;
             private String cardImageUrl;
+            private Long emotionCardId;
+            private Emotion emotion;
+            private LocalDate createdAt;
         }
     }
 }
