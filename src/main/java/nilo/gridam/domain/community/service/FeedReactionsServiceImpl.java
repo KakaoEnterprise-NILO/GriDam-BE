@@ -7,7 +7,8 @@ import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.entity.FeedReactions;
 import nilo.gridam.domain.community.repository.FeedReactionsRepository;
 import nilo.gridam.domain.community.repository.FeedRepository;
-import nilo.gridam.domain.enums.ReactionType;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
@@ -26,6 +27,7 @@ public class FeedReactionsServiceImpl implements FeedReactionsService {
     private final FeedReactionsRepository feedReactionRepository;
     private final FeedRepository feedRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -45,7 +47,11 @@ public class FeedReactionsServiceImpl implements FeedReactionsService {
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
 
         FeedReactions newReaction = FeedReactionsConverter.toFeedReactions(user, feed, request);
+        feedReactionRepository.save(newReaction);
 
-        return feedReactionRepository.save(newReaction);
+        notificationService.createNotificationForUser(NoticeType.REACTION, feed.getId(), newReaction.getReactionType().toString(),
+                feed.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, feed.getUser().getId());
+
+        return newReaction;
     }
 }

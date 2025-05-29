@@ -54,7 +54,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public void createNotification(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID actorId, UUID userId) {
+    public void createNotificationForUser(NoticeType noticeType, Long entityId, String actionDetail, String content, String imageUrl, UUID actorId, UUID userId) {
 
         // 1. 알림을 받을 유저 조회
         User user = userRepository.findById(userId)
