@@ -11,11 +11,11 @@ import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.EmotionStat;
 import nilo.gridam.domain.user.repository.EmotionStatRepository;
 import nilo.gridam.global.exception.RestApiException;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -46,6 +46,22 @@ public class EmotionCardServiceImpl implements EmotionCardService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public EmotionCardResponseDto.EmotionCardList getEmotionCardList(UUID userId, Long cursor, int size, boolean isMyCard) {
+
+        // 1. 무한 스크롤 기반 카드 목록 조회
+        Slice<EmotionCard> emotionCards = emotionCardRepository.findEmotionCardsByUserId(userId, cursor, size, isMyCard);
+
+        // 2. DTO 변환
+        List<EmotionCardResponseDto.EmotionCardList.CardInfo> cardInfoList = EmotionCardConverter.toCardInfoListDto(emotionCards);
+
+        // 3. 다음 커서 계산
+        Long nextCursor = emotionCards.hasNext() ? emotionCards.getContent().get(emotionCards.getContent().size() - 1).getId() : null;
+
+        return EmotionCardConverter.toEmotionCardListDto(cardInfoList, nextCursor, emotionCards.hasNext());
+    }
+
+
     @Transactional(readOnly = true)
     public EmotionCardResponseDto.getEmotionCardImage getEmotionCardImage(Long emotionCardId, UUID currentUserId) {
         EmotionCard emotionCard = emotionCardRepository.findById(emotionCardId)

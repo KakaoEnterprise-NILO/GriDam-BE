@@ -1,6 +1,7 @@
 package nilo.gridam.domain.user.dto;
 
 import lombok.*;
+import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -41,48 +42,6 @@ public class UserResponseDto {
     @AllArgsConstructor
     @NoArgsConstructor
     @Builder
-    public static class Follow {
-        private Long followId;
-        private String targetName;
-    }
-
-    @Getter
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
-    public static class FollowList {
-        private Profile profile;
-        private List<FollowInfo> followList;
-        private Long nextCursor;
-        private boolean hasNext;
-
-        @Getter
-        @AllArgsConstructor
-        @NoArgsConstructor
-        @Builder
-        public static class Profile {
-            private String profileImgUrl;
-            private String userName;
-            private String introduction;
-            private int followingCount;
-            private int followerCount;
-        }
-
-        @Getter
-        @AllArgsConstructor
-        @NoArgsConstructor
-        @Builder
-        public static class FollowInfo {
-            private UUID userId;
-            private String profileImgUrl;
-            private String userName;
-        }
-    }
-
-    @Getter
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
     public static class UpdateProfileImage {
         private UUID userId;
         private String profileImgUrl;
@@ -117,5 +76,19 @@ public class UserResponseDto {
         private LocalDate createdAt;
         private int diaryCount;
         private int followerCount;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Profile {
+        private UUID userId;
+        private String profileImgUrl;
+        private String userName;
+        private String introduction;
+        private int followingCount;
+        private int followerCount;
+        private int diaryCount;
     }
 }

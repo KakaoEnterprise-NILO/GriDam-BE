@@ -101,16 +101,6 @@ public class UserRequestDto {
         private String accessToken;
     }
 
-    @Schema(description = "팔로우 DTO")
-    @Getter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    public static class Follow {
-        @Schema(description = "팔로우 할 유저의 id")
-        private UUID targetId;
-    }
-
     @Schema(description = "닉네임 수정 DTO")
     @Getter
     @NoArgsConstructor

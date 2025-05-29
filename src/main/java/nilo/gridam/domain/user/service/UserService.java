@@ -10,12 +10,6 @@ import java.util.UUID;
 
 public interface UserService {
 
-    UserResponseDto.Follow follow(UUID userId, UUID targetId);
-
-    String unfollow(UUID userId, UUID targetId);
-
-    UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
-
     UserResponseDto.UpdateProfileImage updateProfileImage(UUID userId, MultipartFile image) throws IOException;
 
     UserResponseDto.UpdateNickname updateNickname(UUID userId, String nickname);
@@ -25,4 +19,6 @@ public interface UserService {
     UserResponseDto.MyPage getMyPage(UUID userId);
 
     List<UUID> getAllUserIds();
+
+    UserResponseDto.Profile getProfile(UUID userId);
 }
