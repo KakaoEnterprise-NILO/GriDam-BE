@@ -43,10 +43,20 @@ public class EmotionCardController {
     }
 
     @GetMapping("/date")
-    @Operation(summary = "감정 카드 조회 API", description = "날짜를 기반으로 감정 카드 정보를 조회합니다.(ex: 2025-05-27)")
+    @Operation(summary = "감정 카드 조회 API", description = "날짜를 기반으로 감정 카드 정보를 조회합니다.(ex: 2025-05-27), 캘린더 뷰에서 사용")
     public ApiResponse<EmotionCardResponseDto.getEmotionCard> getEmotionCard(
             @RequestParam LocalDate date
     ) {
         return ApiResponse.onSuccess(emotionCardService.getEmotionCard(date));
+    }
+
+    @GetMapping("/download")
+    @Operation(summary = "감성 카드 이미지 다운로드 API", description = "감성 카드 ID를 기반으로 카드 이미지를 다운로드합니다.")
+    public ApiResponse<EmotionCardResponseDto.getEmotionCardImage> getEmotionCardImage(
+            @RequestParam("cardId") Long emotionCardId
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+
+        return ApiResponse.onSuccess(emotionCardService.getEmotionCardImage(emotionCardId, userId));
     }
 }

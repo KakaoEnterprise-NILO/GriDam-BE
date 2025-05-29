@@ -12,4 +12,6 @@ public interface EmotionCardService {
     EmotionCardResponseDto.getEmotionCard getEmotionCard(LocalDate date);
 
     EmotionCardResponseDto.EmotionCardList getEmotionCardList(UUID userId, Long cursor, int size);
+
+    EmotionCardResponseDto.getEmotionCardImage getEmotionCardImage(Long emotionCardId, UUID currentUserId);
 }

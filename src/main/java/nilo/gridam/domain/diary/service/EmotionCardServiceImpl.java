@@ -5,6 +5,7 @@ import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.EmotionStat;
@@ -57,5 +58,19 @@ public class EmotionCardServiceImpl implements EmotionCardService {
         Long nextCursor = emotionCards.hasNext() ? emotionCards.getContent().get(emotionCards.getContent().size() - 1).getId() : null;
 
         return EmotionCardConverter.toEmotionCardListDto(cardInfoList, nextCursor, emotionCards.hasNext());
+    }
+
+
+    @Transactional(readOnly = true)
+    public EmotionCardResponseDto.getEmotionCardImage getEmotionCardImage(Long emotionCardId, UUID currentUserId) {
+        EmotionCard emotionCard = emotionCardRepository.findById(emotionCardId)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+
+        Diary diary = emotionCard.getDiary();
+        if (!diary.getUser().getId().equals(currentUserId)) {
+            throw new RestApiException(UserErrorStatus.USER_FORBIDDEN);
+        }
+
+        return EmotionCardConverter.toEmotionCardImageResponseDto(emotionCard);
     }
 }

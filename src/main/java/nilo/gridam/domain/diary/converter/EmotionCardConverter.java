@@ -3,13 +3,12 @@ package nilo.gridam.domain.diary.converter;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
-import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.user.entity.EmotionStat;
 import org.springframework.data.domain.Slice;
 
 import java.util.List;
-
 import java.util.stream.Collectors;
 
 public class EmotionCardConverter {
@@ -56,5 +55,11 @@ public class EmotionCardConverter {
                 .createdAt(emotionCard.getCreatedAt().toLocalDate())
                 .build();
     }
-}
 
+    public static EmotionCardResponseDto.getEmotionCardImage toEmotionCardImageResponseDto(EmotionCard emotionCard) {
+        return EmotionCardResponseDto.getEmotionCardImage.builder()
+                .emotionCardId(emotionCard.getId())
+                .imageUrl(emotionCard.getCardImage().getUrl())
+                .build();
+    }
+}

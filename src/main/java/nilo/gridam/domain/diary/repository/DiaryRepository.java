@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.time.LocalDate;
 
 public interface DiaryRepository extends JpaRepository<Diary, UUID> {
 
@@ -28,4 +27,6 @@ public interface DiaryRepository extends JpaRepository<Diary, UUID> {
     );
 
     Optional<Diary> findByUserAndCreatedAtBetween(User user, LocalDateTime start, LocalDateTime end);
+
+    List<Diary> findAllByUserOrderByCreatedAtDesc(User user);
 }
