@@ -3,7 +3,9 @@ name: CD PIPELINE Deploy to Kubernetes
 on:
   repository_dispatch:
     types: [trigger-cd]
-
+  pull_request:
+    branches:
+      - develop
 jobs:
   deploy:
     runs-on: ubuntu-latest
