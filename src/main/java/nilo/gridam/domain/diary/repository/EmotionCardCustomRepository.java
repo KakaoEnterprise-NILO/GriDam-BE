@@ -7,5 +7,5 @@ import java.util.UUID;
 
 public interface EmotionCardCustomRepository {
 
-    Slice<EmotionCard> findEmotionCardsByUserId(UUID userId, Long cursor, int size);
+    Slice<EmotionCard> findEmotionCardsByUserId(UUID userId, Long cursor, int size, boolean isMyCard);
 }

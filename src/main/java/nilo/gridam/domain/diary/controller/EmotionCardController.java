@@ -29,7 +29,7 @@ public class EmotionCardController {
             @RequestParam(defaultValue = "9") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
     ) {
         UUID userId = securityUtil.getCurrentUserId();
-        return ApiResponse.onSuccess(emotionCardService.getEmotionCardList(userId, cursor, size));
+        return ApiResponse.onSuccess(emotionCardService.getEmotionCardList(userId, cursor, size, true));
     }
 
     @GetMapping("/{toUserId}")
@@ -39,7 +39,7 @@ public class EmotionCardController {
             @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
             @RequestParam(defaultValue = "9") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
     ) {
-        return ApiResponse.onSuccess(emotionCardService.getEmotionCardList(toUserId, cursor, size));
+        return ApiResponse.onSuccess(emotionCardService.getEmotionCardList(toUserId, cursor, size, false));
     }
 
     @GetMapping("/date")

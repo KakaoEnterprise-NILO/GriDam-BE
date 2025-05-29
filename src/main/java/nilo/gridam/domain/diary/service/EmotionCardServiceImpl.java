@@ -46,10 +46,11 @@ public class EmotionCardServiceImpl implements EmotionCardService {
     }
 
     @Override
-    public EmotionCardResponseDto.EmotionCardList getEmotionCardList(UUID userId, Long cursor, int size) {
+    @Transactional(readOnly = true)
+    public EmotionCardResponseDto.EmotionCardList getEmotionCardList(UUID userId, Long cursor, int size, boolean isMyCard) {
 
         // 1. 무한 스크롤 기반 카드 목록 조회
-        Slice<EmotionCard> emotionCards = emotionCardRepository.findEmotionCardsByUserId(userId, cursor, size);
+        Slice<EmotionCard> emotionCards = emotionCardRepository.findEmotionCardsByUserId(userId, cursor, size, isMyCard);
 
         // 2. DTO 변환
         List<EmotionCardResponseDto.EmotionCardList.CardInfo> cardInfoList = EmotionCardConverter.toCardInfoListDto(emotionCards);

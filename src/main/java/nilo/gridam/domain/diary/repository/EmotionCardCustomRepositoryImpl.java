@@ -20,13 +20,14 @@ public class EmotionCardCustomRepositoryImpl implements EmotionCardCustomReposit
     private final JPAQueryFactory queryFactory;
 
     @Override
-    public Slice<EmotionCard> findEmotionCardsByUserId(UUID userId, Long cursor, int size) {
+    public Slice<EmotionCard> findEmotionCardsByUserId(UUID userId, Long cursor, int size, boolean isMyCard) {
         QEmotionCard emotionCard = QEmotionCard.emotionCard;
 
         List<EmotionCard> content = queryFactory
                 .selectFrom(emotionCard)
                 .where( // 조건절
                         emotionCard.diary.user.id.eq(userId),
+                        isMyCard ? null : emotionCard.feed.isPublic.isTrue(),
                         cursorCondition(cursor)
                 )
                 .orderBy(emotionCard.id.desc()) // 내림차순 정렬
