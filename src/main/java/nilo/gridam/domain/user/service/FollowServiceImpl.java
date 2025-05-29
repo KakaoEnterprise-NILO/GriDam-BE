@@ -73,7 +73,7 @@ public class FollowServiceImpl implements FollowService {
         Slice<Follow> follows = followRepository.findFollowsByUserIdAndFollowType(userId, FollowType.FOLLOWING, cursor, size);
 
         // 2. DTO 변환
-        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows);
+        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows, FollowType.FOLLOWING);
 
         // 3. 다음 커서 계산
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;
@@ -88,7 +88,7 @@ public class FollowServiceImpl implements FollowService {
         Slice<Follow> follows = followRepository.findFollowsByUserIdAndFollowType(userId, FollowType.FOLLOWER, cursor, size);
 
         // 2. DTO 변환
-        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows);
+        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows, FollowType.FOLLOWER);
 
         // 3. 다음 커서 계산
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;

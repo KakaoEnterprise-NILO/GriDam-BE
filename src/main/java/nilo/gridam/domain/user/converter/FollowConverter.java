@@ -1,5 +1,6 @@
 package nilo.gridam.domain.user.converter;
 
+import nilo.gridam.domain.enums.FollowType;
 import nilo.gridam.domain.user.dto.FollowResponseDto;
 import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.User;
@@ -22,17 +23,18 @@ public class FollowConverter {
                 .build();
     }
 
-    public static List<FollowResponseDto.FollowList.FollowInfo> toFollowInfoListDto(Slice<Follow> follows) {
+    public static List<FollowResponseDto.FollowList.FollowInfo> toFollowInfoListDto(Slice<Follow> follows, FollowType type) {
         return follows.getContent().stream()
-                .map(FollowConverter::toFollowInfo)
+                .map(follow -> toFollowInfo(follow, type))
                 .toList();
     }
 
-    private static FollowResponseDto.FollowList.FollowInfo toFollowInfo(Follow follow) {
+    private static FollowResponseDto.FollowList.FollowInfo toFollowInfo(Follow follow, FollowType type) {
+        User user = type == FollowType.FOLLOWING ? follow.getTarget() : follow.getUser();
         return FollowResponseDto.FollowList.FollowInfo.builder()
-                .userId(follow.getTarget().getId())
-                .profileImgUrl(follow.getTarget().getProfileImageUrl())
-                .userName(follow.getTarget().getNickname())
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .userName(user.getNickname())
                 .build();
     }
 
