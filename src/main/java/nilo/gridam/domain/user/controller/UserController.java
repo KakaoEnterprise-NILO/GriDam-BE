@@ -61,4 +61,10 @@ public class UserController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.getProfile(userId));
     }
+
+    @GetMapping("/profile/{toUserId}")
+    @Operation(summary = "상대 프로필 조회 API", description = "상대의 프로필 정보를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.Profile> getUserProfile(@PathVariable UUID toUserId) {
+        return ApiResponse.onSuccess(userService.getProfile(toUserId));
+    }
 }
