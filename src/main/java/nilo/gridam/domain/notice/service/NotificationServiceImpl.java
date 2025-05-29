@@ -36,8 +36,13 @@ public class NotificationServiceImpl implements NotificationService {
         // 다음 커서 계산
         Long nextCursor = notifications.hasNext() ? notifications.getContent().get(notifications.getContent().size() - 1).getId() : null;
 
+        // 알림 읽음 처리
+        List<Notification> notificationList = notifications.getContent();
+        notificationList.forEach(n -> n.setChecked(true));
+        notificationRepository.saveAll(notificationList);
+
         // 최근 알림 DTO 변환
-        return NotificationConverter.toNotiListDto(notifications, nextCursor, notifications.hasNext());
+        return NotificationConverter.toNotiListDto(notificationList, nextCursor, notifications.hasNext());
     }
 
     @Override
@@ -49,8 +54,13 @@ public class NotificationServiceImpl implements NotificationService {
         // 다음 커서 계산
         Long nextCursor = notifications.hasNext() ? notifications.getContent().get(notifications.getContent().size() - 1).getId() : null;
 
+        // 알림 읽음 처리
+        List<Notification> notificationList = notifications.getContent();
+        notificationList.forEach(n -> n.setChecked(true));
+        notificationRepository.saveAll(notificationList);
+
         // 안 읽은 알림 DTO 변환
-        return NotificationConverter.toNotiListDto(notifications, nextCursor, notifications.hasNext());
+        return NotificationConverter.toNotiListDto(notificationList, nextCursor, notifications.hasNext());
     }
 
     @Override
