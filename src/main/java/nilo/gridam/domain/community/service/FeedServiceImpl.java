@@ -9,6 +9,8 @@ import nilo.gridam.domain.community.repository.FeedRepository;
 import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
 import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
@@ -26,6 +28,7 @@ public class FeedServiceImpl implements FeedService {
     private final UserRepository userRepository;
     private final FeedRepository feedRepository;
     private final EmotionCardRepository emotionCardRepository;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -44,9 +47,13 @@ public class FeedServiceImpl implements FeedService {
 
         //feed 엔티티 생성
         Feed feed = FeedConverter.toFeed(request, user, emotionCard);
+        feedRepository.save(feed);
 
-        //레포지토리 저장 후 반환
-        return feedRepository.save(feed);
+        // 피드 업로드 시 알림 생성
+        notificationService.createNotificationForFollowers(NoticeType.FEED, feed.getId(),
+                "피드 업로드", feed.getContent(), emotionCard.getCardImage().getUrl(), userId);
+
+        return feed;
     }
 
     @Override
