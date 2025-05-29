@@ -10,9 +10,9 @@ public class NoticeFormatter {
             case COMMENT -> actorName + " 님이 댓글을 달았습니다.";
             case COMMENT_LIKE -> actorName + " 님이 댓글을 좋아합니다.";
             case FOLLOW -> actorName + " 님이 팔로우 신청을 했습니다.";
+            case FEED -> actorName + " 님이 피드를 생성했습니다.";
             case REACTION -> actorName + " 님이 사용자님의 피드에 " +
                     notification.getActionDetail() + "를 달았습니다.";
-            default -> "새로운 알림이 있습니다.";
         };
     }
 }

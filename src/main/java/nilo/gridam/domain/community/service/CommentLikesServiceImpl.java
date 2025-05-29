@@ -7,6 +7,8 @@ import nilo.gridam.domain.community.dto.CommentLikesRequestDto;
 import nilo.gridam.domain.community.entity.CommentLikes;
 import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.repository.FeedRepository;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,7 @@ public class CommentLikesServiceImpl implements CommentLikesService {
     private final FeedRepository feedRepository;
     private final CommentRepository commentRepository;
     private final CommentLikesRepository commentLikesRepository;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -46,8 +49,13 @@ public class CommentLikesServiceImpl implements CommentLikesService {
         }
 
         CommentLikes commentLike = CommentLikesConverter.toCommentLikes(user, comment);
+        commentLikesRepository.save(commentLike);
 
-        return commentLikesRepository.save(commentLike);
+        // 댓글 좋아요 시 알림 생성
+        notificationService.createNotificationForUser(NoticeType.COMMENT_LIKE, comment.getId(), "댓글 좋아요",
+                comment.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, comment.getUser().getId());
+
+        return commentLike;
     }
 
     @Override

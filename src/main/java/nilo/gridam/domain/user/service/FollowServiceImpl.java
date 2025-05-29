@@ -2,6 +2,8 @@ package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.enums.FollowType;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.FollowConverter;
 import nilo.gridam.domain.user.dto.FollowResponseDto;
@@ -24,6 +26,7 @@ public class FollowServiceImpl implements FollowService {
 
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
+    private final NotificationService notificationService;
 
     @Override
     public FollowResponseDto.Follow follow(UUID userId, UUID toUserId) {
@@ -46,6 +49,9 @@ public class FollowServiceImpl implements FollowService {
 
         followRepository.save(follow);
 
+        notificationService.createNotificationForUser(NoticeType.FOLLOW, follow.getId(), "팔로우",
+                "새로운 팔로우 신청!", user.getProfileImageUrl(), userId, target.getId());
+
         return FollowConverter.toFollowDto(follow.getId(), target);
     }
 
@@ -67,7 +73,7 @@ public class FollowServiceImpl implements FollowService {
         Slice<Follow> follows = followRepository.findFollowsByUserIdAndFollowType(userId, FollowType.FOLLOWING, cursor, size);
 
         // 2. DTO 변환
-        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows);
+        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows, FollowType.FOLLOWING);
 
         // 3. 다음 커서 계산
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;
@@ -82,7 +88,7 @@ public class FollowServiceImpl implements FollowService {
         Slice<Follow> follows = followRepository.findFollowsByUserIdAndFollowType(userId, FollowType.FOLLOWER, cursor, size);
 
         // 2. DTO 변환
-        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows);
+        List<FollowResponseDto.FollowList.FollowInfo> followInfoList = FollowConverter.toFollowInfoListDto(follows, FollowType.FOLLOWER);
 
         // 3. 다음 커서 계산
         Long nextCursor = follows.hasNext() ? follows.getContent().get(follows.getContent().size() - 1).getId() : null;

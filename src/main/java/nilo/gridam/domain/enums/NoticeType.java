@@ -12,8 +12,9 @@ import nilo.gridam.global.exception.RestApiException;
 @Slf4j
 @RequiredArgsConstructor
 public enum NoticeType {
+    FEED("피드 생성"),
     REACTION("피드 반응"),
-    COMMENT("댓글"),
+    COMMENT("댓글 작성"),
     COMMENT_LIKE("댓글 좋아요"),
     FOLLOW("팔로우");
 

@@ -7,6 +7,7 @@ import nilo.gridam.domain.enums.FollowType;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.QFollow;
+import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
@@ -57,5 +58,16 @@ public class FollowCustomRepositoryImpl implements FollowCustomRepository{
             return follow.target.id.eq(userId);
         }
         throw new RestApiException(UserErrorStatus.INVALID_FOLLOW_TYPE);
+    }
+
+    @Override
+    public List<User> findFollowersByUserId(UUID userId) {
+        QFollow follow = QFollow.follow;
+
+        return queryFactory
+                .select(follow.user)
+                .from(follow)
+                .where(follow.target.id.eq(userId))
+                .fetch();
     }
 }
