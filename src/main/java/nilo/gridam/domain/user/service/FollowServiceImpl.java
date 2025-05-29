@@ -2,6 +2,8 @@ package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.enums.FollowType;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.converter.FollowConverter;
 import nilo.gridam.domain.user.dto.FollowResponseDto;
@@ -24,6 +26,7 @@ public class FollowServiceImpl implements FollowService {
 
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
+    private final NotificationService notificationService;
 
     @Override
     public FollowResponseDto.Follow follow(UUID userId, UUID toUserId) {
@@ -45,6 +48,9 @@ public class FollowServiceImpl implements FollowService {
         Follow follow = FollowConverter.toFollow(user, target);
 
         followRepository.save(follow);
+
+        notificationService.createNotificationForUser(NoticeType.FOLLOW, follow.getId(), "팔로우",
+                "새로운 팔로우 신청!", user.getProfileImageUrl(), userId, target.getId());
 
         return FollowConverter.toFollowDto(follow.getId(), target);
     }
