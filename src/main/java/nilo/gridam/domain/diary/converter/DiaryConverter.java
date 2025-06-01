@@ -40,6 +40,30 @@ public class DiaryConverter {
                 .imageUrl(diary.getImageUrl())
                 .build();
     }
+
+    public static DiaryRequestDto.OverlayRequest toDiaryOverlayRequestDTO(String imageURL, DiaryResponseDto.EmotionAnalysis emotionAnalysis) {
+        return DiaryRequestDto.OverlayRequest.builder()
+                .imageUrl(imageURL)
+                .phrase(emotionAnalysis.getPhrase())
+                .source(emotionAnalysis.getSource())
+                .build();
+    }
+
+    // Entity → DTO 변환 (CreateDiary)
+    public static DiaryRequestDto.CreateDiary toCreateDiaryRequestDto(Diary diary) {
+        return DiaryRequestDto.CreateDiary.builder()
+                .title(diary.getTitle())
+                .content(diary.getContent())
+                .build();
+    }
+
+    public static DiaryResponseDto.WriteDiary toWriteDiaryDto(Diary diary) {
+        return DiaryResponseDto.WriteDiary.builder()
+                .title(diary.getTitle())
+                .imageUrl(diary.getImageUrl())
+                .content(diary.getContent())
+                .build();
+    }
 /*
     // List<Entity> → List<detailResponse> 변환
     public static List<DiaryResponseDto.detailResponse> toDtoList(List<Diary> diaries) {

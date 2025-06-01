@@ -9,9 +9,6 @@ import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.service.DiaryService;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -32,11 +29,11 @@ public class DiaryController {
 
     @Operation(summary = "일기 작성 API", description = "일기를 작성하고, 내용을 토대로 감정을 분석하는 API 입니다.")
     @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public ApiResponse<DiaryResponseDto.CreateDiary> createDiary(
+    public ApiResponse<DiaryResponseDto.WriteDiary> createDiary(
             @RequestPart(value = "image", required = false) MultipartFile image,
             @RequestPart @Valid DiaryRequestDto.CreateDiary request) throws IOException {
         UUID userId = securityUtil.getCurrentUserId();
-        return ApiResponse.onSuccess(diaryService.createDiary(request, userId, image));
+        return ApiResponse.onSuccess(diaryService.writeDiary(request, userId, image));
     }
 
     @Operation(summary = "일기 조회 API", description = "지정한 날짜에 해당하는 일기를 조회합니다.")
