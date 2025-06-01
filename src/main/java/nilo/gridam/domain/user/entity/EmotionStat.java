@@ -33,6 +33,8 @@ public class EmotionStat {
     private Map<Emotion, Double> emotion;
 
     private List<String> hashtag;
+
+    private String keyword;
 }
 
 

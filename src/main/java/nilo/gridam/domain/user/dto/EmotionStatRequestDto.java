@@ -22,5 +22,6 @@ public class EmotionStatRequestDto {
     private String day;
     private Map<Emotion, Double> emotion;
     private List<String> hashtag;
+    private String keyword;
 }
 

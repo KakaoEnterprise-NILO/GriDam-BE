@@ -26,6 +26,7 @@ public class EmotionStatConverter {
                 .day(dto.getDay())
                 .emotion(dto.getEmotion())
                 .hashtag(dto.getHashtag())
+                .keyword(dto.getKeyword())
                 .build();
     }
 
@@ -35,6 +36,7 @@ public class EmotionStatConverter {
                 .day(dateTime.getDayOfWeek().name())
                 .emotion(emotionAnalysis.getEmotions())
                 .hashtag(emotionAnalysis.getHashtags())
+                .keyword(emotionAnalysis.getKeyword())
                 .build();
     }
 
