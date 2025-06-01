@@ -57,4 +57,15 @@ public class DiaryResponseDto {
         private String content;
         private String imageUrl;
     }
+
+    @Schema(description = "사용자가 일기를 작성한 최초의 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class WriteDiary {
+        private String title;
+        private String content;
+        private String imageUrl;
+    }
 }
