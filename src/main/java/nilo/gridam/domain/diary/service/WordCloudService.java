@@ -1,6 +1,6 @@
-package nilo.gridam.domain.user.service;
+package nilo.gridam.domain.diary.service;
 
-import nilo.gridam.domain.user.dto.WordCloudResponseDTO;
+import nilo.gridam.domain.diary.dto.WordCloudResponseDTO;
 
 import java.util.UUID;
 

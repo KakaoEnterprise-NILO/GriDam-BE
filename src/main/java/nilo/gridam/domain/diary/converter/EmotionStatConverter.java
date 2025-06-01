@@ -1,10 +1,10 @@
-package nilo.gridam.domain.user.converter;
+package nilo.gridam.domain.diary.converter;
 
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
-import nilo.gridam.domain.user.entity.EmotionStat;
+import nilo.gridam.domain.diary.dto.EmotionStatRequestDto;
+import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.entity.EmotionStat;
 
 import java.time.LocalDateTime;
 import java.util.List;

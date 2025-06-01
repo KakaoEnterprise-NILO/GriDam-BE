@@ -2,21 +2,17 @@ package nilo.gridam.domain.user.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.repository.DiaryRepository;
-import nilo.gridam.domain.enums.FollowType;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
-import nilo.gridam.domain.user.converter.FollowConverter;
+i
 import nilo.gridam.domain.user.converter.UserConverter;
-import nilo.gridam.domain.user.dto.FollowResponseDto;
 import nilo.gridam.domain.user.dto.UserRequestDto;
 import nilo.gridam.domain.user.dto.UserResponseDto;
-import nilo.gridam.domain.user.entity.Follow;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.FollowRepository;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.Slice;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

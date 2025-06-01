@@ -65,7 +65,8 @@ public class DiaryConverter {
                 .title(diary.getTitle())
                 .imageUrl(diary.getImageUrl())
                 .content(diary.getContent())
-
+                .build();
+    }
     public static DiaryResponseDto.GetDiaryListItem toGetDiaryListItemDto(Diary diary) {
         return DiaryResponseDto.GetDiaryListItem.builder()
                 .title(diary.getTitle())

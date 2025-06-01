@@ -1,7 +1,7 @@
-package nilo.gridam.domain.user.repository;
+package nilo.gridam.domain.diary.repository;
 
-import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
-import nilo.gridam.domain.user.entity.EmotionStat;
+import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.entity.EmotionStat;
 import java.util.Optional;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;

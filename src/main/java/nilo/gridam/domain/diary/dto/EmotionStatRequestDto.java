@@ -1,4 +1,4 @@
-package nilo.gridam.domain.user.dto;
+package nilo.gridam.domain.diary.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

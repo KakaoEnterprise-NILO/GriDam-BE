@@ -1,4 +1,4 @@
-package nilo.gridam.domain.user.entity;
+package nilo.gridam.domain.diary.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
