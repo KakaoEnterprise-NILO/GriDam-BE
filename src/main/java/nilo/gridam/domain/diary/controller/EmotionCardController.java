@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
+import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.service.EmotionCardService;
 import nilo.gridam.global.base.ApiResponse;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,5 +27,13 @@ public class EmotionCardController {
             @RequestParam LocalDate date
     ) {
         return ApiResponse.onSuccess(emotionCardService.getEmotionCard(date));
+    }
+
+    @GetMapping("/card-image")
+    @Operation(summary = "감정 카드 이미지 조회 API", description = "감정 카드의 이미지를 조회합니다.")
+    public ApiResponse<String> getEmotionCardImage(
+            @RequestParam Diary diary
+    ) {
+        return ApiResponse.onSuccess(emotionCardService.getEmotionCardImage(diary));
     }
 }
