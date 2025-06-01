@@ -49,4 +49,9 @@ public class ImageService {
         // 이미 저장된 경우 기존 객체 반환
         return imageFileRepository.save(imageFile);
     }
+
+    public ImageFile getRandomImageByKeyword(String keyword) {
+        return imageFileRepository.findRandomImageByKeyword(keyword)
+                .orElse(null);
+    }
 }
