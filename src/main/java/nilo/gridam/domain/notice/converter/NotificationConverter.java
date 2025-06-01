@@ -16,7 +16,7 @@ public class NotificationConverter {
 
     private static final NoticeFormatter noticeFormatter = new NoticeFormatter();
 
-    public static NotificationResponseDto.NotiList toNotiListDto(Slice<Notification> notifications, Long nextCursor, boolean hasNext) {
+    public static NotificationResponseDto.NotiList toNotiListDto(List<Notification> notifications, Long nextCursor, boolean hasNext) {
         return NotificationResponseDto.NotiList.builder()
                 .notiList(toNotiList(notifications))
                 .nextCursor(nextCursor)
@@ -24,8 +24,8 @@ public class NotificationConverter {
                 .build();
     }
 
-    private static List<NotificationResponseDto.NotiList.Noti> toNotiList(Slice<Notification> notifications) {
-        return notifications.getContent().stream()
+    private static List<NotificationResponseDto.NotiList.Noti> toNotiList(List<Notification> notifications) {
+        return notifications.stream()
                 .map(NotificationConverter::toNotiDto)
                 .toList();
     }

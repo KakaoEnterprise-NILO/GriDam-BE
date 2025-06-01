@@ -50,6 +50,10 @@ dependencies {
 	implementation 'ch.qos.logback:logback-classic:1.5.18'
 	implementation 'ch.qos.logback:logback-core:1.5.18' // ✅ core 버전 동기화
 
+	// Kafka 의존성 추가
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.kafka:spring-kafka'
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
 
 	// CoolSMS 의존성 추가
 	implementation('net.nurigo:sdk:4.3.0') {
@@ -65,6 +69,7 @@ dependencies {
 	implementation 'com.querydsl:querydsl-jpa:5.0.0:jakarta'
 	implementation 'com.querydsl:querydsl-core:5.0.0'
 	annotationProcessor "com.querydsl:querydsl-apt:5.0.0:jakarta" // ✅ 버전 하드코딩
+
 
 
 	annotationProcessor "jakarta.annotation:jakarta.annotation-api"

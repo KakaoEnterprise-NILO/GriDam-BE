@@ -5,16 +5,14 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.image.entity.ImageFile;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 public class EmotionCardResponseDto {
-    @Schema(description = "일기 감정 카드 조회 DTO")
+    @Schema(description = "감정 카드 조회 DTO")
     @Getter
     @NoArgsConstructor
     @AllArgsConstructor
@@ -29,5 +27,47 @@ public class EmotionCardResponseDto {
 
         @Schema(example = "감정 카드 사진 url")
         private String url;
+    }
+
+    @Schema(description = "카드 목록 조회 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class EmotionCardList {
+        @Schema(example = "카드 목록")
+        private List<CardInfo> cardInfoList;
+
+        @Schema(example = "다음 커서")
+        private Long nextCursor;
+
+        @Schema(example = "다음 페이지 존재 여부")
+        private boolean hasNext;
+
+        @Getter
+        @AllArgsConstructor
+        @NoArgsConstructor
+        @Builder
+        public static class CardInfo {
+            private String cardImageUrl;
+            private Long emotionCardId;
+            private Emotion emotion;
+            private LocalDate createdAt;
+        }
+    }
+
+    @Schema(description = "감정 카드 이미지 다운로드 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class getEmotionCardImage {
+
+        @Schema(description = "감정 카드 ID", example = "1")
+        private Long emotionCardId;
+
+        @Schema(description = "감정 카드 이미지 URL", example = "https://cdn.gridam.com/image/12345.png")
+        private String imageUrl;
+
     }
 }

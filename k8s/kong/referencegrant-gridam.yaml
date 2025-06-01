@@ -1,0 +1,13 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-kong-to-access-gridam
+  namespace: default  # ✅ 서비스(gridam-backend)가 있는 네임스페이스
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: kong  # ✅ HTTPRoute가 있는 네임스페이스
+  to:
+    - group: ""  # core API group for Service
+      kind: Service

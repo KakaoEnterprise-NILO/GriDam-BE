@@ -26,30 +26,6 @@ public class UserController {
     private final SecurityUtil securityUtil;
     private final UserService userService;
 
-    @PostMapping("/follow")
-    @Operation(summary = "팔로잉 API", description = "대상 유저를 팔로우하는 API 입니다.")
-    public ApiResponse<UserResponseDto.Follow> follow(@RequestBody @Valid UserRequestDto.Follow request) {
-        UUID userId = securityUtil.getCurrentUserId();
-        return ApiResponse.onSuccess(userService.follow(userId, request.getTargetId()));
-    }
-
-    @DeleteMapping("/follow")
-    @Operation(summary = "팔로우 해제 API", description = "팔로우한 대상을 팔로우 해제하는 API 입니다.")
-    public ApiResponse<String> unfollow(@RequestBody @Valid UserRequestDto.Follow request) {
-        UUID userId = securityUtil.getCurrentUserId();
-        return ApiResponse.onSuccess(userService.unfollow(userId, request.getTargetId()));
-    }
-
-    @GetMapping("/follows")
-    @Operation(summary = "친구 목록 조회 API", description = "팔로우 한 유저 목록 페이지를 조회하는 API 입니다.")
-    public ApiResponse<UserResponseDto.FollowList> getFollowList(
-            @RequestParam(required = false) @Min(value = 0, message = "cursor는 0 이상 입니다.") Long cursor,
-            @RequestParam(defaultValue = "8") @Min(value = 1, message = "pageSize는 0보다 커야 합니다.") int size
-    ) {
-        UUID userId = securityUtil.getCurrentUserId();
-        return ApiResponse.onSuccess(userService.getFollowList(userId, cursor, size));
-    }
-
     @GetMapping("info")
     @Operation(summary = "마이페이지 API", description = "내 정보를 볼 수 있는 마이페이지를 조회하는 API 입니다.")
     public ApiResponse<UserResponseDto.MyPage> getMyPage() {
@@ -77,5 +53,18 @@ public class UserController {
     public ApiResponse<UserResponseDto.UpdatePassword> updatePassword(@RequestBody @Valid UserRequestDto.UpdatePassword request) {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(userService.updatePassword(userId, request));
+    }
+
+    @GetMapping("/profile")
+    @Operation(summary = "내 프로필 조회 API", description = "내 프로필 정보를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.Profile> getMyProfile() {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(userService.getProfile(userId));
+    }
+
+    @GetMapping("/profile/{toUserId}")
+    @Operation(summary = "상대 프로필 조회 API", description = "상대의 프로필 정보를 조회하는 API 입니다.")
+    public ApiResponse<UserResponseDto.Profile> getUserProfile(@PathVariable UUID toUserId) {
+        return ApiResponse.onSuccess(userService.getProfile(toUserId));
     }
 }

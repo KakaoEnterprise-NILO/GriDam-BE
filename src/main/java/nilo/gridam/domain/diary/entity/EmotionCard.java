@@ -3,6 +3,7 @@ package nilo.gridam.domain.diary.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import nilo.gridam.domain.common.BaseEntity;
+import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.image.entity.ImageFile;
 
@@ -22,6 +23,9 @@ public class EmotionCard extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
+
+    @OneToOne(mappedBy = "emotionCard")
+    private Feed feed;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "diary_id", columnDefinition = "BINARY(16)", nullable = false, unique = true)

@@ -4,6 +4,8 @@ import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.user.entity.User;
+import java.util.stream.Collectors;
+import java.util.Collections;
 
 public class DiaryConverter {
 
@@ -41,6 +43,7 @@ public class DiaryConverter {
                 .build();
     }
 
+
     public static DiaryRequestDto.OverlayRequest toDiaryOverlayRequestDTO(String imageURL, DiaryResponseDto.EmotionAnalysis emotionAnalysis) {
         return DiaryRequestDto.OverlayRequest.builder()
                 .imageUrl(imageURL)
@@ -62,6 +65,21 @@ public class DiaryConverter {
                 .title(diary.getTitle())
                 .imageUrl(diary.getImageUrl())
                 .content(diary.getContent())
+
+    public static DiaryResponseDto.GetDiaryListItem toGetDiaryListItemDto(Diary diary) {
+        return DiaryResponseDto.GetDiaryListItem.builder()
+                .title(diary.getTitle())
+                .content(diary.getContent())
+                .date(diary.getCreatedAt().toLocalDate())
+                .imageUrl(diary.getImageUrl())
+                .hashtags(
+                    diary.getEmotionCard() != null
+                        ? diary.getEmotionCard().getHashtags().stream()
+                            .map(h -> h.getTagName())
+                            .collect(Collectors.toList())
+                        : Collections.emptyList()
+                )
+
                 .build();
     }
 /*
@@ -87,4 +105,3 @@ public class DiaryConverter {
                 .build();
     }*/
 }
-

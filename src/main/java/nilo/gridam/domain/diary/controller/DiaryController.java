@@ -20,7 +20,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/diaries")
+@RequestMapping("/api/diary")
 @Tag(name = "diary", description = "일기 API 입니다.")
 public class DiaryController {
 
@@ -43,4 +43,11 @@ public class DiaryController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(diaryService.getDiary(userId, date));
     }
-} 
+
+    @Operation(summary = "홈 화면 일기 목록 조회 API", description = "로그인한 사용자의 일기 목록을 최신 순으로 조회합니다.")
+    @GetMapping("/list")
+    public ApiResponse<List<DiaryResponseDto.GetDiaryListItem>> getDiaryList() {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(diaryService.getDiaryList(userId));
+    }
+}

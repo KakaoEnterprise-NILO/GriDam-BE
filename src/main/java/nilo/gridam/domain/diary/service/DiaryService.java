@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -18,4 +19,6 @@ public interface DiaryService {
     DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
 
     DiaryResponseDto.CreateDiary generateCard(Diary diary);
+  
+    public List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
 }

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDate;
 import java.util.UUID;
 
-public interface EmotionCardRepository extends JpaRepository<EmotionCard, Long> {
+public interface EmotionCardRepository extends JpaRepository<EmotionCard, Long>, EmotionCardCustomRepository {
+
         Optional<EmotionCard> findByDiaryId(UUID diaryId);
 }

@@ -9,6 +9,8 @@ import nilo.gridam.domain.community.entity.Comment;
 import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.repository.CommentRepository;
 import nilo.gridam.domain.community.repository.FeedRepository;
+import nilo.gridam.domain.enums.NoticeType;
+import nilo.gridam.domain.notice.service.NotificationService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
@@ -24,6 +26,7 @@ public class CommentServiceImpl implements CommentService {
     private final UserRepository userRepository;
     private final FeedRepository feedRepository;
     private final CommentRepository commentRepository;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -44,8 +47,13 @@ public class CommentServiceImpl implements CommentService {
 
         //comment 엔티티 생성
         Comment comment = CommentConverter.toComment(feed, user, parentComment, request);
+        commentRepository.save(comment);
 
-        return commentRepository.save(comment);
+        // 댓글 작성 시 알림 생성
+        notificationService.createNotificationForUser(NoticeType.COMMENT, comment.getId(), "댓글 작성",
+                comment.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, feed.getUser().getId());
+
+        return comment;
     }
 
 

@@ -18,7 +18,7 @@ public enum CommunityErrorStatus implements ApiErrorCodeInterface {
     INVALID_REACTION_TYPE(HttpStatus.BAD_REQUEST, "FEED4005", "잘못된 리액션 타입입니다."),
     MISSING_POST_INPUT(HttpStatus.BAD_REQUEST, "FEED4006", "필수 입력 항목이 누락되었습니다."),
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "FEED4007", "유효성 검사에 실패했습니다."),
-
+    UNAUTHORIZED_FEED_CREATION(HttpStatus.FORBIDDEN, "FEED4008", "사용자 본인의 감정 카드만 피드에 업로드할 수 있습니다."),
     // Comment Error Status
     MISSING_COMMENT_CONTENT(HttpStatus.BAD_REQUEST, "COMMENT4001", "댓글 내용을 입력하지 않았습니다"),
     COMMENT_TOO_LONG(HttpStatus.BAD_REQUEST, "COMMENT4002", "최대 댓글 입력 수를 초과했습니다."),

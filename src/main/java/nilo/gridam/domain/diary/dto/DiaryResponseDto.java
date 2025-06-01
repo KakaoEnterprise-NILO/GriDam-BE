@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import nilo.gridam.domain.enums.Emotion;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -39,6 +40,7 @@ public class DiaryResponseDto {
     public static class EmotionAnalysis {
         private String summary;
         private Emotion mainEmotion;
+        @Builder.Default
         private Map<Emotion, Double> emotions = new HashMap<>();
         @Builder.Default
         private List<String> hashtags = new ArrayList<>();
@@ -67,5 +69,19 @@ public class DiaryResponseDto {
         private String title;
         private String content;
         private String imageUrl;
+    }
+  
+    @Schema(description = "일기 리스트 조회(개별 일기) DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder 
+    public static class GetDiaryListItem {
+        private String title;
+        private String content;
+        private LocalDate date;
+        private String imageUrl;
+        private List<String> hashtags;
+
     }
 }
