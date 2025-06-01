@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
+import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.user.code.UserErrorStatus;
@@ -42,5 +43,15 @@ public class EmotionCardServiceImpl implements EmotionCardService {
                 .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_STAT_NOT_FOUND));
 
         return EmotionCardConverter.toEmotionCardResponseDto(emotionCard, emotionStat);
+    }
+
+    @Override
+    @Transactional
+    public String getEmotionCardImage(Diary diary) {
+        // 감정 카드의 이미지 URL을 반환
+        UUID diaryId = diary.getId();
+        EmotionCard emotionCard = emotionCardRepository.findByDiaryId(diaryId)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+        return emotionCard.getCardImage();
     }
 }
