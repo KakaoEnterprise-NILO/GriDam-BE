@@ -58,6 +58,7 @@ public class EmotionCardController {
             @RequestParam Diary diary
     ) {
         return ApiResponse.onSuccess(emotionCardService.getEmotionCardImage(diary));
+    }
 
     @GetMapping("/download")
     @Operation(summary = "감성 카드 이미지 다운로드 API", description = "감성 카드 ID를 기반으로 카드 이미지를 다운로드합니다.")
