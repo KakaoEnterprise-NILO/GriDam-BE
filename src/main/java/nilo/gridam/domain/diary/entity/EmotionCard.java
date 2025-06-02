@@ -31,7 +31,7 @@ public class EmotionCard extends BaseEntity {
     @JoinColumn(name = "diary_id", columnDefinition = "BINARY(16)", nullable = false, unique = true)
     private Diary diary;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "original_image_id", nullable = false)
     private ImageFile originalImage;
 

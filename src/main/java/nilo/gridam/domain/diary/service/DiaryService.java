@@ -18,6 +18,8 @@ public interface DiaryService {
 
     DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
 
+    DiaryResponseDto.WriteDiary rewriteDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image, UUID diaryId) throws IOException;
+
     DiaryResponseDto.CreateDiary generateCard(Diary diary);
   
     public List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);

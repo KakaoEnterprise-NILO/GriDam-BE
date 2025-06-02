@@ -58,8 +58,34 @@ public class DiaryServiceImpl implements DiaryService {
     @Override
     @Transactional
     public DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException {
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Diary newDiary = saveDiary(request, user, image);
+
+        return DiaryConverter.toWriteDiaryDto(newDiary);
+    }
+
+    @Override
+    @Transactional
+    public DiaryResponseDto.WriteDiary rewriteDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image, UUID diaryId) throws IOException {
+        // 기존 일기/카드/해시태그 삭제 후 새로 생성
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 기존 Diary 조회 및 삭제
+        Diary existingDiary = diaryRepository.findById(diaryId).
+                orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        diaryRepository.delete(existingDiary); // Cascade로 연관 엔티티도 삭제됨
+
+        Diary newDiary = saveDiary(request, user, image);
+
+        return DiaryConverter.toWriteDiaryDto(newDiary);
+    }
+
+    private Diary saveDiary(DiaryRequestDto.CreateDiary request, User user, MultipartFile image) throws IOException {
 
         Diary diary = DiaryConverter.toDiary(request, user);
 
@@ -68,9 +94,7 @@ public class DiaryServiceImpl implements DiaryService {
             diary.setImageUrl(diaryImageUrl);
         }
 
-        diaryRepository.save(diary);
-
-        return DiaryConverter.toWriteDiaryDto(diary);
+        return diaryRepository.save(diary);
     }
 
     @Override
