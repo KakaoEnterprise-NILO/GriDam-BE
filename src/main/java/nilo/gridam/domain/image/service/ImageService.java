@@ -56,12 +56,24 @@ public class ImageService {
     }
 
     public void deleteImageByUrl(String imageUrl) {
-        // 프로토콜 제거 후 split
         String[] parts = imageUrl.replaceFirst("https?://", "").split("/");
 
-        // parts[3]이 bucketName, parts[4]가 fileName
+        System.out.println("Image URL parts: " + String.join(", ", parts));
+        for (String part : parts) {
+            System.out.println("Part: " + part);
+        }
+
         String bucketName = parts[3];
-        String fileName = parts[4];
+
+        // fileName은 4번 인덱스부터 끝까지 합침
+        StringBuilder fileNameBuilder = new StringBuilder();
+        for (int i = 4; i < parts.length; i++) {
+            fileNameBuilder.append(parts[i]);
+            if (i != parts.length - 1) {
+                fileNameBuilder.append("/");
+            }
+        }
+        String fileName = fileNameBuilder.toString();
 
         kakaoStorageManager.deleteObject(bucketName, fileName);
     }
