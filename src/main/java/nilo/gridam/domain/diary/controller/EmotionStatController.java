@@ -1,12 +1,12 @@
-package nilo.gridam.domain.user.controller;
+package nilo.gridam.domain.diary.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import nilo.gridam.domain.user.service.EmotionStatService;
-import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
-import nilo.gridam.domain.user.entity.EmotionStat;
+import nilo.gridam.domain.diary.service.EmotionStatService;
+import nilo.gridam.domain.diary.dto.EmotionStatRequestDto;
+import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.entity.EmotionStat;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
 import org.springframework.web.bind.annotation.*;

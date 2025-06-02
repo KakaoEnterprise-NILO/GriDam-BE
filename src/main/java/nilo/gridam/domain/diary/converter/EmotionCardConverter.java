@@ -4,8 +4,10 @@ import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.image.entity.ImageFile;
 import nilo.gridam.domain.diary.entity.Hashtag;
-import nilo.gridam.domain.user.entity.EmotionStat;
+
+import nilo.gridam.domain.diary.entity.EmotionStat;
 import org.springframework.data.domain.Slice;
 
 import java.util.List;
@@ -13,12 +15,14 @@ import java.util.stream.Collectors;
 
 public class EmotionCardConverter {
 
-    public static EmotionCard toEmotionCard(Diary diary, DiaryResponseDto.EmotionAnalysis emotionAnalysis) {
+    public static EmotionCard toEmotionCard(Diary diary, DiaryResponseDto.EmotionAnalysis emotionAnalysis, ImageFile originalImageFile, String cardImageURL) {
         return EmotionCard.builder()
                 .diary(diary)
                 .emotion(emotionAnalysis.getMainEmotion())
                 .phrase(emotionAnalysis.getPhrase())
                 .source(emotionAnalysis.getSource())
+                .originalImage(originalImageFile)
+                .cardImage(cardImageURL)
                 .build();
     }
 
@@ -28,7 +32,7 @@ public class EmotionCardConverter {
                 .hashtags(emotionCard.getHashtags().stream()
                     .map(Hashtag::getTagName)
                     .collect(Collectors.toList()))
-                .url(emotionCard.getCardImage().getUrl())
+                .url(emotionCard.getCardImage())
                 .build();
     }
 

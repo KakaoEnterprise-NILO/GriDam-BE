@@ -2,6 +2,7 @@ package nilo.gridam.domain.diary.service;
 
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
+import nilo.gridam.domain.diary.entity.Diary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,9 +14,11 @@ import java.util.UUID;
 @Service
 public interface DiaryService {
 
-    DiaryResponseDto.CreateDiary createDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
-
     public DiaryResponseDto.GetDiary getDiary(UUID userId, LocalDate date);
 
+    DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
+
+    DiaryResponseDto.CreateDiary generateCard(Diary diary);
+  
     public List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
 }

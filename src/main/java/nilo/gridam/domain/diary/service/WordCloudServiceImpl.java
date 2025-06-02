@@ -1,8 +1,9 @@
-package nilo.gridam.domain.user.service;
+package nilo.gridam.domain.diary.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.user.dto.WordCloudResponseDTO;
+import nilo.gridam.domain.diary.dto.WordCloudResponseDTO;
+import nilo.gridam.domain.user.service.UserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

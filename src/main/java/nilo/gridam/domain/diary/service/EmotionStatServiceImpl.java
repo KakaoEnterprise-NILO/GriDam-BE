@@ -1,12 +1,12 @@
-package nilo.gridam.domain.user.service;
+package nilo.gridam.domain.diary.service;
 
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.enums.Emotion;
-import nilo.gridam.domain.user.converter.EmotionStatConverter;
-import nilo.gridam.domain.user.dto.EmotionStatRequestDto;
-import nilo.gridam.domain.user.dto.EmotionStatResponseDto;
-import nilo.gridam.domain.user.entity.EmotionStat;
-import nilo.gridam.domain.user.repository.EmotionStatRepository;
+import nilo.gridam.domain.diary.converter.EmotionStatConverter;
+import nilo.gridam.domain.diary.dto.EmotionStatRequestDto;
+import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.entity.EmotionStat;
+import nilo.gridam.domain.diary.repository.EmotionStatRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;

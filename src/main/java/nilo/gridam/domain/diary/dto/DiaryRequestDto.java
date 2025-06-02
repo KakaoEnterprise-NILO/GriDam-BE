@@ -26,4 +26,24 @@ public class DiaryRequestDto {
         @Size(max = 1000)
         private String content;
     }
+
+    @Schema(description = "오버레이 요청 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class OverlayRequest {
+
+        @Schema(example = "오버레이 이미지 URL")
+        @NotEmpty
+        private String imageUrl;
+
+        @Schema(example = "이미지 위에 표시할 문구")
+        @NotEmpty
+        @Size(max = 100)
+        private String phrase;
+
+        @Schema(example = "문구 출처")
+        private String source;
+    }
 } 

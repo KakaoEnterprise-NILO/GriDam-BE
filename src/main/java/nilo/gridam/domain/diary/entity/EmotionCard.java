@@ -35,9 +35,8 @@ public class EmotionCard extends BaseEntity {
     @JoinColumn(name = "original_image_id", nullable = false)
     private ImageFile originalImage;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "card_image_id", nullable = false)
-    private ImageFile cardImage;
+    @Column(name = "card_image", nullable = false, length = 255)
+    private String cardImage;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "emotion", nullable = false)
