@@ -51,7 +51,7 @@ public class CommentServiceImpl implements CommentService {
 
         // 댓글 작성 시 알림 생성
         notificationService.createNotificationForUser(NoticeType.COMMENT, comment.getId(), "댓글 작성",
-                comment.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, feed.getUser().getId());
+                comment.getContent(), feed.getEmotionCard().getCardImageUrl(), userId, feed.getUser().getId());
 
         return comment;
     }

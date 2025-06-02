@@ -54,4 +54,27 @@ public class ImageService {
         return imageFileRepository.findRandomImageByKeyword(keyword)
                 .orElse(null);
     }
+
+    public void deleteImageByUrl(String imageUrl) {
+        String[] parts = imageUrl.replaceFirst("https?://", "").split("/");
+
+        System.out.println("Image URL parts: " + String.join(", ", parts));
+        for (String part : parts) {
+            System.out.println("Part: " + part);
+        }
+
+        String bucketName = parts[3];
+
+        // fileName은 4번 인덱스부터 끝까지 합침
+        StringBuilder fileNameBuilder = new StringBuilder();
+        for (int i = 4; i < parts.length; i++) {
+            fileNameBuilder.append(parts[i]);
+            if (i != parts.length - 1) {
+                fileNameBuilder.append("/");
+            }
+        }
+        String fileName = fileNameBuilder.toString();
+
+        kakaoStorageManager.deleteObject(bucketName, fileName);
+    }
 }

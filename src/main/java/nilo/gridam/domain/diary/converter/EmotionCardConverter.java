@@ -22,7 +22,7 @@ public class EmotionCardConverter {
                 .phrase(emotionAnalysis.getPhrase())
                 .source(emotionAnalysis.getSource())
                 .originalImage(originalImageFile)
-                .cardImage(cardImageURL)
+                .cardImageUrl(cardImageURL)
                 .build();
     }
 
@@ -32,7 +32,7 @@ public class EmotionCardConverter {
                 .hashtags(emotionCard.getHashtags().stream()
                     .map(Hashtag::getTagName)
                     .collect(Collectors.toList()))
-                .url(emotionCard.getCardImage())
+                .url(emotionCard.getCardImageUrl())
                 .build();
     }
 
@@ -53,7 +53,7 @@ public class EmotionCardConverter {
 
     private static EmotionCardResponseDto.EmotionCardList.CardInfo toCardInfo(EmotionCard emotionCard) {
         return EmotionCardResponseDto.EmotionCardList.CardInfo.builder()
-                .cardImageUrl(emotionCard.getCardImage().getUrl())
+                .cardImageUrl(emotionCard.getCardImageUrl())
                 .emotionCardId(emotionCard.getId())
                 .emotion(emotionCard.getEmotion())
                 .createdAt(emotionCard.getCreatedAt().toLocalDate())
@@ -63,7 +63,7 @@ public class EmotionCardConverter {
     public static EmotionCardResponseDto.getEmotionCardImage toEmotionCardImageResponseDto(EmotionCard emotionCard) {
         return EmotionCardResponseDto.getEmotionCardImage.builder()
                 .emotionCardId(emotionCard.getId())
-                .imageUrl(emotionCard.getCardImage().getUrl())
+                .imageUrl(emotionCard.getCardImageUrl())
                 .build();
     }
 }

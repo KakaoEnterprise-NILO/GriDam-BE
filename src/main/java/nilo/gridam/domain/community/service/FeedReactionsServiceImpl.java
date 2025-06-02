@@ -51,7 +51,7 @@ public class FeedReactionsServiceImpl implements FeedReactionsService {
 
         // 리액션 생성 시 알림 생성
         notificationService.createNotificationForUser(NoticeType.REACTION, feed.getId(), newReaction.getReactionType().getValue(),
-                feed.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, feed.getUser().getId());
+                feed.getContent(), feed.getEmotionCard().getCardImageUrl(), userId, feed.getUser().getId());
 
         return newReaction;
     }

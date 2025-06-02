@@ -3,7 +3,6 @@ package nilo.gridam.domain.community.service;
 import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.community.code.CommunityErrorStatus;
 import nilo.gridam.domain.community.converter.CommentLikesConverter;
-import nilo.gridam.domain.community.dto.CommentLikesRequestDto;
 import nilo.gridam.domain.community.entity.CommentLikes;
 import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.repository.FeedRepository;
@@ -53,7 +52,7 @@ public class CommentLikesServiceImpl implements CommentLikesService {
 
         // 댓글 좋아요 시 알림 생성
         notificationService.createNotificationForUser(NoticeType.COMMENT_LIKE, comment.getId(), "댓글 좋아요",
-                comment.getContent(), feed.getEmotionCard().getCardImage().getUrl(), userId, comment.getUser().getId());
+                comment.getContent(), feed.getEmotionCard().getCardImageUrl(), userId, comment.getUser().getId());
 
         return commentLike;
     }

@@ -51,7 +51,7 @@ public class FeedServiceImpl implements FeedService {
 
         // 피드 업로드 시 알림 생성
         notificationService.createNotificationForFollowers(NoticeType.FEED, feed.getId(),
-                "피드 업로드", feed.getContent(), emotionCard.getCardImage().getUrl(), userId);
+                "피드 업로드", feed.getContent(), emotionCard.getCardImageUrl(), userId);
 
         return feed;
     }

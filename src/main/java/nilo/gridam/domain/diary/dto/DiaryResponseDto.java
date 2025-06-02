@@ -69,6 +69,7 @@ public class DiaryResponseDto {
         private String title;
         private String content;
         private String imageUrl;
+        private UUID diaryId;
     }
   
     @Schema(description = "일기 리스트 조회(개별 일기) DTO")

@@ -16,6 +16,7 @@ import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.diary.repository.HashtagRepository;
 import nilo.gridam.domain.image.entity.ImageFile;
+import nilo.gridam.domain.image.repository.ImageFileRepository;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionStatConverter;
@@ -37,6 +38,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -58,8 +60,40 @@ public class DiaryServiceImpl implements DiaryService {
     @Override
     @Transactional
     public DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException {
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        Diary newDiary = saveDiary(request, user, image);
+
+        return DiaryConverter.toWriteDiaryDto(newDiary);
+    }
+
+    @Override
+    @Transactional
+    public DiaryResponseDto.WriteDiary rewriteDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image, UUID diaryId) throws IOException {
+        // 기존 일기/카드/해시태그 삭제 후 새로 생성
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 기존 Diary 조회 및 삭제
+        Diary existingDiary = diaryRepository.findById(diaryId).
+                orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        if(existingDiary.getImageUrl() != null){
+            imageService.deleteImageByUrl(existingDiary.getImageUrl()); // 일기 이미지 삭제
+        }
+
+        imageService.deleteImageByUrl(existingDiary.getEmotionCard().getCardImageUrl()); // 감정 카드 이미지 삭제
+
+        diaryRepository.delete(existingDiary); // Cascade로 연관 엔티티도 삭제됨
+
+        Diary newDiary = saveDiary(request, user, image);
+
+        return DiaryConverter.toWriteDiaryDto(newDiary);
+    }
+
+    private Diary saveDiary(DiaryRequestDto.CreateDiary request, User user, MultipartFile image) throws IOException {
 
         Diary diary = DiaryConverter.toDiary(request, user);
 
@@ -68,14 +102,12 @@ public class DiaryServiceImpl implements DiaryService {
             diary.setImageUrl(diaryImageUrl);
         }
 
-        diaryRepository.save(diary);
-
-        return DiaryConverter.toWriteDiaryDto(diary);
+        return diaryRepository.save(diary);
     }
 
     @Override
     @Transactional
-    public DiaryResponseDto.CreateDiary generateCard(Diary diary) {
+    public void generateCard(Diary diary) {
         DiaryRequestDto.CreateDiary request = DiaryConverter.toCreateDiaryRequestDto(diary);
         UUID userId = diary.getUser().getId();
 
@@ -102,8 +134,6 @@ public class DiaryServiceImpl implements DiaryService {
             Hashtag newHashtag = HashtagConverter.toHashtag(emotionCard, hashtag);
             hashtagRepository.save(newHashtag);
         }
-
-        return DiaryConverter.toCreateDiaryDto(diary, emotionAnalysis);
     }
 
     private DiaryResponseDto.EmotionAnalysis emotionAnalysis(DiaryRequestDto.CreateDiary request) {
@@ -193,5 +223,27 @@ public class DiaryServiceImpl implements DiaryService {
         return diaries.stream()
                 .map(DiaryConverter::toGetDiaryListItemDto)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public String deleteDiary(UUID diaryId, UUID userId) {
+
+        Diary diary = diaryRepository.findById(diaryId)
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        if (!diary.getUser().getId().equals(userId)) {
+            throw new RestApiException(DiaryErrorStatus.UNAUTHORIZED_DIARY);
+        }
+
+        if(diary.getImageUrl() != null){
+            imageService.deleteImageByUrl(diary.getImageUrl()); // 일기 이미지 삭제
+        }
+
+        imageService.deleteImageByUrl(diary.getEmotionCard().getCardImageUrl()); // 감정 카드 이미지 삭제
+
+        diaryRepository.delete(diary); // 일기 삭제
+
+        return "일기가 정상적으로 삭제되었습니다.";
     }
 }
