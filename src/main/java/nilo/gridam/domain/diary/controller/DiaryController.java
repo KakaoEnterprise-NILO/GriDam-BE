@@ -36,6 +36,16 @@ public class DiaryController {
         return ApiResponse.onSuccess(diaryService.writeDiary(request, userId, image));
     }
 
+    @Operation(summary = "카드 재생성 API", description = "기존에 저장한 일기 및 카드를 삭제 후 재생성하는 API 입니다.")
+    @PatchMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
+    public ApiResponse<DiaryResponseDto.WriteDiary> regenerateCard(
+            @RequestPart(value = "image", required = false) MultipartFile image,
+            @RequestParam("diaryId") UUID diaryId,
+            @RequestPart @Valid DiaryRequestDto.CreateDiary request) throws IOException {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(diaryService.rewriteDiary(request, userId, image, diaryId));
+    }
+
     @Operation(summary = "일기 조회 API", description = "지정한 날짜에 해당하는 일기를 조회합니다.")
     @GetMapping
     public ApiResponse<DiaryResponseDto.GetDiary> getDiary(

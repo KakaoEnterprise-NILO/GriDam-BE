@@ -29,7 +29,7 @@ public class Diary extends BaseEntity {
     @Column(name = "image_url", length = 512)
     private String imageUrl;
 
-    @OneToOne(mappedBy = "diary", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "diary", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private EmotionCard emotionCard;
 
     @Column(name = "title", length = 50, nullable = false)
