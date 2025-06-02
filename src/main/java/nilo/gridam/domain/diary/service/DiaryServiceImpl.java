@@ -16,6 +16,7 @@ import nilo.gridam.domain.diary.repository.DiaryRepository;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.diary.repository.HashtagRepository;
 import nilo.gridam.domain.image.entity.ImageFile;
+import nilo.gridam.domain.image.repository.ImageFileRepository;
 import nilo.gridam.domain.image.service.ImageService;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionStatConverter;
@@ -37,6 +38,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -77,6 +79,13 @@ public class DiaryServiceImpl implements DiaryService {
         // 기존 Diary 조회 및 삭제
         Diary existingDiary = diaryRepository.findById(diaryId).
                 orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        imageService.deleteImageByUrl(existingDiary.getImageUrl()); // 이미지 삭제
+
+        EmotionCard existEmotionCard = emotionCardRepository.findByDiaryId(diaryId)
+                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
+
+        imageService.deleteImageByUrl(existEmotionCard.getCardImageUrl()); // 감정 카드 이미지 삭제
 
         diaryRepository.delete(existingDiary); // Cascade로 연관 엔티티도 삭제됨
 

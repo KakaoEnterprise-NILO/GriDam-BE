@@ -54,4 +54,15 @@ public class ImageService {
         return imageFileRepository.findRandomImageByKeyword(keyword)
                 .orElse(null);
     }
+
+    public void deleteImageByUrl(String imageUrl) {
+        // 프로토콜 제거 후 split
+        String[] parts = imageUrl.replaceFirst("https?://", "").split("/");
+
+        // parts[3]이 bucketName, parts[4]가 fileName
+        String bucketName = parts[3];
+        String fileName = parts[4];
+
+        kakaoStorageManager.deleteObject(bucketName, fileName);
+    }
 }
