@@ -80,12 +80,11 @@ public class DiaryServiceImpl implements DiaryService {
         Diary existingDiary = diaryRepository.findById(diaryId).
                 orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
 
-        imageService.deleteImageByUrl(existingDiary.getImageUrl()); // 이미지 삭제
+        if(existingDiary.getImageUrl() != null){
+            imageService.deleteImageByUrl(existingDiary.getImageUrl()); // 일기 이미지 삭제
+        }
 
-        EmotionCard existEmotionCard = emotionCardRepository.findByDiaryId(diaryId)
-                .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
-
-        imageService.deleteImageByUrl(existEmotionCard.getCardImageUrl()); // 감정 카드 이미지 삭제
+        imageService.deleteImageByUrl(existingDiary.getEmotionCard().getCardImageUrl()); // 감정 카드 이미지 삭제
 
         diaryRepository.delete(existingDiary); // Cascade로 연관 엔티티도 삭제됨
 
@@ -224,5 +223,27 @@ public class DiaryServiceImpl implements DiaryService {
         return diaries.stream()
                 .map(DiaryConverter::toGetDiaryListItemDto)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public String deleteDiary(UUID diaryId, UUID userId) {
+
+        Diary diary = diaryRepository.findById(diaryId)
+                .orElseThrow(() -> new RestApiException(DiaryErrorStatus.DIARY_NOT_FOUND));
+
+        if (!diary.getUser().getId().equals(userId)) {
+            throw new RestApiException(DiaryErrorStatus.UNAUTHORIZED_DIARY);
+        }
+
+        if(diary.getImageUrl() != null){
+            imageService.deleteImageByUrl(diary.getImageUrl()); // 일기 이미지 삭제
+        }
+
+        imageService.deleteImageByUrl(diary.getEmotionCard().getCardImageUrl()); // 감정 카드 이미지 삭제
+
+        diaryRepository.delete(diary); // 일기 삭제
+
+        return "일기가 정상적으로 삭제되었습니다.";
     }
 }

@@ -14,7 +14,7 @@ import java.util.UUID;
 @Service
 public interface DiaryService {
 
-    public DiaryResponseDto.GetDiary getDiary(UUID userId, LocalDate date);
+    DiaryResponseDto.GetDiary getDiary(UUID userId, LocalDate date);
 
     DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
 
@@ -22,5 +22,7 @@ public interface DiaryService {
 
     void generateCard(Diary diary);
   
-    public List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
+    List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
+
+    String deleteDiary(UUID diaryId, UUID userId);
 }

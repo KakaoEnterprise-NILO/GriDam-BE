@@ -60,4 +60,11 @@ public class DiaryController {
         UUID userId = securityUtil.getCurrentUserId();
         return ApiResponse.onSuccess(diaryService.getDiaryList(userId));
     }
+
+    @Operation(summary = "일기 삭제 API", description = "일기를 삭제하는 API 입니다.(연관된 감성 카드 및 해시태그도 함께 삭제됩니다.)")
+    @DeleteMapping("/{diaryId}")
+    public ApiResponse<String> deleteDiary(@PathVariable UUID diaryId) {
+        UUID userId = securityUtil.getCurrentUserId();
+        return ApiResponse.onSuccess(diaryService.deleteDiary(diaryId, userId));
+    }
 }
