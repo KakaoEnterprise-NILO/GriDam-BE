@@ -99,7 +99,7 @@ public class DiaryServiceImpl implements DiaryService {
 
     @Override
     @Transactional
-    public DiaryResponseDto.CreateDiary generateCard(Diary diary) {
+    public void generateCard(Diary diary) {
         DiaryRequestDto.CreateDiary request = DiaryConverter.toCreateDiaryRequestDto(diary);
         UUID userId = diary.getUser().getId();
 
@@ -126,8 +126,6 @@ public class DiaryServiceImpl implements DiaryService {
             Hashtag newHashtag = HashtagConverter.toHashtag(emotionCard, hashtag);
             hashtagRepository.save(newHashtag);
         }
-
-        return DiaryConverter.toCreateDiaryDto(diary, emotionAnalysis);
     }
 
     private DiaryResponseDto.EmotionAnalysis emotionAnalysis(DiaryRequestDto.CreateDiary request) {

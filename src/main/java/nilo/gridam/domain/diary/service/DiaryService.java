@@ -20,7 +20,7 @@ public interface DiaryService {
 
     DiaryResponseDto.WriteDiary rewriteDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image, UUID diaryId) throws IOException;
 
-    DiaryResponseDto.CreateDiary generateCard(Diary diary);
+    void generateCard(Diary diary);
   
     public List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
 }
