@@ -52,7 +52,7 @@ public class EmotionCardServiceImpl implements EmotionCardService {
         UUID diaryId = diary.getId();
         EmotionCard emotionCard = emotionCardRepository.findByDiaryId(diaryId)
                 .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
-        return emotionCard.getCardImage();
+        return emotionCard.getCardImageUrl();
     }
   
     @Transactional(readOnly = true)
