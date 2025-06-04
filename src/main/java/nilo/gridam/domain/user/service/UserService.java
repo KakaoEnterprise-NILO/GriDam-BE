@@ -5,15 +5,10 @@ import nilo.gridam.domain.user.dto.UserResponseDto;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 public interface UserService {
-
-    UserResponseDto.Follow follow(UUID userId, UUID targetId);
-
-    String unfollow(UUID userId, UUID targetId);
-
-    UserResponseDto.FollowList getFollowList(UUID userId, Long cursor, int size);
 
     UserResponseDto.UpdateProfileImage updateProfileImage(UUID userId, MultipartFile image) throws IOException;
 
@@ -22,4 +17,8 @@ public interface UserService {
     UserResponseDto.UpdatePassword updatePassword(UUID userId, UserRequestDto.UpdatePassword request);
 
     UserResponseDto.MyPage getMyPage(UUID userId);
+
+    List<UUID> getAllUserIds();
+
+    UserResponseDto.Profile getProfile(UUID userId);
 }

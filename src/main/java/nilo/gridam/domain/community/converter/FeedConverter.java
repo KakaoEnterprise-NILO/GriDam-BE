@@ -22,6 +22,15 @@ public class FeedConverter {
                 .user(user)
                 .emotionCard(emotionCard)
                 .content(request.getContent())
+                .isPublic(request.isPublic())
+                .build();
+    }
+
+    public static FeedResponseDto.UpdateFeedPublicStatus toUpdatePublicStatusDto(Feed feed) {
+        return FeedResponseDto.UpdateFeedPublicStatus.builder()
+                .id(feed.getId())
+                .isPublic(feed.isPublic())
+                .updatedAt(feed.getUpdatedAt())
                 .build();
     }
 
@@ -32,6 +41,7 @@ public class FeedConverter {
                 .content(feed.getContent())
                 .userId(feed.getUser().getId())
                 .emotionCardId(feed.getEmotionCard().getId())
+                .isPublic(feed.isPublic())
                 .createdAt(feed.getCreatedAt())
                 .updatedAt(feed.getUpdatedAt())
                 .build();
@@ -56,4 +66,5 @@ public class FeedConverter {
                 .feedList(feedDtoList)
                 .build();
     }
+
 }

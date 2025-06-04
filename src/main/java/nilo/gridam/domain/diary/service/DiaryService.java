@@ -2,25 +2,27 @@ package nilo.gridam.domain.diary.service;
 
 import nilo.gridam.domain.diary.dto.DiaryRequestDto;
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
+import nilo.gridam.domain.diary.entity.Diary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Service
 public interface DiaryService {
 
-    DiaryResponseDto.CreateDiary createDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
+    DiaryResponseDto.GetDiary getDiary(UUID userId, LocalDate date);
 
-/*
-    void deleteDiary(UUID diaryId);
+    DiaryResponseDto.WriteDiary writeDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image) throws IOException;
 
-    DiaryResponseDto.detailResponse updateDiary(UUID diaryId, DiaryRequestDto.Write request);
+    DiaryResponseDto.WriteDiary rewriteDiary(DiaryRequestDto.CreateDiary request, UUID userId, MultipartFile image, UUID diaryId) throws IOException;
 
-    DiaryResponseDto.detailResponse getDiary(UUID diaryId);
+    void generateCard(Diary diary);
+  
+    List<DiaryResponseDto.GetDiaryListItem> getDiaryList(UUID userId);
 
-    DiaryResponseDto.ListResponse getDiaryListByChild(UUID childId, Pageable pageable);
-
-    List<DiaryResponseDto.detailResponse> getRecentDiaries();*/
+    String deleteDiary(UUID diaryId, UUID userId);
 }

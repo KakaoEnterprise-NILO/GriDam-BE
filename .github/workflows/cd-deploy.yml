@@ -1,0 +1,23 @@
+name: CD PIPELINE Deploy to Kubernetes
+
+on:
+  repository_dispatch:
+    types: [trigger-cd]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG_BASE64 }}" | base64 -d > ~/.kube/config
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/gridam-deployment.yaml
+          kubectl rollout restart deployment gridam-deployment

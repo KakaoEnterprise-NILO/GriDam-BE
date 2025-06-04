@@ -16,6 +16,7 @@ public enum NoticeErrorStatus implements ApiErrorCodeInterface {
     NO_NOTIFICATION_HISTORY(HttpStatus.NO_CONTENT, "NOTICE4003", "보관 기간이 지난 알림입니다."),
     EMPTY_NOTIFICATION_LIST(HttpStatus.NO_CONTENT, "NOTICE4004", "알림 내역이 없습니다"),
     UNSAVED_SETTINGS(HttpStatus.BAD_REQUEST, "NOTICE4005", "저장되지 않은 설정입니다."),
+    INVALID_NOTICE_TYPE(HttpStatus.BAD_REQUEST, "NOTICE4006", "잘못된 알림 타입입니다."),
     ;
 
     private final HttpStatus httpStatus;

@@ -26,9 +26,11 @@ public class Diary extends BaseEntity {
     @JoinColumn(name = "user_id", columnDefinition = "BINARY(16)", nullable = false)
     private User user;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "image_id")
-    private ImageFile imageFile;
+    @Column(name = "image_url", length = 512)
+    private String imageUrl;
+
+    @OneToOne(mappedBy = "diary", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private EmotionCard emotionCard;
 
     @Column(name = "title", length = 50, nullable = false)
     private String title;

@@ -59,56 +59,6 @@ public class UserConverter {
                 .build();
     }
 
-    public static Follow toFollow(User user, User target) {
-        return Follow.builder()
-                .user(user)
-                .target(target)
-                .build();
-    }
-
-    public static UserResponseDto.Follow toFollowDto(Long followId, User target) {
-        return UserResponseDto.Follow.builder()
-                .followId(followId)
-                .targetName(target.getNickname())
-                .build();
-    }
-
-    public static UserResponseDto.FollowList.Profile toProfileDto(User user, int followerCount, int followingCount) {
-        return UserResponseDto.FollowList.Profile.builder()
-                .profileImgUrl(user.getProfileImageUrl())
-                .userName(user.getNickname())
-                .followerCount(followerCount)
-                .followingCount(followingCount)
-                .build();
-    }
-
-    public static List<UserResponseDto.FollowList.FollowInfo> toFollowInfoListDto(Slice<Follow> follows) {
-        return follows.getContent().stream()
-                .map(UserConverter::toFollowInfo)
-                .toList();
-    }
-
-    private static UserResponseDto.FollowList.FollowInfo toFollowInfo(Follow follow) {
-        return UserResponseDto.FollowList.FollowInfo.builder()
-                .userId(follow.getTarget().getId())
-                .profileImgUrl(follow.getTarget().getProfileImageUrl())
-                .userName(follow.getTarget().getNickname())
-                .build();
-    }
-
-    public static UserResponseDto.FollowList toFollowListDto(
-            UserResponseDto.FollowList.Profile profile,
-            List<UserResponseDto.FollowList.FollowInfo> followList,
-            Long nextCursor,
-            boolean hasNext) {
-        return UserResponseDto.FollowList.builder()
-                .profile(profile)
-                .followList(followList)
-                .nextCursor(nextCursor)
-                .hasNext(hasNext)
-                .build();
-    }
-
     public static UserResponseDto.UpdateProfileImage toUpdateProfileImageDto(User user) {
         return UserResponseDto.UpdateProfileImage.builder()
                 .userId(user.getId())
@@ -137,6 +87,18 @@ public class UserConverter {
                 .userName(user.getNickname())
                 .createdAt(LocalDate.from(user.getCreatedAt()))
                 .diaryCount(diaryCount)
+                .followerCount(followerCount)
+                .build();
+    }
+
+    public static UserResponseDto.Profile toProfileDto(User user, int diaryCount, int followingCount, int followerCount) {
+        return UserResponseDto.Profile.builder()
+                .userId(user.getId())
+                .profileImgUrl(user.getProfileImageUrl())
+                .userName(user.getNickname())
+                .introduction(user.getIntroduction())
+                .diaryCount(diaryCount)
+                .followingCount(followingCount)
                 .followerCount(followerCount)
                 .build();
     }

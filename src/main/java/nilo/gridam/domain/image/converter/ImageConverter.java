@@ -16,9 +16,9 @@ public class ImageConverter {
                 .build();
     }
 
-    public static ImageResponseDto.ImageUpload toUploadDto(ImageFile imageFile) {
+    public static ImageResponseDto.ImageUpload toUploadDto(String imageUrl) {
         return ImageResponseDto.ImageUpload.builder()
-                .id(imageFile.getId())
+                .imageUrl(imageUrl)
                 .build();
     }
 
