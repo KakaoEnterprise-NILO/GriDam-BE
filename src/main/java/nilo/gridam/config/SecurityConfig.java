@@ -39,7 +39,7 @@ public class SecurityConfig {
             "/api/analysis/**",
             "/api/emotion-stat/**",
             "/api/word-cloud/**", // FastAPI 결과를 받는 경로 전체 허용 TODO: 추후 삭제
-            "/image/save" // 크롤링 접근 허용
+            "/api/image/save" // 크롤링 접근 허용
     };
 
     @Bean
