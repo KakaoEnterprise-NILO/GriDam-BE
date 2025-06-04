@@ -4,7 +4,7 @@ spring:
     import: optional:application-secret.yml
 
   profiles:
-    active: local
+    active: dev
 
   datasource:
     url: ${mysql.url}
@@ -36,6 +36,14 @@ spring:
       enabled: true
       max-file-size: 10MB
       max-request-size: 10MB
+
+  kafka:
+    bootstrap-servers: 129.154.60.214:9092
+    consumer:
+      group-id: emotion-analyzer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
   security:
     oauth2:
