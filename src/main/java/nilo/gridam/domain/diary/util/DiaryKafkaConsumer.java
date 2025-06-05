@@ -25,7 +25,7 @@ public class DiaryKafkaConsumer {
     private final DiaryRepository diaryRepository;
     private final DiaryService diaryService;
 
-    @KafkaListener(topics = "mysqlserver_v2.gridam.diary", groupId = "diary-consumer-group")
+    @KafkaListener(topics = "mysqlserver_v3.gridam.diary", groupId = "diary-consumer-group")
     public void consume(String message) {
         try {
             log.info("📦 Kafka 수신 메시지 원문: {}", message);
