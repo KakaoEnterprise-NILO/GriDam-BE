@@ -81,5 +81,21 @@ public class EmotionCardResponseDto {
         private String cardImageUrl;
         private Long emotionCardId;
         private Emotion emotion;
+        //통계 포함
+        private List<Map<String, Double>> emotions;
+    }
+
+    @Schema(description = "감정 카드 이미지 조회 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class EmotionCardImageInfo {
+
+        private String cardImageUrl;
+        private Long emotionCardId;
+        private Emotion emotion;
+        //통계 포함
+        private List<Map<String, Double>> emotions;
     }
 }
