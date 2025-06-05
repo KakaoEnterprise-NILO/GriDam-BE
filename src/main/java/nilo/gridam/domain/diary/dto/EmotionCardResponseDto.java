@@ -70,4 +70,16 @@ public class EmotionCardResponseDto {
         private String imageUrl;
 
     }
+
+    @Schema(description = "감정 카드 정보 DTO")
+    @Getter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class EmotionCardInfo {
+
+        private String cardImageUrl;
+        private Long emotionCardId;
+        private Emotion emotion;
+    }
 }

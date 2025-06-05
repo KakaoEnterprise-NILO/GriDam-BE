@@ -66,4 +66,12 @@ public class EmotionCardConverter {
                 .imageUrl(emotionCard.getCardImageUrl())
                 .build();
     }
+
+    public static EmotionCardResponseDto.EmotionCardInfo toEmotionCardInfo(EmotionCard emotionCard) {
+        return EmotionCardResponseDto.EmotionCardInfo.builder()
+                .cardImageUrl(emotionCard.getCardImageUrl())
+                .emotionCardId(emotionCard.getId())
+                .emotion(emotionCard.getEmotion())
+                .build();
+    }
 }

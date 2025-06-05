@@ -47,11 +47,12 @@ public class EmotionCardServiceImpl implements EmotionCardService {
 
     @Override
     @Transactional
-    public String getEmotionCardImage(UUID diaryId) {
+    public EmotionCardResponseDto.EmotionCardInfo getEmotionCardInfo(UUID diaryId) {
         // 감정 카드의 이미지 URL을 반환
         EmotionCard emotionCard = emotionCardRepository.findByDiaryId(diaryId)
                 .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
-        return emotionCard.getCardImageUrl();
+
+        return EmotionCardConverter.toEmotionCardInfo(emotionCard);
     }
   
     @Transactional(readOnly = true)

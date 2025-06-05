@@ -54,10 +54,10 @@ public class EmotionCardController {
 
     @GetMapping("/card-image")
     @Operation(summary = "감정 카드 이미지 조회 API", description = "감정 카드의 이미지를 조회합니다.")
-    public ApiResponse<String> getEmotionCardImage(
+    public ApiResponse<EmotionCardResponseDto.EmotionCardInfo> getEmotionCardImage(
             @RequestParam UUID diaryId
     ) {
-        return ApiResponse.onSuccess(emotionCardService.getEmotionCardImage(diaryId));
+        return ApiResponse.onSuccess(emotionCardService.getEmotionCardInfo(diaryId));
     }
 
     @GetMapping("/download")

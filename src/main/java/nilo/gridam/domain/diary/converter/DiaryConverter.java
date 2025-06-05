@@ -70,6 +70,7 @@ public class DiaryConverter {
     }
     public static DiaryResponseDto.GetDiaryListItem toGetDiaryListItemDto(Diary diary) {
         return DiaryResponseDto.GetDiaryListItem.builder()
+                .diaryId(diary.getId())
                 .title(diary.getTitle())
                 .content(diary.getContent())
                 .date(diary.getCreatedAt().toLocalDate())
