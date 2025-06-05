@@ -12,7 +12,7 @@ public interface EmotionCardService {
 
     EmotionCardResponseDto.getEmotionCard getEmotionCard(LocalDate date);
 
-    String getEmotionCardImage(Diary diary);
+    String getEmotionCardImage(UUID diaryId);
 
     EmotionCardResponseDto.EmotionCardList getEmotionCardList(UUID userId, Long cursor, int size, boolean isMyCard);
 
