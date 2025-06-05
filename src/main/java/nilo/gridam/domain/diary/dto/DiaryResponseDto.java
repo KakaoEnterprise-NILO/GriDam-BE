@@ -78,6 +78,7 @@ public class DiaryResponseDto {
     @AllArgsConstructor
     @Builder 
     public static class GetDiaryListItem {
+        private UUID diaryId;
         private String title;
         private String content;
         private LocalDate date;
