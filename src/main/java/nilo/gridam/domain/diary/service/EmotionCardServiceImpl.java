@@ -4,9 +4,11 @@ import lombok.RequiredArgsConstructor;
 import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
+import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
+import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.diary.entity.EmotionStat;
 import nilo.gridam.domain.diary.repository.EmotionStatRepository;
@@ -16,8 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -48,11 +50,22 @@ public class EmotionCardServiceImpl implements EmotionCardService {
     @Override
     @Transactional
     public EmotionCardResponseDto.EmotionCardInfo getEmotionCardInfo(UUID diaryId) {
-        // 감정 카드의 이미지 URL을 반환
         EmotionCard emotionCard = emotionCardRepository.findByDiaryId(diaryId)
                 .orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_CARD_NOT_FOUND));
 
-        return EmotionCardConverter.toEmotionCardInfo(emotionCard);
+        EmotionStat emotionStat = emotionStatRepository.findByUserIdAndDate(
+                emotionCard.getDiary().getUser().getId(),
+                emotionCard.getDiary().getCreatedAt().toLocalDate()
+        ).orElseThrow(() -> new RestApiException(EmotionCardErrorStatus.EMOTION_STAT_NOT_FOUND));
+
+        List<Map<String, Double>> emotions = new ArrayList<>();
+        for (Map.Entry<Emotion, Double> entry : emotionStat.getEmotion().entrySet()) {
+            Map<String, Double> map = new HashMap<>();
+            map.put(entry.getKey().name(), entry.getValue());
+            emotions.add(map);
+        }
+
+        return EmotionCardConverter.toEmotionCardImageInfo(emotionCard, emotions);
     }
   
     @Transactional(readOnly = true)
