@@ -10,6 +10,9 @@ import nilo.gridam.domain.community.entity.Feed;
 import nilo.gridam.domain.community.service.FeedService;
 import nilo.gridam.global.auth.util.SecurityUtil;
 import nilo.gridam.global.base.ApiResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -78,5 +81,27 @@ public class FeedController{
 
         Feed updatedFeed = feedService.updateFeedPublicStatus(feedId, userId, request);
         return ApiResponse.onSuccess(FeedConverter.toUpdatePublicStatusDto(updatedFeed));
+    }
+
+    @GetMapping("/following")
+    @Operation(summary = "팔로우한 유저들의 피드 조회 API", description = "팔로우한 유저들의 공개 피드를 시간순으로 조회하는 API 입니다.")
+    public ApiResponse<FeedResponseDto.GetFeedList> getFollowingFeeds(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        UUID userId = securityUtil.getCurrentUserId();
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        Page<Feed> feeds = feedService.getFollowingFeeds(userId, pageRequest);
+        
+        List<FeedResponseDto.GetFeed> feedDtos = feeds.getContent().stream()
+                .map(FeedConverter::toGetFeedDto)
+                .toList();
+
+        FeedResponseDto.GetFeedList response = FeedResponseDto.GetFeedList.builder()
+                .userId(userId)
+                .feedList(feedDtos)
+                .build();
+
+        return ApiResponse.onSuccess(response);
     }
 }
