@@ -5,8 +5,10 @@ import nilo.gridam.domain.diary.code.EmotionCardErrorStatus;
 import nilo.gridam.domain.diary.converter.EmotionCardConverter;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
 import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.dto.HashtagDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
+import nilo.gridam.domain.diary.entity.Hashtag;
 import nilo.gridam.domain.diary.repository.EmotionCardRepository;
 import nilo.gridam.domain.enums.Emotion;
 import nilo.gridam.domain.user.code.UserErrorStatus;
@@ -65,7 +67,11 @@ public class EmotionCardServiceImpl implements EmotionCardService {
             emotions.add(map);
         }
 
-        return EmotionCardConverter.toEmotionCardImageInfo(emotionCard, emotions);
+        List<HashtagDto> hashtagDtos = emotionCard.getHashtags().stream()
+                .map(hashtag -> new HashtagDto(hashtag.getTagName()))
+                .toList();
+
+        return EmotionCardConverter.toEmotionCardImageInfo(emotionCard, emotions, hashtagDtos);
     }
   
     @Transactional(readOnly = true)

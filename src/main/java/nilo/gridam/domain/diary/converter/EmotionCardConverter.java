@@ -2,7 +2,7 @@ package nilo.gridam.domain.diary.converter;
 
 import nilo.gridam.domain.diary.dto.DiaryResponseDto;
 import nilo.gridam.domain.diary.dto.EmotionCardResponseDto;
-import nilo.gridam.domain.diary.dto.EmotionStatResponseDto;
+import nilo.gridam.domain.diary.dto.HashtagDto;
 import nilo.gridam.domain.diary.entity.Diary;
 import nilo.gridam.domain.diary.entity.EmotionCard;
 import nilo.gridam.domain.image.entity.ImageFile;
@@ -77,12 +77,13 @@ public class EmotionCardConverter {
                 .build();
     }
 
-    public static EmotionCardResponseDto.EmotionCardInfo toEmotionCardImageInfo(EmotionCard emotionCard, List<Map<String, Double>> emotions) {
+    public static EmotionCardResponseDto.EmotionCardInfo toEmotionCardImageInfo(EmotionCard emotionCard, List<Map<String, Double>> emotions, List<HashtagDto> hashtags) {
         return EmotionCardResponseDto.EmotionCardInfo.builder()
                 .cardImageUrl(emotionCard.getCardImageUrl())
                 .emotionCardId(emotionCard.getId())
                 .emotion(emotionCard.getEmotion())
                 .emotions(emotions)
+                .hashtags(hashtags)
                 .build();
     }
 }
