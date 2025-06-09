@@ -30,10 +30,25 @@ public class EmotionStatConverter {
                 .build();
     }
 
+    /*
     public static EmotionStatRequestDto toEmotionStatRequestDto(DiaryResponseDto.EmotionAnalysis emotionAnalysis, LocalDateTime dateTime) {
         return EmotionStatRequestDto.builder()
                 .date(dateTime.toLocalDate())
                 .day(dateTime.getDayOfWeek().name())
+                .emotion(emotionAnalysis.getEmotions())
+                .hashtag(emotionAnalysis.getHashtags())
+                .keyword(emotionAnalysis.getKeyword())
+                .build();
+    }
+    */
+
+    public static EmotionStatRequestDto toEmotionStatRequestDto(DiaryResponseDto.EmotionAnalysis emotionAnalysis, LocalDateTime dateTime) {
+        // UTC 기준으로 들어온 시간을 KST(+9시간)으로 변환
+        LocalDateTime adjustedDateTime = dateTime.plusHours(9);
+
+        return EmotionStatRequestDto.builder()
+                .date(adjustedDateTime.toLocalDate())
+                .day(adjustedDateTime.getDayOfWeek().name())
                 .emotion(emotionAnalysis.getEmotions())
                 .hashtag(emotionAnalysis.getHashtags())
                 .keyword(emotionAnalysis.getKeyword())
