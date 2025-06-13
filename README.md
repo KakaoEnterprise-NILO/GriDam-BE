@@ -1,7 +1,8 @@
 # GriDam Backend
 
 📝 **GriDam**은 감정을 기록하고 공유하는 소셜 다이어리 플랫폼입니다.
-![image](https://github.com/user-attachments/assets/6cd93206-f152-4a08-9a72-6af67edde049)
+
+![image](https://github.com/user-attachments/assets/9443be31-ec68-46f9-95b5-f178489dc556)
 
 ## 🧑‍💻 기술 스택 👩‍💻
 
