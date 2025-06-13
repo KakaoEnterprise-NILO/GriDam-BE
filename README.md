@@ -1,8 +1,8 @@
 # GriDam Backend
 
-GriDam은 감정을 기록하고 공유하는 소셜 다이어리 플랫폼입니다.
+📝 **GriDam**은 감정을 기록하고 공유하는 소셜 다이어리 플랫폼입니다.
 
-## 기술 스택
+## 🧑‍💻 기술 스택 👩‍💻
 
 ### Backend
 - Java 17
@@ -26,7 +26,7 @@ GriDam은 감정을 기록하고 공유하는 소셜 다이어리 플랫폼입�
 - Docker Hub
 - Kakao Object Storage
 
-## 주요 기능
+## 🚀 주요 기능
 
 - 소셜 로그인 (Kakao, Naver)
 - SMS 인증
@@ -36,7 +36,7 @@ GriDam은 감정을 기록하고 공유하는 소셜 다이어리 플랫폼입�
 - 팔로우/팔로잉
 - 이미지 업로드
 
-## 프로젝트 구조
+## 🏠 프로젝트 구조
 
 ```
 src/main/java/nilo/gridam/
@@ -52,7 +52,7 @@ src/main/java/nilo/gridam/
 └── GridamApplication.java # 메인 애플리케이션
 ```
 
-## 시작하기
+## ➡️ 시작하기
 
 ### 필수 요구사항
 - JDK 17
@@ -113,14 +113,12 @@ docker build -t gridam-backend .
 docker run -p 8080:8080 gridam-backend
 ```
 
-## API 문서
+## 📄 API 문서
 Swagger UI를 통해 API 문서를 확인할 수 있습니다.
-- URL: `http://localhost:8080/swagger-ui.html`
+- URL: `http://158.180.93.50/swagger-ui/index.html`
 
-## CI/CD
+## 🛠️ CI/CD
 GitHub Actions를 통해 자동화된 빌드 및 배포 파이프라인이 구성되어 있습니다.
 - develop 브랜치에 push 시 자동으로 빌드 및 Docker 이미지 배포
 - Docker Hub에 이미지 자동 업로드
 
-## 라이선스
-이 프로젝트는 MIT 라이선스를 따릅니다.
