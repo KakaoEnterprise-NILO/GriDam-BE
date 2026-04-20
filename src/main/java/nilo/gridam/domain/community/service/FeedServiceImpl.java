@@ -15,6 +15,8 @@ import nilo.gridam.domain.user.code.UserErrorStatus;
 import nilo.gridam.domain.user.entity.User;
 import nilo.gridam.domain.user.repository.UserRepository;
 import nilo.gridam.global.exception.RestApiException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -142,5 +144,16 @@ public class FeedServiceImpl implements FeedService {
 
         feed.setPublic(request.isPublic());
         return feedRepository.save(feed);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<Feed> getFollowingFeeds(UUID userId, Pageable pageable) {
+        // 사용자 존재 여부 확인
+        userRepository.findById(userId)
+                .orElseThrow(() -> new RestApiException(UserErrorStatus.USER_NOT_FOUND));
+
+        // 팔로우한 유저들의 공개 피드 조회
+        return feedRepository.findFeedsFromFollowedUsers(userId, pageable);
     }
 }

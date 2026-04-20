@@ -2,6 +2,8 @@ package nilo.gridam.domain.community.service;
 
 import nilo.gridam.domain.community.dto.FeedRequestDto;
 import nilo.gridam.domain.community.entity.Feed;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,4 +22,6 @@ public interface FeedService {
                                        FeedRequestDto.UpdateFeedPublicStatus request);
 
     public List<Feed> getFeedList(UUID targetUserId, UUID currentUserId);
+
+    public Page<Feed> getFollowingFeeds(UUID userId, Pageable pageable);
 }
